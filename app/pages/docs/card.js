@@ -14,14 +14,66 @@ export function render(mount, nmui) {
     ${nav("/docs/card")}
     <header class="docs-header">
       <h1>Card</h1>
-      <p><code>&lt;nmui-card&gt;</code> — one element, three variants. Elevated (the default) is surface-container-low at level 1, rising to level 2 on hover. Filled is surface-container-highest at level 0, rising to level 1 on hover. Outlined is surface with an outline-variant border at level 0, rising to level 1 on hover. Shape is a 12dp radius, padding 16dp, text start-aligned. Content is free light DOM. Pressed tints the container 12% toward on-surface; focus shows an outline. Hover, pressed, and ripple belong to directly actionable (<code>[href]</code>) cards only — a non-actionable card has no hover state. Dragging is app behavior; the card only owns the dragged look (<code>[dragging]</code> lifts it to level 3).</p>
+      <p><code>&lt;nmui-card&gt;</code> — one element, three variants. Elevated (the default) is surface-container-low at level 1, rising to level 2 on hover. Filled is surface-container-highest at level 0, rising to level 1 on hover. Outlined is surface with an outline-variant border at level 0, rising to level 1 on hover. Shape is a 12dp radius, padding 16dp, text start-aligned. The container is the only required element — the anatomy pieces (image, header, headline, subhead, supporting text, actions) style themselves when present. Pressed tints the container 12% toward on-surface; focus shows an outline. Hover, pressed, and ripple belong to directly actionable (<code>[href]</code>) cards only — a non-actionable card has no hover state. Dragging is app behavior; the card only owns the dragged look (<code>[dragging]</code> lifts it to level 3).</p>
     </header>
 
     <main>
       <section class="docs-section">
+        <h2>Anatomy — everything at once</h2>
+        <p>The full M3 anatomy in one card: a full-bleed image, a title-large headline, a subhead, supporting text, and an actions row. Every piece is optional — leave one out and the rest just closes up.</p>
+        ${demo(`<nmui-card outlined>
+  <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236750a4'/%3E%3Cstop offset='1' stop-color='%23d78ede'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='640' height='360' fill='url(%23g)'/%3E%3Ccircle cx='490' cy='100' r='55' fill='%23fef7ff' opacity='.9'/%3E%3Cpath d='M0 300 L150 190 L300 280 L450 170 L640 290 L640 360 L0 360 Z' fill='%233c2d5e' opacity='.6'/%3E%3C/svg%3E" alt="">
+  <headline>Trailhead Cafe</headline>
+  <subhead>Est. 2019 · Portland, OR</subhead>
+  <p>Counter coffee and pastries, five minutes off the trail. Beans roasted in-house, oat milk always free.</p>
+  <actions>
+    <nmui-button text>Directions</nmui-button>
+    <nmui-button text>Menu</nmui-button>
+  </actions>
+</nmui-card>`)}
+      </section>
+
+      <section class="docs-section">
+        <h2>Image</h2>
+        <p>An <code>&lt;img&gt;</code> (or <code>&lt;video&gt;</code>) as the card's first child goes full-bleed across the top — out of the 16dp padding, with the card's 12dp top corners. An image anywhere else in the card is ordinary content and stays inside the padding.</p>
+        ${demo(`<nmui-card filled>
+  <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236750a4'/%3E%3Cstop offset='1' stop-color='%23d78ede'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='640' height='360' fill='url(%23g)'/%3E%3Ccircle cx='490' cy='100' r='55' fill='%23fef7ff' opacity='.9'/%3E%3Cpath d='M0 300 L150 190 L300 280 L450 170 L640 290 L640 360 L0 360 Z' fill='%233c2d5e' opacity='.6'/%3E%3C/svg%3E" alt="">
+  <headline>Sunset Ridge</headline>
+  <p>The evening loop, looking west.</p>
+</nmui-card>`)}
+      </section>
+
+      <section class="docs-section">
+        <h2>Header — thumbnail, headline, subhead</h2>
+        <p>A <code>&lt;header&gt;</code> row holds a 40dp thumbnail (initials in a <code>[avatar]</code> span, or an <code>&lt;img avatar&gt;</code>), the headline and subhead stacked, and an optional trailing action like an overflow icon button.</p>
+        ${demo(`<nmui-card outlined>
+  <header>
+    <span avatar>TC</span>
+    <span><headline>Trailhead Cafe</headline><subhead>2 hours ago</subhead></span>
+    <nmui-button icon standard aria-label="More options"><icon>more_vert</icon></nmui-button>
+  </header>
+  <p>New seasonal menu is up — the cardamom bun is back.</p>
+</nmui-card>`)}
+      </section>
+
+      <section class="docs-section">
+        <h2>Actions</h2>
+        <p>Buttons go in an <code>&lt;actions&gt;</code> row at the bottom — the same element the dialog uses — 8dp apart, start-aligned. Text buttons are the usual card action; icon buttons and other controls work in the row too.</p>
+        ${demo(`<nmui-card outlined>
+  <headline>Trailhead Cafe</headline>
+  <p>Counter coffee and pastries, five minutes off the trail.</p>
+  <actions>
+    <nmui-button text>Directions</nmui-button>
+    <nmui-button text>Menu</nmui-button>
+    <nmui-button icon standard aria-label="Save"><icon>bookmark</icon></nmui-button>
+  </actions>
+</nmui-card>`)}
+      </section>
+
+      <section class="docs-section">
         <h2>Elevated</h2>
         ${demo(`<nmui-card elevated>
-  <headline small>Elevated</headline>
+  <headline>Elevated</headline>
   <p>Rises above the surface.</p>
 </nmui-card>`)}
       </section>
@@ -29,7 +81,7 @@ export function render(mount, nmui) {
       <section class="docs-section">
         <h2>Filled</h2>
         ${demo(`<nmui-card filled>
-  <headline small>Filled</headline>
+  <headline>Filled</headline>
   <p>Flat, tonal fill.</p>
 </nmui-card>`)}
       </section>
@@ -37,7 +89,7 @@ export function render(mount, nmui) {
       <section class="docs-section">
         <h2>Outlined</h2>
         ${demo(`<nmui-card outlined>
-  <headline small>Outlined</headline>
+  <headline>Outlined</headline>
   <p>Flat, hairline border.</p>
 </nmui-card>`)}
       </section>
@@ -45,7 +97,7 @@ export function render(mount, nmui) {
       <section class="docs-section">
         <h2>Clickable</h2>
         ${demo(`<nmui-card outlined href="/docs/card">
-  <headline small>Clickable</headline>
+  <headline>Clickable</headline>
   <p>The whole card is the link — keyboard-operable with Enter or Space. Clicking this one reloads this page.</p>
 </nmui-card>`)}
         <p class="docs-note">Hover it and it lifts, press it and it ripples — only directly actionable cards do that. Tab to it and the focus ring shows for keyboard focus, not mouse clicks.</p>
@@ -54,7 +106,7 @@ export function render(mount, nmui) {
       <section class="docs-section">
         <h2>Disabled</h2>
         ${demo(`<nmui-card filled disabled>
-  <headline small>Disabled</headline>
+  <headline>Disabled</headline>
   <p>Faded, flat, and unwired.</p>
 </nmui-card>`)}
       </section>
@@ -63,7 +115,7 @@ export function render(mount, nmui) {
         <h2>Draggable</h2>
         <div id="drag-box" style="position: relative; min-height: 220px; border: 1px dashed var(--md-sys-color-outline-variant, #cac4d0); border-radius: 12px; overflow: hidden;">
           <nmui-card elevated id="drag-card" style="position: absolute; left: 16px; top: 16px; width: 240px; cursor: grab; touch-action: none;">
-            <headline small>Drag me</headline>
+            <headline>Drag me</headline>
             <p>Pointer-drag this card around the box. While dragging it rises to level 3.</p>
           </nmui-card>
         </div>

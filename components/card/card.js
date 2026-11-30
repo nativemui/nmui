@@ -5,8 +5,8 @@ if (!document.adoptedStyleSheets.includes(cardStyles)) {
 }
 
 /**
- * <nmui-card> — M3 card. Content is free light DOM — headline,
- * body, actions, media, whatever the card holds.
+ * <nmui-card> — M3 card. The container is the only required
+ * element; the anatomy pieces style themselves when present.
  *
  * Variants (pick one; bare is elevated): [elevated] [filled]
  * [outlined]. Elevated = surface-container-low at level 1
@@ -14,6 +14,20 @@ if (!document.adoptedStyleSheets.includes(cardStyles)) {
  * level 0 (level 1 on hover); outlined = surface with an
  * outline-variant border at level 0 (level 1 on hover). Shape
  * is a 12dp radius, padding 16dp.
+ *
+ * Anatomy (each optional, in order):
+ *   <img> as first child — full-bleed top image (video too)
+ *   <header> — thumbnail + headline/subhead + trailing action
+ *     <span avatar>AL</span> (or <img avatar>) — 40dp circle
+ *     <headline> — title-large, on-surface
+ *     <subhead> — body-medium, on-surface-variant
+ *   <headline> — title-large (an explicit size still wins)
+ *   <subhead> — body-medium, on-surface-variant
+ *   <p> / <nmui-body> — supporting text, body-medium,
+ *     on-surface-variant
+ *   <actions> — buttons in a row at the bottom, 8dp apart
+ *     (the same <actions> the dialog uses; cards align them
+ *     to the start, dialogs to the end)
  *
  * [href] makes the whole card clickable (keyboard-operable:
  * Enter/Space activate it) and [disabled] fades it and unwires
@@ -26,8 +40,14 @@ if (!document.adoptedStyleSheets.includes(cardStyles)) {
  * look.
  *
  *   <nmui-card outlined>
- *     <headline small>Title</headline>
- *     <p>Body copy.</p>
+ *     <img src="cover.jpg" alt="">
+ *     <headline>Trailhead Cafe</headline>
+ *     <subhead>Est. 2019 · Portland, OR</subhead>
+ *     <p>Counter coffee and pastries, five minutes off the trail.</p>
+ *     <actions>
+ *       <nmui-button text>Directions</nmui-button>
+ *       <nmui-button text>Menu</nmui-button>
+ *     </actions>
  *   </nmui-card>
  */
 class NMUICard extends HTMLElement {

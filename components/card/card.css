@@ -168,3 +168,108 @@ nmui-card > :first-child {
 nmui-card > :last-child {
   margin-bottom: 0;
 }
+
+/* Anatomy (M3 cards/guidelines): container, image, headline,
+   subhead, supporting text, buttons. The container is the only
+   required element — the rest are optional pieces that style
+   themselves when present. Type roles follow M3: headline
+   title-large, subhead and supporting text body-medium.
+   Bare <headline> and <nmui-body> have no size of their own
+   (only [small]/[medium]/[large] do), so the card sets them;
+   an explicit size attribute still wins. */
+
+/* Image: a first-child <img> (or <video>) goes full-bleed
+   across the top, breaking out of the 16dp padding with the
+   card's 12dp top corners. Media deeper in the card is
+   ordinary content. */
+nmui-card > img:first-child,
+nmui-card > video:first-child {
+  display: block;
+  width: calc(100% + 32px);
+  margin: -16px -16px 16px;
+  border-radius: 12px 12px 0 0;
+}
+
+/* Header: thumbnail + headline/subhead + an optional trailing
+   action, in one row. */
+nmui-card > header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+nmui-card > header > span {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Thumbnail: a 40dp primary-container circle — initials, or an
+   <img avatar> (the same piece as the list avatar). */
+nmui-card > header > [avatar] {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--md-sys-color-primary-container, #eaddff);
+  color: var(--md-sys-color-on-primary-container, #4f378b);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: var(--md-sys-typescale-title-medium, 500 16px/24px system-ui, sans-serif);
+  overflow: hidden;
+}
+
+nmui-card > header > img[avatar] {
+  object-fit: cover;
+}
+
+/* Headline: title-large, on-surface. */
+nmui-card > headline,
+nmui-card > header headline {
+  display: block;
+  font: var(--md-sys-typescale-title-large, 400 22px/28px system-ui, sans-serif);
+  color: var(--md-sys-color-on-surface, #1c1b1f);
+}
+
+nmui-card > headline {
+  margin: 0 0 4px;
+}
+
+nmui-card > header headline {
+  margin: 0 0 2px;
+}
+
+/* Subhead: body-medium, on-surface-variant. A card piece only —
+   the tooltip's [subhead] is a different (title-small) thing. */
+nmui-card subhead {
+  display: block;
+  font: var(--md-sys-typescale-body-medium, 400 14px/20px system-ui, sans-serif);
+  color: var(--md-sys-color-on-surface-variant, #49454f);
+}
+
+nmui-card > subhead {
+  margin: 0 0 8px;
+}
+
+nmui-card > header subhead {
+  margin: 0;
+}
+
+/* Supporting text: body-medium, on-surface-variant. */
+nmui-card > p,
+nmui-card > nmui-body {
+  font: var(--md-sys-typescale-body-medium, 400 14px/20px system-ui, sans-serif);
+  color: var(--md-sys-color-on-surface-variant, #49454f);
+  margin: 0 0 8px;
+}
+
+/* Actions: buttons in a row at the bottom, 8dp apart. The same
+   <actions> element the dialog uses; cards align them to the
+   start, dialogs to the end. */
+nmui-card > actions {
+  display: flex;
+  justify-content: flex-start;
+  gap: 8px;
+  margin-top: 8px;
+}
