@@ -26,7 +26,19 @@ nmui-list:not([item]) {
   display: block;
   padding: 8px 0;
   color: var(--md-sys-color-on-surface, #1c1b1f);
+  /* Density: opt-in, per M3's density scale (0 / -1 / -2 / -3, -4dp
+     height per step). nmui numbers the steps positive — density="1"
+     is M3's -1. Set it on the container or per row; the var
+     inherits, so a container setting densifies every row. Text,
+     avatar, and media sizes never change — only row height and
+     vertical padding shrink. */
+  --nmui-density: 0;
 }
+
+nmui-list[density="0"], nmui-list[item][density="0"] { --nmui-density: 0; }
+nmui-list[density="1"], nmui-list[item][density="1"] { --nmui-density: 1; }
+nmui-list[density="2"], nmui-list[item][density="2"] { --nmui-density: 2; }
+nmui-list[density="3"], nmui-list[item][density="3"] { --nmui-density: 3; }
 
 nmui-list[segmented]:not([item]) {
   display: flex;
@@ -41,8 +53,8 @@ nmui-list[item] {
   display: flex;
   align-items: center;
   gap: 16px;
-  min-height: 56px;
-  padding: 8px 24px 8px 16px;
+  min-height: calc(56px - var(--nmui-density, 0) * 4px);
+  padding: calc(8px - var(--nmui-density, 0) * 2px) 24px calc(8px - var(--nmui-density, 0) * 2px) 16px;
   box-sizing: border-box;
   font: var(--md-sys-typescale-body-large, 400 16px/24px system-ui, sans-serif);
   color: var(--md-sys-color-on-surface, #1c1b1f);
@@ -54,14 +66,14 @@ nmui-list[item] {
 
 /* Two lines: label + supporting text. */
 nmui-list[item]:has(> span > small) {
-  min-height: 72px;
+  min-height: calc(72px - var(--nmui-density, 0) * 4px);
 }
 
 /* Three lines (overline + supporting text): 88dp, top-aligned. */
 nmui-list[item]:has(> span > overline):has(> span > small) {
-  min-height: 88px;
+  min-height: calc(88px - var(--nmui-density, 0) * 4px);
   align-items: flex-start;
-  padding-top: 12px;
+  padding-top: calc(12px - var(--nmui-density, 0) * 2px);
 }
 
 /* State layers paint over whatever fill the row has (none, or the

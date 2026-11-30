@@ -36,6 +36,11 @@ const SIZES = ["xsmall", "small", "medium", "large", "xlarge"];
  *   FAB sizes: [small] 40 · default 56 · [medium] 80 · [large] 96
  * Shape: [square] for the square family (default round — morphs on press;
  *   a selected toggle rests square, or round when [square])
+ * Density: [density="1"|"2"|"3"] — opt-in, one step = 4dp shorter
+ *   (M3 numbers it 0 / -1 / -2 / -3; nmui's 1 is M3's -1). Text size
+ *   never changes; the round radius follows the height. On a [group]
+ *   or [split] host it densifies the children too. Icon buttons keep
+ *   a 48dp target at every density. FABs don't take density.
  * State: [disabled] [selected] [unselected] [open] (split / fab menu)
  * Links: [href] navigates on click; [target] opens it in a new tab
  * Press feedback: every press ripples from the press point

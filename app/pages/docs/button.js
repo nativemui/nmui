@@ -77,6 +77,15 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
+        <h2>Density</h2>
+        <p>Opt-in, per component: <code>[density="1"]</code>, <code>[density="2"]</code>, or <code>[density="3"]</code> — each step takes 4dp off the height (a default button goes 40 → 36 → 32 → 28). Text size never changes, and the round radius follows the height. M3 numbers this scale 0 / -1 / -2 / -3 — nmui's <code>1</code> is M3's -1. Set it on a group or split host and the children inherit it. Icon buttons keep a 48dp target at every density; FABs don't take density, their sizes are fixed.</p>
+        ${demo(`<nmui-button tonal density="1">Density 1</nmui-button>
+<nmui-button tonal density="2">Density 2</nmui-button>
+<nmui-button tonal density="3">Density 3</nmui-button>`)}
+        <p class="docs-note">Density is for scan-heavy layouts, not everywhere — M3 says don't densify menus, snackbars, or dialogs, and don't apply it by default. The denser the button, the smaller its target; that's the trade, and the user should be the one choosing it.</p>
+      </section>
+
+      <section class="docs-section">
         <h2>Events</h2>
         ${demo(`<nmui-button outlined id="demo-event" value="hello">Click me</nmui-button>`)}
         <output id="demo-event-out" class="docs-output">waiting…</output>

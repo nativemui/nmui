@@ -28,6 +28,11 @@ if (!document.adoptedStyleSheets.includes(listStyles)) {
  * a [trailing] text span, or a control (badge, checkbox, switch,
  * icon button) — controls keep their own clicks.
  *
+ * Density: [density="1"|"2"|"3"] on the container or a row — opt-in,
+ * one step = 4dp shorter rows (56/72/88 → 52/48/44 at step 1, and so
+ * on; M3 numbers it 0 / -1 / -2 / -3, nmui's 1 is M3's -1). Text,
+ * avatar, and media sizes never change.
+ *
  * Clicking a row selects it within its list (single-select) and
  * emits "change" with { value, item }. The container is a listbox,
  * rows are options with aria-selected kept in sync. Keyboard: Tab

@@ -12,23 +12,36 @@ nmui-button {
   /* The round resting radius: half the height, per size. A real length
      (not 999px) so the press morph interpolates the whole way instead
      of sitting clamped until the last frames. */
-  --nmui-round: 20px;
+  --nmui-round: calc(20px - var(--nmui-density, 0) * 2px);
+  /* Density: opt-in, per M3's density scale (0 / -1 / -2 / -3, -4dp
+     height per step). nmui numbers the steps positive — density="1"
+     is M3's -1 — so the attribute reads like a level, not a minus.
+     No default is declared here on purpose: every use site falls
+     back to 0, so a [group]/[split] host's value inherits down to
+     its child buttons instead of being reset by this rule. FABs
+     don't take density: their sizes are fixed. */
 }
 
+/* Density steps. Text size never changes — only height shrinks. */
+nmui-button[density="0"] { --nmui-density: 0; }
+nmui-button[density="1"] { --nmui-density: 1; }
+nmui-button[density="2"] { --nmui-density: 2; }
+nmui-button[density="3"] { --nmui-density: 3; }
+
 nmui-button[xsmall] {
-  --nmui-round: 16px;
+  --nmui-round: calc(16px - var(--nmui-density, 0) * 2px);
 }
 
 nmui-button[medium] {
-  --nmui-round: 28px;
+  --nmui-round: calc(28px - var(--nmui-density, 0) * 2px);
 }
 
 nmui-button[large] {
-  --nmui-round: 48px;
+  --nmui-round: calc(48px - var(--nmui-density, 0) * 2px);
 }
 
 nmui-button[xlarge] {
-  --nmui-round: 68px;
+  --nmui-round: calc(68px - var(--nmui-density, 0) * 2px);
 }
 
 nmui-button > container {
@@ -188,7 +201,7 @@ nmui-button[unselected]:hover:not([disabled]) > container {
 
 /* xsmall */
 nmui-button[xsmall] > container {
-  height: 32px;
+  height: calc(32px - var(--nmui-density, 0) * 4px);
   padding: 0 12px;
   gap: 4px;
   border-radius: var(--nmui-round);
@@ -202,7 +215,7 @@ nmui-button[xsmall] > container:active {
 /* small (default) */
 nmui-button > container,
 nmui-button[small] > container {
-  height: 40px;
+  height: calc(40px - var(--nmui-density, 0) * 4px);
   padding: 0 16px;
   gap: 8px;
   border-radius: var(--nmui-round);
@@ -216,7 +229,7 @@ nmui-button[small] > container:active {
 
 /* medium */
 nmui-button[medium] > container {
-  height: 56px;
+  height: calc(56px - var(--nmui-density, 0) * 4px);
   padding: 0 24px;
   gap: 8px;
   border-radius: var(--nmui-round);
@@ -229,7 +242,7 @@ nmui-button[medium] > container:active {
 
 /* large */
 nmui-button[large] > container {
-  height: 96px;
+  height: calc(96px - var(--nmui-density, 0) * 4px);
   padding: 0 48px;
   gap: 12px;
   border-radius: var(--nmui-round);
@@ -242,7 +255,7 @@ nmui-button[large] > container:active {
 
 /* xlarge */
 nmui-button[xlarge] > container {
-  height: 136px;
+  height: calc(136px - var(--nmui-density, 0) * 4px);
   padding: 0 64px;
   gap: 16px;
   border-radius: var(--nmui-round);
@@ -494,12 +507,20 @@ nmui-button[icon] {
 }
 
 nmui-button[icon][xsmall] {
-  --target-pad: 8px;
+  /* Density shrinks the visual 4dp/step; the pad grows 2dp/step so
+     the 48dp target holds. */
+  --target-pad: calc(8px + var(--nmui-density, 0) * 2px);
 }
 
 nmui-button[icon][small],
 nmui-button[icon]:not([xsmall]):not([small]):not([medium]):not([large]):not([xlarge]) {
-  --target-pad: 4px;
+  --target-pad: calc(4px + var(--nmui-density, 0) * 2px);
+}
+
+/* Medium icon buttons only dip below 48dp at density 3 (44dp) — the
+   pad covers exactly that shortfall and stays 0 otherwise. */
+nmui-button[icon][medium] {
+  --target-pad: max(0px, calc(var(--nmui-density, 0) * 2px - 4px));
 }
 
 /* XS/S icon buttons keep a 48dp target under the smaller visual. */

@@ -127,6 +127,17 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
+        <h2>Density</h2>
+        <p>Opt-in, on the container or per row: <code>[density="1"]</code>, <code>[density="2"]</code>, or <code>[density="3"]</code> — each step takes 4dp off the row height (one-line rows go 56 → 52 → 48 → 44, two-line 72 → 68 → 64 → 60, three-line 88 → 84 → 80 → 76). Text, avatar, and media sizes never change. M3 numbers this scale 0 / -1 / -2 / -3 — nmui's <code>1</code> is M3's -1.</p>
+        ${demo(`<nmui-list density="2">
+  <nmui-list item value="inbox"><icon>inbox</icon>Inbox<span trailing>24</span></nmui-list>
+  <nmui-list item value="sent"><icon>send</icon>Sent</nmui-list>
+  <nmui-list item value="drafts"><icon>draft</icon>Drafts<span trailing>3</span></nmui-list>
+</nmui-list>`)}
+        <p class="docs-note">Lists are where density earns its keep — more rows on screen for scanning. Same caution as buttons: don't densify by default, and remember the rows get harder to tap as they shrink.</p>
+      </section>
+
+      <section class="docs-section">
         <h2>Events</h2>
         ${evTable([
           ["change (custom)", "the row (bubbles through the list)", "detail: {value, item}", "a row is clicked or activated with Enter / Space and becomes the selection; a click on a nested trailing control does not fire it"],
