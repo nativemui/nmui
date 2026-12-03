@@ -227,6 +227,11 @@ Source of truth is this repo — new builds land as commits on `main`.
 `nmui.0.1.0.zip`, `nmui.0.2.0.zip`, …; the current version is in
 `nmui.version` at runtime.)
 
+To release: bump the version in `package.json` and `app.js` together
+and push. A workflow (`.github/workflows/publish-npm.yml`) publishes
+the new version to npm automatically via trusted publishing — no token,
+no manual `npm publish`.
+
 ## Support
 
 **NATIVE MUI** is free and open source, and it stays that way. If it saves
