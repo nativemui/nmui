@@ -9,14 +9,26 @@ if (!document.adoptedStyleSheets.includes(navDrawerStyles)) {
  * children as destinations with an active pill.
  *
  *   <nmui-nav-drawer>
- *     <headline small>Mail</headline>
- *     <a data-link href="/" selected><icon>inbox</icon>Inbox</a>
+ *     <nmui-title small>Mail</nmui-title>
+ *     <a data-link href="/" selected><icon>inbox</icon>Inbox<nmui-badge>3</nmui-badge></a>
  *     <a data-link href="/sent"><icon>send</icon>Sent</a>
  *   </nmui-nav-drawer>
  *
- * [modal] slides over content with a scrim — toggle with [open]
- * (or show()/close()). Without [modal] it's the standard in-flow drawer.
- * Emits "change" with { value, destination }.
+ * The headline is title-small (an <nmui-title small> or a
+ * <headline> — the component only styles it). A badge rides at
+ * the trailing end of its destination: an <nmui-badge> as the
+ * destination's last child (text = the large pill, empty = the
+ * small dot). An <nmui-divider> between groups renders as a
+ * full-width rule. [modal] slides over content with a scrim —
+ * toggle with [open] (or show()/close()). Without [modal] it's
+ * the standard in-flow drawer. Emits "change" with
+ * { value, destination } — value is the destination's value
+ * attribute, else its label text (never the icon ligature or
+ * the badge count).
+ *
+ * Note: M3 Expressive no longer recommends the drawer — for new
+ * work, prefer an expanded navigation rail, which carries mostly
+ * the same functionality and adapts better across breakpoints.
  */
 class NMUINavDrawer extends HTMLElement {
   #ready = false;
@@ -35,6 +47,26 @@ class NMUINavDrawer extends HTMLElement {
     const scope = () => this.querySelector(":scope > drawer") || this;
     const dests = () => [...scope().querySelectorAll(":scope > a, :scope > button")];
 
+    // The label's own text — not the destination's whole
+    // textContent, which concatenates the icon ligature
+    // ("inbox") and, on a badged destination, the badge count
+    // ("3inboxInbox"). The tabs component and the navigation
+    // component read their labels the same way.
+    const labelText = (d) => {
+      let t = "";
+      d.childNodes.forEach((n) => {
+        if (n.nodeType === Node.TEXT_NODE) t += n.textContent;
+        else if (
+          n.nodeType === Node.ELEMENT_NODE &&
+          n.tagName !== "ICON" &&
+          n.tagName !== "NMUI-BADGE"
+        ) {
+          t += n.textContent;
+        }
+      });
+      return t.trim();
+    };
+
     const select = (d, emit) => {
       dests().forEach((x) => x.removeAttribute("selected"));
       if (d) {
@@ -42,7 +74,13 @@ class NMUINavDrawer extends HTMLElement {
         if (emit) {
           this.dispatchEvent(
             new CustomEvent("change", {
-              detail: { value: d.getAttribute("value") ?? d.textContent.trim(), destination: d },
+              detail: {
+                value:
+                  d.getAttribute("value") ||
+                  labelText(d) ||
+                  d.textContent.trim(),
+                destination: d,
+              },
               bubbles: true,
               composed: true,
             })
