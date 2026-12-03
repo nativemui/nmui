@@ -104,6 +104,15 @@ nmui-menu > section > button > [trailing] {
   color: var(--md-sys-color-on-surface-variant, #49454f);
 }
 
+/* Badge (anatomy #5): an authored <nmui-badge> in an item
+   renders as a count pill on the trailing side. The badge is
+   anchorless here — its dot flows in place (see badge.css). */
+nmui-menu > button > nmui-badge,
+nmui-menu > section > button > nmui-badge {
+  flex: none;
+  margin-inline-start: auto;
+}
+
 nmui-menu > button > icon.sub-arrow,
 nmui-menu > section > button > icon.sub-arrow {
   margin-inline-start: auto;

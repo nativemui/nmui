@@ -22,7 +22,8 @@ if (!document.adoptedStyleSheets.includes(listStyles)) {
  *   </nmui-list>
  *
  * Leading: an <icon>, an [avatar] (40dp primary-container circle —
- * initials, or an <img avatar>), or an <img media> thumbnail.
+ * initials, or an <img avatar>), or an <img media> / <video media>
+ * thumbnail (56dp square).
  * Text column: a bare label, or a <span> holding an optional
  * <overline>, the label, and a <small> of supporting text. Trailing:
  * a [trailing] text span, or a control (badge, checkbox, switch,

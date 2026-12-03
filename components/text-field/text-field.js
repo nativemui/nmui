@@ -23,6 +23,11 @@ if (!document.adoptedStyleSheets.includes(textFieldStyles)) {
  * is added automatically unless you author a trailing
  * element of your own.
  *
+ * Required: put [required] on the native input and an asterisk
+ * appears next to the label, in the label's color (M3
+ * guidelines). Explain the asterisk in the supporting text or
+ * a note at the top of the form — that's the app's job.
+ *
  * Adornments, all optional:
  *   <icon leading> / <icon trailing>     24dp icons
  *   <button trailing> / <nmui-button trailing>  interactive
@@ -170,6 +175,16 @@ class NMUITextField extends HTMLElement {
         input.focus();
       }
     });
+
+    // The label's font-size transitions (150ms) when it floats,
+    // so a notch measured synchronously on focus reads the
+    // resting width and comes out ~20px too wide. Re-measure
+    // when the float transition settles.
+    if (this.#label) {
+      this.#label.addEventListener("transitionend", (e) => {
+        if (e.propertyName === "font-size") this.#measureNotch();
+      });
+    }
 
     if (typeof ResizeObserver !== "undefined") {
       new ResizeObserver(() => this.#measureNotch()).observe(this);

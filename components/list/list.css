@@ -156,8 +156,9 @@ nmui-list[item] > img[avatar] {
   object-fit: cover;
 }
 
-/* Media: a square thumbnail. */
-nmui-list[item] > img[media] {
+/* Media: a square thumbnail — image or video (anatomy #10). */
+nmui-list[item] > img[media],
+nmui-list[item] > video[media] {
   flex: 0 0 auto;
   width: 56px;
   height: 56px;

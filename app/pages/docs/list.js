@@ -30,7 +30,7 @@ export function render(mount, nmui) {
 
       <section class="docs-section">
         <h2>Two and three lines</h2>
-        <p>Wrap the text in a <code>&lt;span&gt;</code>: a <code>&lt;small&gt;</code> inside it is supporting text (72dp rows). Add an <code>&lt;overline&gt;</code> as well and the row grows to 88dp and top-aligns, so long supporting text reads from the top.</p>
+        <p>Wrap the text in a <code>&lt;span&gt;</code>: a <code>&lt;small&gt;</code> inside it is supporting text (72dp rows). Add an <code>&lt;overline&gt;</code> as well and the row grows to 88dp and top-aligns, so long supporting text reads from the top. Leading media can be an image or a video — <code>&lt;video media&gt;</code> takes the same 56dp square (a poster shows until it plays).</p>
         ${demo(`<nmui-list>
   <nmui-list item value="ada">
     <span avatar>AL</span>
@@ -40,6 +40,10 @@ export function render(mount, nmui) {
   <nmui-list item value="release">
     <img media src="/assets/mark.svg" alt="">
     <span><overline>Release notes</overline>Version 0.27.0<small>Lists grow up: segmented style, three-line rows, roving keyboard focus, and selection that a screen reader can see.</small></span>
+  </nmui-list>
+  <nmui-list item value="clip">
+    <video media poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Crect width='56' height='56' fill='%23009688'/%3E%3Cpath d='M22 18 L40 28 L22 38 Z' fill='white'/%3E%3C/svg%3E"></video>
+    <span>Launch clip<small>2:14 · Trailer</small></span>
   </nmui-list>
 </nmui-list>`)}
       </section>

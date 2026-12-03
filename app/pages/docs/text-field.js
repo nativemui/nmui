@@ -53,6 +53,16 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
+        <h2>Required</h2>
+        <p>Put <code>[required]</code> on the native input and an asterisk appears next to the label, in the label's color — the guidelines say to use the same color for the asterisk as the required text. On an outlined field the asterisk sits inside the notch. Explain what the asterisk means in the supporting text, or with one note at the top of the form — that's the app's job, not the field's.</p>
+        ${demo(`<nmui-text-field outlined>
+  <label>Full name</label>
+  <input required>
+  <small>* Required</small>
+</nmui-text-field>`)}
+      </section>
+
+      <section class="docs-section">
         <h2>Prefix & suffix</h2>
         <p><code>&lt;span prefix&gt;</code> and <code>&lt;span suffix&gt;</code> ride inside the field — a currency symbol, a unit, a domain. They appear once the label has floated (focused or populated), and they're wired into the input's <code>aria-describedby</code>, since a screen reader should hear "Euro" or "at gmail dot com", not just the glyph.</p>
         ${demo(`<div style="display: flex; gap: 16px; flex-wrap: wrap;">

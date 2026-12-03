@@ -33,7 +33,8 @@ function nextTypeahead(labels, buffer, from) {
  *
  * Items are native <button> children. A button can carry a
  * leading <icon>, a <small> supporting line under its label,
- * and a trailing <span trailing>⌘V</span>. A <button disabled>
+ * a trailing <span trailing>⌘V</span>, and an <nmui-badge>
+ * count pill on the trailing side. A <button disabled>
  * is converted to aria-disabled on connect — per the menu
  * accessibility spec, a disabled item can still receive focus,
  * it just can't be selected.

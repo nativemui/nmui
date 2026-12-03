@@ -49,6 +49,21 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
+        <h2>Divider</h2>
+        <p>An optional divider (anatomy #5, 1dp) between the supporting text and the actions: author an <code>&lt;nmui-divider&gt;</code> there and it runs full-bleed to the surface edges. It splits the spec's 24dp body↔actions gap into 12 + 12.</p>
+        ${demo(`<nmui-button tonal id="demo-open-divider">Delete item</nmui-button>
+<nmui-dialog id="demo-dlg-divider">
+  <headline>Delete item?</headline>
+  <p>This can't be undone.</p>
+  <nmui-divider></nmui-divider>
+  <actions>
+    <nmui-button text data-close>Cancel</nmui-button>
+    <nmui-button text data-close>Delete</nmui-button>
+  </actions>
+</nmui-dialog>`)}
+      </section>
+
+      <section class="docs-section">
         <h2>Full-screen</h2>
         <p><code>[fullscreen]</code> takes the whole screen (capped at 560dp wide) for a task with real content — creating or editing an entry. The component builds a 56dp header: a close affordance, the headline, and your actions, over a divider. The rest of the content scrolls under it.</p>
         ${demo(`<nmui-button tonal id="demo-open-full">New event</nmui-button>
@@ -99,6 +114,7 @@ export function render(mount, nmui) {
   };
   wire("#demo-open-basic", "#demo-dlg-basic");
   wire("#demo-open-icon", "#demo-dlg-icon");
+  wire("#demo-open-divider", "#demo-dlg-divider");
   wire("#demo-open-full", "#demo-dlg-full");
   wire("#demo-open-events", "#demo-dlg-events");
 

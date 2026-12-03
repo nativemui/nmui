@@ -48,6 +48,13 @@ nmui-badge > dot {
   inset-inline-start: calc(100% - 12px);
 }
 
+/* Anchorless badge — no wrapped element (a count pill in a
+   menu item, for example): the dot flows in place instead of
+   hanging off an anchor's corner. */
+nmui-badge:not(:has(> :not(dot))) > dot {
+  position: static;
+}
+
 /* Small badge (no label): a 6dp dot in the anchor's corner. */
 nmui-badge > dot:empty {
   width: 6px;

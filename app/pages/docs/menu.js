@@ -64,6 +64,18 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
+        <h2>Badge</h2>
+        <p class="demo-hint">An <code>&lt;nmui-badge&gt;</code> in an item renders as a count pill on the trailing side (anatomy #5) — a number is the large badge, an empty one is the small dot. The badge is anchorless here, so its dot flows in place instead of hanging off a corner.</p>
+        ${demo(`<nmui-button id="m-badge-btn" tonal>Inbox</nmui-button>
+<nmui-menu anchor="m-badge-btn" id="m-badge">
+  <button value="inbox"><icon>inbox</icon>Inbox<nmui-badge>3</nmui-badge></button>
+  <button value="sent"><icon>send</icon>Sent</button>
+  <button value="drafts"><icon>draft</icon>Drafts<nmui-badge></nmui-badge></button>
+</nmui-menu>
+<output id="m-badge-out" class="docs-output">nothing picked yet</output>`)}
+      </section>
+
+      <section class="docs-section">
         <h2>Submenus</h2>
         <p class="demo-hint">A menu placed directly after an item becomes its submenu — the item gains a trailing arrow and opens it on click, ArrowRight, or hover. The submenu opens next to the parent menu item without overlapping it, flipping to the other side at the window edge.</p>
         <p class="demo-hint">Per the guidelines, submenus are best used on large screens where there's space. On compact windows use an alternative instead — take the user to a new surface (a page or a sheet) rather than cascading.</p>
@@ -284,5 +296,8 @@ export function render(mount, nmui) {
 
   wire("m-vsub-btn", "m-vsub", (e) =>
     show("#m-vsub-out", `picked: ${e.detail.value}`)
+  );
+  wire("m-badge-btn", "m-badge", (e) =>
+    show("#m-badge-out", `picked: ${e.detail.value}`)
   );
 }

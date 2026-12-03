@@ -69,14 +69,19 @@ nmui-dialog nmui-title {
   margin: 0 0 16px;
 }
 
-nmui-dialog > surface p {
+/* Scoped to [open] so the rule outranks host-page paragraph
+   styles (the docs page's .docs-section p sets a 16px bottom
+   margin, which used to leak into dialogs and push the actions
+   16px too far down). The surface only displays when open, so
+   the scoping changes nothing about the dialog itself. */
+nmui-dialog[open] > surface p {
   font: var(--md-sys-typescale-body-medium);
   letter-spacing: var(--md-sys-typescale-body-medium-tracking, 0.25px);
   color: var(--md-sys-color-on-surface-variant, #49454f);
   margin: 0;
 }
 
-nmui-dialog > surface p + p {
+nmui-dialog[open] > surface p + p {
   margin-top: 12px;
 }
 
@@ -85,6 +90,23 @@ nmui-dialog actions {
   justify-content: flex-end;
   gap: 8px;
   margin-top: 24px;
+}
+
+/* Basic dialog divider (optional, anatomy #5): an authored
+   <nmui-divider> between the supporting text and the actions
+   runs full-bleed to the surface edges, 1dp. It splits the
+   spec's 24dp body↔actions gap into 12 + 12 (the actions'
+   own 24dp top margin drops to 12 when they follow a divider).
+   Same treatment inside a full-screen dialog's <content>. */
+nmui-dialog surface > nmui-divider,
+nmui-dialog surface content > nmui-divider {
+  display: block;
+  margin: 12px -24px;
+}
+
+nmui-dialog surface > nmui-divider + actions,
+nmui-dialog surface content > nmui-divider + actions {
+  margin-top: 12px;
 }
 
 /* Full-screen: the surface fills the screen (capped at 560dp wide),

@@ -10,9 +10,10 @@ if (!document.adoptedStyleSheets.includes(dialogStyles)) {
  * Bare = basic dialog; [fullscreen] = full-screen dialog.
  *
  * Light DOM (basic): an optional <icon>, a <headline>, supporting
- * text, and an <actions> row of buttons. With an icon the headline
- * and text center; without one they start-align. The actions stay
- * at the end either way.
+ * text, an optional <nmui-divider> between the text and the
+ * actions (full-bleed, 1dp), and an <actions> row of buttons.
+ * With an icon the headline and text center; without one they
+ * start-align. The actions stay at the end either way.
  *
  *   <nmui-dialog id="confirm">
  *     <icon>delete</icon>
