@@ -580,3 +580,111 @@ nmui-date-picker years > button:focus-visible {
   outline: 2px solid var(--md-sys-color-primary, #6750a4);
   outline-offset: 2px;
 }
+
+/* -- full-screen (modal) -----------------------------------------------------
+   The guidelines' compact-breakpoint variant: the dialog covers the
+   screen (0 radius), months scroll vertically under a sticky weekday
+   row with a month label over each month, and the header gains the
+   close affordance. */
+
+nmui-date-picker[fullscreen] > dialog {
+  width: 100dvw;
+  height: 100dvh;
+  max-width: none;
+  /* The UA caps a modal dialog at 100vh − 2em − 6px; without
+     this the dialog stops 38px short of the screen bottom. */
+  max-height: none;
+  margin: 0;
+  border-radius: 0;
+}
+
+nmui-date-picker[fullscreen] > dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header: close button leading, headline next to it, the mode
+   toggle pushed to the trailing edge. */
+nmui-date-picker[fullscreen] dialog > header {
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px 0;
+}
+
+nmui-date-picker[fullscreen] dialog > header [mode] {
+  margin-inline-start: auto;
+}
+
+nmui-date-picker[fullscreen] dialog > divider {
+  flex: none;
+}
+
+/* The calendar header keeps only the month+year jump button,
+   centered — the prev/next pair goes, months scroll instead. */
+nmui-date-picker[fullscreen] cal-head {
+  flex: none;
+  justify-content: center;
+}
+
+nmui-date-picker[fullscreen] months-scroll {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-bottom: 8px;
+}
+
+nmui-date-picker[fullscreen] months-scroll > grid[sticky-dow] {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background-color: var(--md-sys-color-surface-container-high, #ece6f0);
+}
+
+/* Month label — the guidelines' full-screen anatomy element 14
+   (the range modal's "month subhead"): title-small, over each
+   month's grid, inset to the day columns. scroll-margin-top
+   clears the sticky weekday row when a month is jumped to. */
+nmui-date-picker[fullscreen] month-label {
+  display: block;
+  width: 360px;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 16px 12px 4px;
+  font: var(--md-sys-typescale-title-small, 500 14px/20px system-ui, sans-serif);
+  color: var(--md-sys-color-on-surface, #1c1b1f);
+  scroll-margin-top: 40px;
+}
+
+/* Cross-month range band halves: the single-grid :has rules only
+   join endpoints in the same grid. */
+nmui-date-picker[fullscreen] months-scroll day[band-end]::before {
+  inset-inline-start: 50%;
+  background-color: var(--md-sys-color-secondary-container, #e8def8);
+}
+
+nmui-date-picker[fullscreen] months-scroll day[band-start]::before {
+  inset-inline-end: 50%;
+  background-color: var(--md-sys-color-secondary-container, #e8def8);
+}
+
+/* The month/year lists fill the dialog instead of their fixed
+   single-grid heights. */
+nmui-date-picker[fullscreen] dialog > years {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+}
+
+nmui-date-picker[fullscreen] dialog > months {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+nmui-date-picker[fullscreen] actions {
+  flex: none;
+}

@@ -123,7 +123,11 @@ let uid = 0;
  * [range] = range selection, a modal configuration in the specs, so
  * [range] always opens the modal surface. The modal's supporting
  * text defaults to "Select date" / "Select date range"; override it
- * with [label].
+ * with [label]. [fullscreen] = the full-screen modal the guidelines
+ * recommend on compact breakpoints — add it to a [modal] or [range]
+ * picker (it does nothing on a docked one): the dialog covers the
+ * screen, months scroll vertically with a month label over each one,
+ * a close (×) button dismisses, and the confirm button reads Save.
  *
  * The calendar is tentative until confirmed: day clicks move the
  * selection, OK commits (field text, [value], and a "change" event),
@@ -158,9 +162,16 @@ class NMUIDatePicker extends HTMLElement {
   #sel = null; // tentative selection
   #selEnd = null;
   #swipeAt = 0; // when the last swipe paged the month (click guard)
+  #scrollToCursor = false; // full-screen: bring the cursor month into view on open / month jump
 
   get #modal() {
     return this.hasAttribute("modal") || this.hasAttribute("range");
+  }
+
+  // Full-screen is a modal configuration — on a docked picker the
+  // attribute is ignored.
+  get #fullscreen() {
+    return this.hasAttribute("fullscreen") && this.#modal;
   }
 
   get #range() {
@@ -316,8 +327,13 @@ class NMUIDatePicker extends HTMLElement {
     // #onSurfaceClick, so a swipe never also picks a day.
     let swipeStart = null;
     this.#surface.addEventListener("pointerdown", (e) => {
+      // Full-screen months scroll vertically — a swipe there
+      // must not page the cursor (its grids match "grid" too).
       swipeStart =
-        this.#view === "days" && e.target instanceof Element && e.target.closest("grid")
+        !this.#fullscreen &&
+        this.#view === "days" &&
+        e.target instanceof Element &&
+        e.target.closest("grid")
           ? { x: e.clientX, y: e.clientY }
           : null;
     });
@@ -371,9 +387,14 @@ class NMUIDatePicker extends HTMLElement {
     this.#cursor = new Date(anchor.getFullYear(), anchor.getMonth(), 1);
     this.#view = "days";
     this.setAttribute("open", "");
+    this.#scrollToCursor = this.#fullscreen;
     this.#render();
     if (this.#modal) {
       this.#surface.showModal();
+      if (this.#scrollToCursor) {
+        this.#scrollToCursor = false;
+        this.#scrollCursorIntoView();
+      }
       // Modal focus starts on the grid's resting day (the docked
       // surface leaves focus in the field instead).
       this.#surface
@@ -471,15 +492,41 @@ class NMUIDatePicker extends HTMLElement {
 
   /* -- rendering ------------------------------------------------------ */
 
+  // Bring the cursor month's label to the top of the full-screen
+  // scroll (just under the sticky weekday row, via the label's
+  // scroll-margin-top).
+  #scrollCursorIntoView() {
+    const key = `${this.#cursor.getFullYear()}-${String(this.#cursor.getMonth() + 1).padStart(2, "0")}`;
+    this.#surface.querySelector(`month-label[data-month="${key}"]`)?.scrollIntoView();
+  }
+
   #render() {
     const keepFocus = this.#surface.contains(document.activeElement)
       ? document.activeElement.dataset.fk
       : null;
+    // The full-screen months scroll resets on every re-render
+    // (innerHTML), so its scroll position is saved and restored —
+    // a day click must not yank the list back to the top.
+    const scrollTop = this.#surface.querySelector("months-scroll")?.scrollTop ?? null;
     this.#surface.innerHTML = this.#modal ? this.#modalHTML() : this.#dockedHTML();
     if (this.#view === "years") {
       this.#surface
         .querySelector("years [selected]")
         ?.scrollIntoView({ block: "center" });
+    }
+    if (scrollTop != null) {
+      const ms = this.#surface.querySelector("months-scroll");
+      if (ms) ms.scrollTop = scrollTop;
+    } else if (this.#scrollToCursor) {
+      // Opening, or jumping from the month/year list: bring the
+      // cursor month into view. Day clicks never set this — they
+      // keep the scroll where the user put it. During open() the
+      // dialog isn't shown yet (showModal comes after #render),
+      // so the flag stays set and open() scrolls after showing.
+      if (!this.#modal || this.#surface.open) {
+        this.#scrollToCursor = false;
+        this.#scrollCursorIntoView();
+      }
     }
     if (keepFocus) {
       this.#surface.querySelector(`[data-fk="${keepFocus}"]`)?.focus({ preventScroll: true });
@@ -492,7 +539,12 @@ class NMUIDatePicker extends HTMLElement {
     const monthName = dtf({ month: "long" }).format(this.#cursor);
     if (modal) {
       // Modal header: one combined month+year menu button (it opens
-      // the year view) and the prev/next month pair.
+      // the year view) and the prev/next month pair. Full-screen
+      // drops the pair — months scroll vertically there, so the
+      // menu button (the month/year jump) is the navigation.
+      if (this.#fullscreen) {
+        return `<cal-head><button type="button" menu-btn data-fk="menu" aria-haspopup="true" aria-expanded="${this.#view === "years"}">${monthName} ${y}<icon>arrow_drop_down</icon></button></cal-head>`;
+      }
       const prevLabel = this.#view === "months" ? "Previous year" : "Previous month";
       const nextLabel = this.#view === "months" ? "Next year" : "Next month";
       return `<cal-head><button type="button" menu-btn data-fk="menu" aria-haspopup="true" aria-expanded="${this.#view === "years"}">${monthName} ${y}<icon>arrow_drop_down</icon></button><span nav-btns><button type="button" icon-btn prev data-fk="prev" aria-label="${prevLabel}"><icon>chevron_left</icon></button><button type="button" icon-btn next data-fk="next" aria-label="${nextLabel}"><icon>chevron_right</icon></button></span></cal-head>`;
@@ -515,39 +567,112 @@ class NMUIDatePicker extends HTMLElement {
     return `<cal-head><span head-group><button type="button" icon-btn data-fk="pm" aria-label="${mPrev}"><icon>chevron_left</icon></button><button type="button" menu-btn data-fk="month" aria-haspopup="true" aria-expanded="${inMonths}" aria-label="${monthName}">${monthNameShort}<icon>arrow_drop_down</icon></button><button type="button" icon-btn data-fk="nm" aria-label="${mNext}"><icon>chevron_right</icon></button></span><span head-group><button type="button" icon-btn data-fk="py" aria-label="${yPrev}"><icon>chevron_left</icon></button><button type="button" menu-btn data-fk="year" aria-haspopup="true" aria-expanded="${inYears}">${y}<icon>arrow_drop_down</icon></button><button type="button" icon-btn data-fk="ny" aria-label="${yNext}"><icon>chevron_right</icon></button></span></cal-head>`;
   }
 
-  #daysHTML() {
-    const start = weekStart();
-    const todayIso = isoOf(new Date());
-    const selIso = this.#sel ? isoOf(this.#sel) : null;
-    const endIso = this.#selEnd ? isoOf(this.#selEnd) : null;
-    // Roving tabindex rests on the tentative selection, else today,
-    // else the 1st of the displayed month.
-    const tabIso =
-      selIso && parseISO(selIso)?.getMonth() === this.#cursor.getMonth()
-        ? selIso
-        : todayIso && parseISO(todayIso)?.getMonth() === this.#cursor.getMonth()
-          ? todayIso
-          : isoOf(new Date(this.#cursor.getFullYear(), this.#cursor.getMonth(), 1));
-
-    let html = `<grid>`;
-    for (let i = 0; i < 7; i++) {
-      const wd = new Date(2023, 0, 1 + ((start + i) % 7)); // 2023-01-01 was a Sunday
-      html += `<dow>${dtf({ weekday: "narrow" }).format(wd)}</dow>`;
-    }
-    for (const { date, outside } of monthCells(this.#cursor, start)) {
+  // The 42 cells of one month's grid, shared by the single grid
+  // and the full-screen month stack. ctx carries the ISO strings
+  // the cell states compare against; tabIso is the roving-tabindex
+  // day for the cursor month.
+  #monthCellsHTML(cursor, start, { todayIso, selIso, endIso, tabIso }) {
+    let html = "";
+    for (const { date, outside } of monthCells(cursor, start)) {
       const iso = isoOf(date);
       const inRange =
         this.#range && this.#sel && this.#selEnd && date > this.#sel && date < this.#selEnd;
+      // Cross-month range band: the single-grid :has rules only
+      // join endpoints in the same grid, so a range spanning two
+      // months gets its half-bands from these attributes instead.
+      // Same-month endpoints never carry them — the :has rules
+      // already paint those halves.
+      const bandEnd =
+        this.#fullscreen &&
+        iso === selIso &&
+        this.#selEnd &&
+        (this.#selEnd.getFullYear() !== date.getFullYear() ||
+          this.#selEnd.getMonth() !== date.getMonth());
+      const bandStart =
+        this.#fullscreen &&
+        iso === endIso &&
+        this.#sel &&
+        (this.#sel.getFullYear() !== date.getFullYear() ||
+          this.#sel.getMonth() !== date.getMonth());
       const attrs = [
         outside ? " outside" : "",
         iso === todayIso ? " today" : "",
         iso === selIso ? " starts" : "",
         iso === endIso ? " ends" : "",
         inRange ? " inrange" : "",
+        bandEnd ? " band-end" : "",
+        bandStart ? " band-start" : "",
       ].join("");
       html += `<day${attrs}><button type="button" data-iso="${iso}" data-fk="day-${iso}" tabindex="${iso === tabIso ? "0" : "-1"}" aria-label="${fmtFull(date)}"${this.#disabled(date) ? " disabled" : ""}>${date.getDate()}</button></day>`;
     }
+    return html;
+  }
+
+  // Roving tabindex rests on the tentative selection, else today,
+  // else the 1st of the displayed month.
+  #tabIsoFor(cursor) {
+    const selIso = this.#sel ? isoOf(this.#sel) : null;
+    const todayIso = isoOf(new Date());
+    return selIso && parseISO(selIso)?.getMonth() === cursor.getMonth()
+      ? selIso
+      : todayIso && parseISO(todayIso)?.getMonth() === cursor.getMonth()
+        ? todayIso
+        : isoOf(new Date(cursor.getFullYear(), cursor.getMonth(), 1));
+  }
+
+  #daysHTML() {
+    const start = weekStart();
+    const ctx = {
+      todayIso: isoOf(new Date()),
+      selIso: this.#sel ? isoOf(this.#sel) : null,
+      endIso: this.#selEnd ? isoOf(this.#selEnd) : null,
+      tabIso: this.#tabIsoFor(this.#cursor),
+    };
+    let html = `<grid>`;
+    for (let i = 0; i < 7; i++) {
+      const wd = new Date(2023, 0, 1 + ((start + i) % 7)); // 2023-01-01 was a Sunday
+      html += `<dow>${dtf({ weekday: "narrow" }).format(wd)}</dow>`;
+    }
+    html += this.#monthCellsHTML(this.#cursor, start, ctx);
     return html + `</grid>`;
+  }
+
+  // Full-screen months: a vertical scroll of months around the
+  // cursor (12 either side, clamped to [min]/[max]), each with
+  // its month label over the grid — the guidelines' full-screen
+  // anatomy element 14. One weekday row sticks to the top of
+  // the scroll instead of repeating per month.
+  #fullscreenHTML() {
+    const start = weekStart();
+    const ctx = {
+      todayIso: isoOf(new Date()),
+      selIso: this.#sel ? isoOf(this.#sel) : null,
+      endIso: this.#selEnd ? isoOf(this.#selEnd) : null,
+      tabIso: this.#tabIsoFor(this.#cursor),
+    };
+    const lo = new Date(this.#cursor.getFullYear(), this.#cursor.getMonth() - 12, 1);
+    const hi = new Date(this.#cursor.getFullYear(), this.#cursor.getMonth() + 12, 1);
+    if (this.#min) {
+      const m = new Date(this.#min.getFullYear(), this.#min.getMonth(), 1);
+      if (m > lo) lo.setTime(m.getTime());
+    }
+    if (this.#max) {
+      const m = new Date(this.#max.getFullYear(), this.#max.getMonth(), 1);
+      if (m < hi) hi.setTime(m.getTime());
+    }
+    let html = `<months-scroll><grid sticky-dow>`;
+    for (let i = 0; i < 7; i++) {
+      const wd = new Date(2023, 0, 1 + ((start + i) % 7));
+      html += `<dow>${dtf({ weekday: "narrow" }).format(wd)}</dow>`;
+    }
+    html += `</grid>`;
+    for (let m = new Date(lo); m <= hi; m = new Date(m.getFullYear(), m.getMonth() + 1, 1)) {
+      const key = `${m.getFullYear()}-${String(m.getMonth() + 1).padStart(2, "0")}`;
+      const label = `${dtf({ month: "long" }).format(m)} ${m.getFullYear()}`;
+      html += `<month-label data-month="${key}">${label}</month-label>`;
+      html += `<grid>${this.#monthCellsHTML(m, start, ctx)}</grid>`;
+    }
+    return html + `</months-scroll>`;
   }
 
   #monthsHTML() {
@@ -581,11 +706,14 @@ class NMUIDatePicker extends HTMLElement {
   #viewHTML() {
     if (this.#view === "months") return this.#monthsHTML();
     if (this.#view === "years") return this.#yearsHTML();
+    if (this.#fullscreen) return this.#fullscreenHTML();
     return this.#daysHTML();
   }
 
   #actionsHTML() {
-    return `<actions><button type="button" text-btn cancel data-fk="cancel">Cancel</button><button type="button" text-btn ok data-fk="ok">OK</button></actions>`;
+    // Full-screen confirms with Save, per the guidelines.
+    const ok = this.#fullscreen ? "Save" : "OK";
+    return `<actions><button type="button" text-btn cancel data-fk="cancel">Cancel</button><button type="button" text-btn ok data-fk="ok">${ok}</button></actions>`;
   }
 
   #dockedHTML() {
@@ -604,7 +732,12 @@ class NMUIDatePicker extends HTMLElement {
         this.#sel || new Date()
       );
     }
-    const head = `<header><div><supporting>${label}</supporting><headline large${this.#range ? " range" : ""}>${headline}</headline></div><button type="button" icon-btn mode data-fk="mode" aria-label="${this.#view === "input" ? "Show calendar" : "Type a date"}"><icon>${this.#view === "input" ? "calendar_month" : "edit"}</icon></button></header><divider></divider>`;
+    // Full-screen adds the close (×) affordance at the leading
+    // edge, per the guidelines — it dismisses like Cancel.
+    const closeBtn = this.#fullscreen
+      ? `<button type="button" icon-btn close data-fk="close" aria-label="Close"><icon>close</icon></button>`
+      : "";
+    const head = `<header>${closeBtn}<div><supporting>${label}</supporting><headline large${this.#range ? " range" : ""}>${headline}</headline></div><button type="button" icon-btn mode data-fk="mode" aria-label="${this.#view === "input" ? "Show calendar" : "Type a date"}"><icon>${this.#view === "input" ? "calendar_month" : "edit"}</icon></button></header><divider></divider>`;
 
     if (this.#view === "input") {
       const fields = this.#range
@@ -624,6 +757,7 @@ class NMUIDatePicker extends HTMLElement {
     if (!t) return;
 
     if (t.closest("[cancel]")) return this.#cancel(e);
+    if (t.closest("[data-fk='close']")) return this.#cancel(e);
     if (t.closest("[ok]")) {
       if (this.#view === "input") return this.#commitInputView(e);
       return this.#commit(e);
@@ -688,12 +822,14 @@ class NMUIDatePicker extends HTMLElement {
     if (monthBtn) {
       this.#cursor = new Date(this.#cursor.getFullYear(), Number(monthBtn.dataset.month), 1);
       this.#view = "days";
+      this.#scrollToCursor = this.#fullscreen;
       return this.#render();
     }
     const yearBtn = t.closest("[data-year]");
     if (yearBtn) {
       this.#cursor = new Date(Number(yearBtn.dataset.year), this.#cursor.getMonth(), 1);
       this.#view = "days";
+      this.#scrollToCursor = this.#fullscreen;
       return this.#render();
     }
     const dayBtn = t.closest("day > button");

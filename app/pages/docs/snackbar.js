@@ -41,11 +41,10 @@ export function render(mount, nmui) {
 
       <section class="docs-section">
         <h2>With close icon</h2>
-        <p>Mark any element <code>close</code> and it becomes the dismiss affordance — it dismisses <em>without</em> firing <code>action</code>. A dismiss action is optional, since plain snackbars dismiss themselves.</p>
+        <p>Put <code>close</code> on the snackbar and it builds the close icon itself — a standard icon button that dismisses <em>without</em> firing <code>action</code>. The close icon is not an action, so a close-only snackbar still auto-dismisses (this one is <code>persistent</code> so it stays until dismissed). Mark any child element <code>close</code> instead for a custom affordance.</p>
         ${demo(`<nmui-button tonal id="demo-offline">Go offline</nmui-button>
-<nmui-snackbar id="demo-closeable" persistent>
+<nmui-snackbar id="demo-closeable" persistent close>
   <span>You're offline. Changes will sync later.</span>
-  <nmui-button text icon close aria-label="Dismiss"><icon>close</icon></nmui-button>
 </nmui-snackbar>`)}
       </section>
 

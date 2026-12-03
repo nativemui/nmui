@@ -101,8 +101,13 @@ nmui-snackbar > :not(nmui-button):not(button):not([close]) {
 }
 
 /* Action: a text button in inverse-primary — never filled
-   or elevated inside a snackbar (guidelines). */
+   or elevated inside a snackbar (guidelines). The color must
+   reach the button's inner container, which carries its own
+   explicit color (primary) — a host color alone never shows
+   through, so the action used to render primary on the dark
+   bar instead of inverse-primary. */
 nmui-snackbar nmui-button,
+nmui-snackbar nmui-button[text] > container,
 nmui-snackbar > button:not([close]) {
   color: var(--md-sys-color-inverse-primary, #d0bcff);
   flex: none;
@@ -122,9 +127,16 @@ nmui-snackbar[long-action] > button:not([close]) {
   margin-left: auto;
 }
 
-/* Close affordance: 24dp icon, inverse-on-surface. */
+/* Close affordance: 24dp icon, inverse-on-surface. Same
+   container reach-through as the action — the icon button's
+   container carries on-surface-variant explicitly, so the
+   close glyph used to render dark-on-dark. */
 nmui-snackbar [close] {
   flex: none;
+  color: var(--md-sys-color-inverse-on-surface, #f5eff7);
+}
+
+nmui-snackbar nmui-button[icon][close] > container {
   color: var(--md-sys-color-inverse-on-surface, #f5eff7);
 }
 

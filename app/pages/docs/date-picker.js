@@ -54,7 +54,16 @@ export function render(mount, nmui) {
   <label>Trip</label>
   <input>
 </nmui-date-picker>`)}
-        <p class="docs-note">Not in this pass: the full-screen modal the guidelines recommend on compact breakpoints, and scroll-wheel month navigation. Swipe navigation <em>is</em> in: swipe the day grid left for the next month, right for the previous one (the modal surface swipes too).</p>
+        <p class="docs-note">Not in this pass: scroll-wheel month navigation. Swipe navigation <em>is</em> in: swipe the day grid left for the next month, right for the previous one (the modal surface swipes too).</p>
+      </section>
+
+      <section class="docs-section">
+        <h2>Full-screen</h2>
+        <p><code>[fullscreen]</code> on a <code>[modal]</code> or <code>[range]</code> picker is the full-screen modal the guidelines recommend on compact breakpoints: the dialog covers the screen (0 radius), months scroll vertically — twelve either side of the cursor, clamped to <code>[min]</code> / <code>[max]</code> — each with its <strong>month label</strong> over the grid and the weekday row stuck to the top. The header gains a close (×) button that dismisses like Cancel, the prev/next arrows go (scrolling is the navigation; the month+year button still jumps), and the confirm button reads <strong>Save</strong>. A range spanning two months keeps its band across the boundary.</p>
+        ${demo(`<nmui-date-picker modal range fullscreen value="2026-11-10" end="2026-11-17">
+  <label>Trip</label>
+  <input>
+</nmui-date-picker>`)}
       </section>
 
       <section class="docs-section">

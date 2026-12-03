@@ -19,7 +19,12 @@ if (!document.adoptedStyleSheets.includes(snackbarStyles)) {
  * Children: the message in a <span> (or any element — the
  * first non-button child is the message slot), at most ONE
  * action (an <nmui-button text> or <button>), and an
- * optional close affordance marked [close].
+ * optional close affordance. Put [close] on the host and the
+ * component builds it itself (a standard icon button with
+ * a close glyph); mark any child element [close] instead
+ * for a custom affordance. Either way it dismisses without
+ * firing "action", and it is not an action — a close-only
+ * snackbar still auto-dismisses.
  *
  * Timing (accessibility spec): a snackbar WITH an action
  * never auto-dismisses — it stays until the action is taken
@@ -63,6 +68,20 @@ class NMUISnackbar extends HTMLElement {
       this.prepend(this.#msg);
     }
 
+    // [close] on the host builds the close affordance itself —
+    // a standard icon button with a close glyph, appended after
+    // the message and action. An authored [close] child is left
+    // alone and still works.
+    if (this.hasAttribute("close") && !this.querySelector(":scope > [close]")) {
+      const closeBtn = document.createElement("nmui-button");
+      closeBtn.setAttribute("icon", "");
+      closeBtn.setAttribute("standard", "");
+      closeBtn.setAttribute("close", "");
+      closeBtn.setAttribute("aria-label", "Dismiss");
+      closeBtn.innerHTML = "<icon>close</icon>";
+      this.appendChild(closeBtn);
+    }
+
     this.addEventListener("click", (e) => {
       const el = e.target instanceof Element ? e.target : null;
       if (!el) return;
@@ -100,7 +119,13 @@ class NMUISnackbar extends HTMLElement {
   }
 
   #hasAction() {
-    return !!this.querySelector(":scope > nmui-button, :scope > button:not([close])");
+    // A close affordance is not an action — a close-only
+    // snackbar still auto-dismisses (before this, any
+    // nmui-button child counted, so a close button alone
+    // kept the bar up forever).
+    return !!this.querySelector(
+      ":scope > nmui-button:not([close]), :scope > button:not([close])"
+    );
   }
 
   #opened() {
