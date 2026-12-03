@@ -123,7 +123,14 @@ class NMUITimePicker extends HTMLElement {
     this.#render();
 
     this.#input.addEventListener("click", () => this.open());
-    this.#input.addEventListener("focus", () => this.open());
+    // Focus opens the picker only when it is inline. A modal dialog
+    // restores focus to the field when it closes, so a focus-opens
+    // listener on a modal would reopen it the instant OK/Cancel
+    // closed it. (The date picker guards its focus listener the
+    // same way; a modal picker still opens from a tap or its toggle.)
+    this.#input.addEventListener("focus", () => {
+      if (!this.#modal) this.open();
+    });
     this.#surface.addEventListener("click", (e) => this.#onSurfaceClick(e));
     this.#surface.addEventListener("pointerdown", (e) => this.#onDialPointer(e));
     this.#surface.addEventListener("pointermove", (e) => this.#onDialPointer(e));
