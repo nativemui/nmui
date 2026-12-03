@@ -1,0 +1,41 @@
+# Publish @nativemui/nmui to npm whenever package.json changes on main.
+# Uses npm trusted publishing (OIDC) — no token, no secret, nothing
+# to rotate. The trust is configured on the package page on npmjs.com:
+# Settings -> Trusted publishing -> GitHub Actions, owner "nativemui",
+# repo "nmui", workflow filename "publish-npm.yml". When you add it,
+# ALLOW DIRECT PUBLISHING: trusted publishers created after Sep 2026
+# only allow staged publishing unless you tick npm publish.
+# The version-exists check means pushing without a version bump does
+# nothing, and re-pushing the same version never fails the build.
+
+name: Publish to npm
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - package.json
+
+permissions:
+  contents: read
+  id-token: write # required: lets the runner prove itself to npm
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24 # bundles npm 11; trusted publishing needs npm 11.5.1+
+          registry-url: https://registry.npmjs.org
+      - name: Ensure a new-enough npm
+        run: npm install -g npm@latest
+      - name: Publish if this version is new
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if npm view "@nativemui/nmui@$VERSION" version 2>/dev/null; then
+            echo "v$VERSION is already on npm — nothing to publish."
+          else
+            npm publish
+          fi
