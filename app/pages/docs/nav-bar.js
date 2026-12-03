@@ -33,6 +33,17 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
+        <h2>Badges</h2>
+        <p>A badge rides on a destination's icon, like the rail's: wrap the icon in an <code>&lt;nmui-badge&gt;</code>. Text is the large pill, empty is the small dot — both sit on the icon's top-trailing corner in the compact and the horizontal layouts.</p>
+        ${demo(`<nmui-navigation bar>
+  <button selected><icon>home</icon>Home</button>
+  <button><nmui-badge>3<icon>mail</icon></nmui-badge>Inbox</button>
+  <button><nmui-badge><icon>drafts</icon></nmui-badge>Drafts</button>
+  <button><icon>settings</icon>Settings</button>
+</nmui-navigation>`)}
+      </section>
+
+      <section class="docs-section">
         <h2>Label behaviour — [labels-selected]</h2>
         ${demo(`<nmui-navigation bar labels-selected>
   ${DESTS}

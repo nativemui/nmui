@@ -125,12 +125,16 @@ nmui-tabs > button > nmui-badge {
   pointer-events: none;
 }
 
-/* On a stacked tab the badge overlaps the icon (6dp). */
+/* On a stacked tab the badge overlaps the icon: 6dp, per the
+   specs measurements table. The top puts the badge's bottom
+   14dp below the icon's top edge — the badge component's own
+   placement (the icon sits 9dp down in the 64dp tab, so the
+   badge's top is 7dp). */
 nmui-tabs[stacked] > a > nmui-badge,
 nmui-tabs[stacked] > button > nmui-badge {
   position: absolute;
-  top: 8px;
-  left: calc(50% + 3px);
+  top: 7px;
+  left: calc(50% + 6px);
   margin: 0;
 }
 

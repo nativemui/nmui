@@ -146,6 +146,13 @@ nmui-navigation[rail][expanded] > destinations {
   padding-inline: 16px;
 }
 
+/* Divider: an authored <nmui-divider> between destinations
+   runs the rail's width. */
+nmui-navigation[rail] > destinations > nmui-divider {
+  flex: none;
+  width: 100%;
+}
+
 nmui-navigation[rail] > destinations :is(a, button) {
   position: relative;
   display: flex;
@@ -182,8 +189,11 @@ nmui-navigation[rail][labels-out] > destinations :is(a, button) > label {
 }
 
 /* The icon: outlined while inactive, filled on the selected
-   destination; a second icon marked [selected] swaps the glyph. */
-nmui-navigation[rail] > destinations :is(a, button) > indicator > icon {
+   destination; a second icon marked [selected] swaps the glyph.
+   Each rule also matches a badged icon (indicator > badge >
+   icon), so a badged destination gets the same treatment. */
+nmui-navigation[rail] > destinations :is(a, button) > indicator > icon,
+nmui-navigation[rail] > destinations :is(a, button) > indicator > nmui-badge > icon {
   font-size: 24px;
   font-variation-settings:
     "FILL" 0,
@@ -192,7 +202,8 @@ nmui-navigation[rail] > destinations :is(a, button) > indicator > icon {
     "opsz" 24;
 }
 
-nmui-navigation[rail] > destinations :is(a, button)[selected] > indicator > icon {
+nmui-navigation[rail] > destinations :is(a, button)[selected] > indicator > icon,
+nmui-navigation[rail] > destinations :is(a, button)[selected] > indicator > nmui-badge > icon {
   font-variation-settings:
     "FILL" 1,
     "wght" 400,
@@ -200,15 +211,18 @@ nmui-navigation[rail] > destinations :is(a, button)[selected] > indicator > icon
     "opsz" 24;
 }
 
-nmui-navigation[rail] > destinations :is(a, button):not([selected]) > indicator > icon[selected] {
+nmui-navigation[rail] > destinations :is(a, button):not([selected]) > indicator > icon[selected],
+nmui-navigation[rail] > destinations :is(a, button):not([selected]) > indicator > nmui-badge > icon[selected] {
   display: none;
 }
 
-nmui-navigation[rail] > destinations :is(a, button)[selected] > indicator > icon[selected] {
+nmui-navigation[rail] > destinations :is(a, button)[selected] > indicator > icon[selected],
+nmui-navigation[rail] > destinations :is(a, button)[selected] > indicator > nmui-badge > icon[selected] {
   display: inline-flex;
 }
 
-nmui-navigation[rail] > destinations :is(a, button)[selected] > indicator:has(> icon[selected]) > icon:not([selected]) {
+nmui-navigation[rail] > destinations :is(a, button)[selected] > indicator:has(> icon[selected]) > icon:not([selected]),
+nmui-navigation[rail] > destinations :is(a, button)[selected] > indicator:has(> nmui-badge > icon[selected]) > nmui-badge > icon:not([selected]) {
   display: none;
 }
 
@@ -442,7 +456,8 @@ nmui-navigation[rail][expanded] > destinations :is(a, button)[data-group-active]
   color: var(--md-sys-color-primary, #6750a4);
 }
 
-nmui-navigation[rail][expanded] > destinations :is(a, button)[data-group-active]:has(+ section[open]) > indicator > icon {
+nmui-navigation[rail][expanded] > destinations :is(a, button)[data-group-active]:has(+ section[open]) > indicator > icon,
+nmui-navigation[rail][expanded] > destinations :is(a, button)[data-group-active]:has(+ section[open]) > indicator > nmui-badge > icon {
   font-variation-settings:
     "FILL" 1,
     "wght" 400,
@@ -458,7 +473,8 @@ nmui-navigation[rail][expanded] > destinations :is(a, button)[data-group-active]
   color: var(--md-sys-color-on-secondary-container, #4a4458);
 }
 
-nmui-navigation[rail][expanded] > destinations :is(a, button)[data-group-active]:has(+ section:not([open])) > indicator > icon {
+nmui-navigation[rail][expanded] > destinations :is(a, button)[data-group-active]:has(+ section:not([open])) > indicator > icon,
+nmui-navigation[rail][expanded] > destinations :is(a, button)[data-group-active]:has(+ section:not([open])) > indicator > nmui-badge > icon {
   font-variation-settings:
     "FILL" 1,
     "wght" 400,
@@ -605,8 +621,11 @@ nmui-navigation[bar] > destinations :is(a, button) > indicator {
 }
 
 /* Outlined while inactive, filled on the selected destination;
-   a second icon marked [selected] swaps the glyph, like the rail. */
-nmui-navigation[bar] > destinations :is(a, button) > indicator > icon {
+   a second icon marked [selected] swaps the glyph, like the rail.
+   Each rule also matches a badged icon (indicator > badge >
+   icon). */
+nmui-navigation[bar] > destinations :is(a, button) > indicator > icon,
+nmui-navigation[bar] > destinations :is(a, button) > indicator > nmui-badge > icon {
   font-size: 24px;
   font-variation-settings:
     "FILL" 0,
@@ -615,7 +634,8 @@ nmui-navigation[bar] > destinations :is(a, button) > indicator > icon {
     "opsz" 24;
 }
 
-nmui-navigation[bar] > destinations :is(a, button)[selected] > indicator > icon {
+nmui-navigation[bar] > destinations :is(a, button)[selected] > indicator > icon,
+nmui-navigation[bar] > destinations :is(a, button)[selected] > indicator > nmui-badge > icon {
   font-variation-settings:
     "FILL" 1,
     "wght" 400,
@@ -623,15 +643,18 @@ nmui-navigation[bar] > destinations :is(a, button)[selected] > indicator > icon 
     "opsz" 24;
 }
 
-nmui-navigation[bar] > destinations :is(a, button):not([selected]) > indicator > icon[selected] {
+nmui-navigation[bar] > destinations :is(a, button):not([selected]) > indicator > icon[selected],
+nmui-navigation[bar] > destinations :is(a, button):not([selected]) > indicator > nmui-badge > icon[selected] {
   display: none;
 }
 
-nmui-navigation[bar] > destinations :is(a, button)[selected] > indicator > icon[selected] {
+nmui-navigation[bar] > destinations :is(a, button)[selected] > indicator > icon[selected],
+nmui-navigation[bar] > destinations :is(a, button)[selected] > indicator > nmui-badge > icon[selected] {
   display: inline-flex;
 }
 
-nmui-navigation[bar] > destinations :is(a, button)[selected] > indicator:has(> icon[selected]) > icon:not([selected]) {
+nmui-navigation[bar] > destinations :is(a, button)[selected] > indicator:has(> icon[selected]) > icon:not([selected]),
+nmui-navigation[bar] > destinations :is(a, button)[selected] > indicator:has(> nmui-badge > icon[selected]) > nmui-badge > icon:not([selected]) {
   display: none;
 }
 

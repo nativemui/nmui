@@ -59,6 +59,35 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
+        <h2>Badges</h2>
+        <p>A badge rides on a destination's icon: wrap the icon in an <code>&lt;nmui-badge&gt;</code> — <code>&lt;nmui-badge&gt;3&lt;icon&gt;mail&lt;/icon&gt;&lt;/nmui-badge&gt;</code>. Text is the large pill, empty is the small dot; the badge stays anchored to the icon when the destination is selected or the rail switches variants.</p>
+        ${demo(`<div class="nav-demo">
+  <nmui-navigation rail collapsed>
+    <button selected><icon>home</icon>Home</button>
+    <button><nmui-badge>3<icon>mail</icon></nmui-badge>Inbox</button>
+    <button><nmui-badge><icon>favorite</icon></nmui-badge>Favorites</button>
+    <button><icon>settings</icon>Settings</button>
+  </nmui-navigation>
+  <div class="nav-demo-body">Inbox carries a count, Favorites a dot.</div>
+</div>`)}
+      </section>
+
+      <section class="docs-section">
+        <h2>Divider</h2>
+        <p>An <code>&lt;nmui-divider&gt;</code> between destinations separates groups of destinations — it moves into the destinations with them and runs the rail's width.</p>
+        ${demo(`<div class="nav-demo">
+  <nmui-navigation rail expanded>
+    <button selected><icon>home</icon>Home</button>
+    <button><icon>search</icon>Search</button>
+    <nmui-divider></nmui-divider>
+    <button><icon>favorite</icon>Favorites</button>
+    <button><icon>settings</icon>Settings</button>
+  </nmui-navigation>
+  <div class="nav-demo-body">Main destinations above the line, the rest below it.</div>
+</div>`)}
+      </section>
+
+      <section class="docs-section">
         <h2>Secondary destinations — groups with a toggle parent</h2>
         ${demo(`<div class="nav-demo">
   <nmui-navigation rail expanded>

@@ -48,6 +48,13 @@ if (!document.adoptedStyleSheets.includes(NavigationStyles)) {
  *   <nmui-button fab>  the rail's action — moved into the header zone
  *   <header>           optional authored header (menu button, brand…),
  *                      always at the top, above the FAB
+ *   <nmui-divider>     a divider between destinations, moved into
+ *                      the destinations with them
+ *   Destinations take a badge on the icon: wrap the icon in an
+ *   <nmui-badge> — <nmui-badge>3<icon>mail</icon></nmui-badge> —
+ *   and the badge rides along into the indicator, still anchored
+ *   to the icon. Empty is the small dot, text is the large pill.
+ *   The same authoring works in the bar.
  *
  *   [center]  destinations align to the center (top is the default)
  *
@@ -120,11 +127,16 @@ class NMUINavigation extends HTMLElement {
 
     // Everything else that navigates becomes a destination. A
     // <section> moves as a whole — its destinations are secondaries.
+    // A divider moves with them, between the destinations it
+    // separates.
     const destinations = document.createElement("destinations");
     [...this.children].forEach((el) => {
       if (
         el !== header &&
-        (el.tagName === "A" || el.tagName === "BUTTON" || el.tagName === "SECTION")
+        (el.tagName === "A" ||
+          el.tagName === "BUTTON" ||
+          el.tagName === "SECTION" ||
+          el.tagName === "NMUI-DIVIDER")
       ) {
         destinations.appendChild(el);
       }
@@ -142,9 +154,14 @@ class NMUINavigation extends HTMLElement {
     // The active indicator hugs the icon: wrap each destination's icons.
     // The label text gets its own element too, so it can fade on its
     // own when the variant switches. Section destinations included.
+    // A badge wrapping the icon moves as a unit — the badge stays
+    // the icon's anchor, so the dot lands on the icon's corner.
     [...destinations.querySelectorAll("a, button")].forEach((dest) => {
       const icons = [...dest.childNodes].filter(
-        (n) => n instanceof Element && n.tagName === "ICON"
+        (n) =>
+          n instanceof Element &&
+          (n.tagName === "ICON" ||
+            (n.tagName === "NMUI-BADGE" && n.querySelector(":scope > icon")))
       );
       if (icons.length) {
         const indicator = document.createElement("indicator");
@@ -236,9 +253,13 @@ class NMUINavigation extends HTMLElement {
 
     // Same wrapping as the rail: icons into an <indicator> pill,
     // label text into a <label>, so each animates on its own.
+    // A badge wrapping the icon moves as a unit, like the rail's.
     [...destinations.querySelectorAll("a, button")].forEach((dest) => {
       const icons = [...dest.childNodes].filter(
-        (n) => n instanceof Element && n.tagName === "ICON"
+        (n) =>
+          n instanceof Element &&
+          (n.tagName === "ICON" ||
+            (n.tagName === "NMUI-BADGE" && n.querySelector(":scope > icon")))
       );
       if (icons.length) {
         const indicator = document.createElement("indicator");
@@ -408,9 +429,15 @@ class NMUINavigation extends HTMLElement {
     this.dispatchEvent(
       new CustomEvent("change", {
         detail: {
+          // The label's own text, not the destination's whole
+          // textContent — that concatenates the icon ligature
+          // ("mail") and, on a badged destination, the badge
+          // count ("3mailInbox"). Icon-only destinations have
+          // no label and fall back to it.
           value:
             dest.getAttribute("value") ||
             dest.getAttribute("href") ||
+            dest.querySelector(":scope > label")?.textContent.trim() ||
             dest.textContent.trim(),
           destination: dest,
         },
