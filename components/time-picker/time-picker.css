@@ -1,4 +1,4 @@
-/* nmui-time-picker — M3 time field over a native time input. */
+/* nmui-time-picker — M3 time picker: scroll, input and dial views. */
 
 nmui-time-picker {
   display: inline-flex;
@@ -8,11 +8,12 @@ nmui-time-picker {
   position: relative;
 }
 
+/* ---------- the field (a trigger — typing lives in the input view) ---------- */
+
 nmui-time-picker > input {
   font: inherit;
   font-size: 16px;
   color: var(--md-sys-color-on-surface, #1c1b1f);
-  color-scheme: light;
   background-color: var(--md-sys-color-surface-container-highest, #e6e0e9);
   border: 0;
   border-bottom: 1px solid var(--md-sys-color-on-surface-variant, #49454f);
@@ -21,10 +22,7 @@ nmui-time-picker > input {
   outline: none;
   width: 100%;
   box-sizing: border-box;
-}
-
-[theme="dark"] nmui-time-picker > input {
-  color-scheme: dark;
+  cursor: pointer;
 }
 
 nmui-time-picker > input:focus {
@@ -45,18 +43,31 @@ nmui-time-picker:focus-within > label {
   color: var(--md-sys-color-primary, #6750a4);
 }
 
-nmui-time-picker > icon {
+nmui-time-picker > button.toggle {
   position: absolute;
-  top: 20px;
-  inset-inline-end: 12px;
+  top: 8px;
+  inset-inline-end: 8px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full, 999px);
+  background: transparent;
   color: var(--md-sys-color-on-surface-variant, #49454f);
-  line-height: 0;
-  pointer-events: none;
+  cursor: pointer;
 }
 
-nmui-time-picker > icon svg {
-  width: 24px;
-  height: 24px;
+nmui-time-picker > button.toggle:hover {
+  background-color: color-mix(in srgb,
+    var(--md-sys-color-on-surface-variant, #49454f) 8%, transparent);
+}
+
+nmui-time-picker > button.toggle > icon {
+  font-size: 24px;
+  line-height: 1;
 }
 
 nmui-time-picker[outlined] > input {
@@ -75,4 +86,415 @@ nmui-time-picker[outlined] > label {
   top: -8px;
   padding: 0 4px;
   background: var(--md-sys-color-surface, #fef7ff);
+}
+
+nmui-time-picker[error] > input {
+  border-bottom-color: var(--md-sys-color-error, #b3261e);
+}
+
+nmui-time-picker[error] > input:focus {
+  border-bottom-color: var(--md-sys-color-error, #b3261e);
+}
+
+nmui-time-picker[error] > label {
+  color: var(--md-sys-color-error, #b3261e);
+}
+
+nmui-time-picker[outlined][error] > input {
+  border-color: var(--md-sys-color-error, #b3261e);
+}
+
+/* ---------- the surface: inline panel or modal dialog ---------- */
+
+nmui-time-picker panel.time-surface {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 30;
+  width: max-content;
+  padding: 24px;
+  box-sizing: border-box;
+  background-color: var(--md-sys-color-surface-container-high, #ece6f0);
+  color: var(--md-sys-color-on-surface, #1c1b1f);
+  border-radius: var(--md-sys-shape-corner-extra-large, 28px);
+  box-shadow: var(--md-sys-elevation-level2, 0 1px 2px rgb(0 0 0 / 0.3), 0 2px 6px 2px rgb(0 0 0 / 0.15));
+}
+
+nmui-time-picker panel.time-surface[open] {
+  display: block;
+}
+
+nmui-time-picker dialog.time-surface {
+  margin: auto;
+  border: 0;
+  padding: 24px;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  background-color: var(--md-sys-color-surface-container-high, #ece6f0);
+  color: var(--md-sys-color-on-surface, #1c1b1f);
+  border-radius: var(--md-sys-shape-corner-extra-large, 28px);
+  box-shadow: var(--md-sys-elevation-level3, 0 4px 8px 3px rgb(0 0 0 / 0.15), 0 1px 3px rgb(0 0 0 / 0.3));
+}
+
+nmui-time-picker dialog.time-surface::backdrop {
+  background-color: color-mix(in srgb,
+    var(--md-sys-color-scrim, #000000) 32%, transparent);
+}
+
+nmui-time-picker .time-surface header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+nmui-time-picker .time-surface header .support {
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--md-sys-color-on-surface-variant, #49454f);
+  margin-bottom: 4px;
+}
+
+nmui-time-picker .time-surface header headline {
+  display: flex;
+  align-items: baseline;
+  margin: 0;
+}
+
+nmui-time-picker .time-surface header .hm {
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font: inherit;
+  color: var(--md-sys-color-on-surface, #1c1b1f);
+  cursor: pointer;
+}
+
+nmui-time-picker .time-surface header .hm[selected] {
+  color: var(--md-sys-color-primary, #6750a4);
+}
+
+nmui-time-picker .time-surface header .hm:hover {
+  background-color: color-mix(in srgb,
+    var(--md-sys-color-on-surface, #1c1b1f) 8%, transparent);
+}
+
+nmui-time-picker .time-surface header .colon {
+  color: var(--md-sys-color-on-surface-variant, #49454f);
+}
+
+nmui-time-picker .time-surface header button.mode {
+  margin-inline-start: auto;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full, 999px);
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant, #49454f);
+  cursor: pointer;
+}
+
+nmui-time-picker .time-surface header button.mode:hover {
+  background-color: color-mix(in srgb,
+    var(--md-sys-color-on-surface-variant, #49454f) 8%, transparent);
+}
+
+nmui-time-picker .time-surface header button.mode > icon {
+  font-size: 24px;
+  line-height: 1;
+}
+
+nmui-time-picker .time-surface content {
+  display: block;
+  margin-top: 16px;
+}
+
+nmui-time-picker .time-surface .hint {
+  margin: 16px 0 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--md-sys-color-on-surface-variant, #49454f);
+  text-align: center;
+}
+
+nmui-time-picker .time-surface actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+nmui-time-picker .time-surface actions > button {
+  min-height: 40px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full, 999px);
+  background: transparent;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--md-sys-color-primary, #6750a4);
+  cursor: pointer;
+}
+
+nmui-time-picker .time-surface actions > button:hover {
+  background-color: color-mix(in srgb,
+    var(--md-sys-color-primary, #6750a4) 8%, transparent);
+}
+
+/* ---------- the period selector (AM/PM) ---------- */
+
+nmui-time-picker .time-surface period {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  width: 52px;
+  border: 1px solid var(--md-sys-color-outline, #79747e);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+nmui-time-picker .time-surface period > button {
+  flex: 1;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--md-sys-color-on-surface-variant, #49454f);
+  cursor: pointer;
+}
+
+nmui-time-picker .time-surface period > button[selected] {
+  background-color: var(--md-sys-color-primary-container, #eaddff);
+  color: var(--md-sys-color-on-primary-container, #4f378b);
+}
+
+nmui-time-picker .time-surface header period {
+  height: 80px;
+  margin-top: 4px;
+}
+
+nmui-time-picker .time-surface input-row period {
+  height: 72px;
+}
+
+/* ---------- scroll view ---------- */
+
+nmui-time-picker .time-surface scroll-cols {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+nmui-time-picker .time-surface col-wrap {
+  position: relative;
+  width: 64px;
+}
+
+nmui-time-picker .time-surface col-wrap:has(scroll-col[data-col="period"]) {
+  width: 72px;
+}
+
+nmui-time-picker .time-surface scroll-col {
+  display: block;
+  height: 240px;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  padding-block: 96px;
+  box-sizing: border-box;
+}
+
+nmui-time-picker .time-surface scroll-col::-webkit-scrollbar {
+  display: none;
+}
+
+nmui-time-picker .time-surface scroll-col .row {
+  display: block;
+  width: 100%;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  scroll-snap-align: center;
+  font-size: 22px;
+  line-height: 28px;
+  color: var(--md-sys-color-on-surface, #1c1b1f);
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+}
+
+nmui-time-picker .time-surface scroll-col .row[selected] {
+  color: var(--md-sys-color-on-primary-container, #4f378b);
+}
+
+nmui-time-picker .time-surface col-wrap band {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 48px;
+  transform: translateY(-50%);
+  background-color: var(--md-sys-color-primary-container, #eaddff);
+  border-radius: var(--md-sys-shape-corner-extra-large, 28px);
+  z-index: 0;
+}
+
+nmui-time-picker .time-surface sep {
+  align-self: center;
+  font-size: 22px;
+  line-height: 28px;
+  color: var(--md-sys-color-on-surface, #1c1b1f);
+}
+
+/* ---------- input view ---------- */
+
+nmui-time-picker .time-surface input-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+nmui-time-picker .time-surface input-row input {
+  width: 96px;
+  height: 72px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--md-sys-color-on-surface-variant, #49454f);
+  border-radius: var(--md-sys-shape-corner-extra-small, 4px) var(--md-sys-shape-corner-extra-small, 4px) 0 0;
+  background-color: var(--md-sys-color-surface-container-highest, #e6e0e9);
+  font-size: 24px;
+  line-height: 32px;
+  text-align: center;
+  color: var(--md-sys-color-on-surface, #1c1b1f);
+  outline: none;
+  box-sizing: border-box;
+}
+
+nmui-time-picker .time-surface input-row input:focus {
+  border-bottom: 2px solid var(--md-sys-color-primary, #6750a4);
+}
+
+nmui-time-picker .time-surface input-row input[aria-invalid="true"] {
+  border-bottom: 2px solid var(--md-sys-color-error, #b3261e);
+  color: var(--md-sys-color-error, #b3261e);
+}
+
+/* ---------- dial view ---------- */
+
+nmui-time-picker .time-surface dial-face {
+  display: block;
+  position: relative;
+  width: 256px;
+  height: 256px;
+  margin: 8px auto 0;
+  border-radius: 50%;
+  background-color: var(--md-sys-color-surface-container-highest, #e6e0e9);
+  touch-action: none;
+  user-select: none;
+}
+
+nmui-time-picker .time-surface dial-face track {
+  position: absolute;
+  left: 127px;
+  width: 2px;
+  background-color: var(--md-sys-color-primary, #6750a4);
+  transform-origin: 50% 100%;
+  z-index: 0;
+}
+
+nmui-time-picker .time-surface dial-face center-dot {
+  position: absolute;
+  left: 124px;
+  top: 124px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--md-sys-color-primary, #6750a4);
+  z-index: 1;
+}
+
+nmui-time-picker .time-surface dial-face .num {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 22px;
+  line-height: 28px;
+  color: var(--md-sys-color-on-surface-variant, #49454f);
+  cursor: pointer;
+  z-index: 1;
+}
+
+nmui-time-picker .time-surface dial-face .num.inner {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+nmui-time-picker .time-surface dial-face .num:hover {
+  background-color: color-mix(in srgb,
+    var(--md-sys-color-on-surface, #1c1b1f) 8%, transparent);
+}
+
+nmui-time-picker .time-surface dial-face .num[selected] {
+  background-color: var(--md-sys-color-primary, #6750a4);
+  color: var(--md-sys-color-on-primary, #ffffff);
+}
+
+nmui-time-picker .time-surface dial-face .num[selected]:hover {
+  background-color: var(--md-sys-color-primary, #6750a4);
+}
+
+/* ---------- horizontal dial layout ---------- */
+
+nmui-time-picker[horizontal] dialog.time-surface[open] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+nmui-time-picker[horizontal] dialog.time-surface header {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 216px;
+  flex: none;
+}
+
+nmui-time-picker[horizontal] dialog.time-surface header button.mode {
+  margin-inline-start: 0;
+}
+
+nmui-time-picker[horizontal] dialog.time-surface header period {
+  flex-direction: row;
+  width: 216px;
+  height: 38px;
+  margin-top: 0;
+}
+
+nmui-time-picker[horizontal] dialog.time-surface content {
+  margin-top: 0;
+}
+
+nmui-time-picker[horizontal] dialog.time-surface actions {
+  flex-basis: 100%;
 }

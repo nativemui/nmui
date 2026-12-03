@@ -170,6 +170,10 @@ export function render(mount, nmui) {
             <strong>Date picker</strong>
             <span>Docked, modal, and range</span>
           </a>
+          <a data-link href="/docs/time-picker" class="docs-card">
+            <strong>Time picker</strong>
+            <span>Scroll, input, and dial</span>
+          </a>
           <a data-link href="/docs/dialog" class="docs-card">
             <strong>Dialog</strong>
             <span>Modal surface with scrim</span>
