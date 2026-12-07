@@ -327,6 +327,31 @@
   }
 }
 
+/* Motion curves chart: the six Expressive springs plotted from
+   their linear() stops, with a dash-pattern legend. */
+.motion-curves-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 8px;
+}
+
+.motion-curves-legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  padding: 0;
+  margin: 12px 0 0;
+}
+
+.motion-curves-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
 /* Comparison table (Why NMUI page) — same treatment as the
    events table, first column emphasized, scrolls sideways on
    narrow screens instead of crushing. */

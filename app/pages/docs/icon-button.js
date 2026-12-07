@@ -45,6 +45,20 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
+        <h2>Widths — [narrow] and [wide]</h2>
+        <p>Expressive-only: an icon button can be narrower or wider than square. Widths per size (narrow / wide): XS 28 / 40 · S 32 / 52 · M 48 / 72 · L 64 / 128 · XL 104 / 184. The default is square — the size's height on both sides.</p>
+        ${demo(
+          [
+            btn("icon tonal narrow", "favorite"),
+            btn("icon tonal", "favorite"),
+            btn("icon tonal wide", "favorite"),
+            btn("icon tonal medium narrow", "favorite"),
+            btn("icon tonal medium wide", "favorite"),
+          ].join("\n")
+        )}
+      </section>
+
+      <section class="docs-section">
         <h2>Shapes</h2>
         ${demo(
           [

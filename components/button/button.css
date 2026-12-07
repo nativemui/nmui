@@ -352,6 +352,31 @@ nmui-button[icon] > container {
   aspect-ratio: 1;
 }
 
+/* Icon button widths — M3 Expressive: default (square, above),
+   narrow and wide. Widths per the Compose icon-button tokens
+   (icon size + leading/trailing space): XS 28/40 · S 32/52 ·
+   M 48/72 · L 64/128 · XL 104/184. Height still comes from the
+   size rules above; [narrow]/[wide] only set the width. */
+nmui-button[icon][narrow] > container,
+nmui-button[icon][wide] > container {
+  aspect-ratio: auto;
+}
+
+nmui-button[icon][narrow] > container { width: 32px; }
+nmui-button[icon][wide] > container { width: 52px; }
+
+nmui-button[icon][xsmall][narrow] > container { width: 28px; }
+nmui-button[icon][xsmall][wide] > container { width: 40px; }
+
+nmui-button[icon][medium][narrow] > container { width: 48px; }
+nmui-button[icon][medium][wide] > container { width: 72px; }
+
+nmui-button[icon][large][narrow] > container { width: 64px; }
+nmui-button[icon][large][wide] > container { width: 128px; }
+
+nmui-button[icon][xlarge][narrow] > container { width: 104px; }
+nmui-button[icon][xlarge][wide] > container { width: 184px; }
+
 /***********************
  * Group   *
  ***********************/
@@ -399,10 +424,26 @@ nmui-button[group][connected] > :last-child > container
 
 /*******************
  * Toggle colors   *  Per the M3 color table, each variant has its own
- *******************  unselected/selected pair. Filled and elevated are
- * already served by the generic [selected]/[unselected] rules above
- * (filled unselected = surface container, selected = primary; elevated
- * unselected = its resting style, selected = primary). */
+ *******************  unselected/selected pair. Filled is served by the
+ * generic [selected]/[unselected] rules above (unselected = surface
+ * container, selected = primary). Elevated, tonal and outlined each
+ * need their own unselected rule: the generic one would paint an
+ * elevated toggle as a filled toggle (surface container /
+ * on-surface-variant) instead of its resting style. */
+
+/* Elevated toggle: unselected is the elevated resting style —
+   surface-container-low container, primary label, level-1 shadow
+   (the shadow still comes from the elevated resting rule above). */
+nmui-button[toggle][elevated][unselected] > container {
+  background-color: var(--md-sys-color-surface-container-low, #f7f2fa);
+  color: var(--md-sys-color-primary, #6750a4);
+}
+
+nmui-button[toggle][elevated][unselected]:hover:not([disabled]) > container {
+  background-color: color-mix(in srgb,
+    var(--md-sys-color-primary, #6750a4) 8%,
+    var(--md-sys-color-surface-container-low, #f7f2fa));
+}
 
 /* Tonal toggle: unselected keeps the tonal container; selected goes solid */
 nmui-button[toggle][tonal][unselected] > container {
@@ -642,21 +683,22 @@ nmui-button[group][connected][xlarge][square] > :last-child > container
 }
 
 /***********
- * Split   *  Two children joined; inner corners on the connected scale.
- ***********/
+ * Split   *  Two children joined; inner corners on the split scale:
+ ***********  XS/S/M 4 · L 8 · XL 12 (the split-button specs table).
+ * Note the split scale is NOT the connected-group scale next to it. */
 
 nmui-button[split] {
   gap: 2px;
 }
 
 nmui-button[split] > nmui-button:first-child > container {
-  border-start-end-radius: var(--md-sys-shape-corner-small, 8px);
-  border-end-end-radius: var(--md-sys-shape-corner-small, 8px);
+  border-start-end-radius: var(--md-sys-shape-corner-extra-small, 4px);
+  border-end-end-radius: var(--md-sys-shape-corner-extra-small, 4px);
 }
 
 nmui-button[split] > nmui-button:last-child > container {
-  border-start-start-radius: var(--md-sys-shape-corner-small, 8px);
-  border-end-start-radius: var(--md-sys-shape-corner-small, 8px);
+  border-start-start-radius: var(--md-sys-shape-corner-extra-small, 4px);
+  border-end-start-radius: var(--md-sys-shape-corner-extra-small, 4px);
 }
 
 nmui-button[split][xsmall] > nmui-button:first-child > container {
@@ -670,23 +712,23 @@ nmui-button[split][xsmall] > nmui-button:last-child > container {
 }
 
 nmui-button[split][large] > nmui-button:first-child > container {
-  border-start-end-radius: var(--md-sys-shape-corner-large, 16px);
-  border-end-end-radius: var(--md-sys-shape-corner-large, 16px);
+  border-start-end-radius: var(--md-sys-shape-corner-small, 8px);
+  border-end-end-radius: var(--md-sys-shape-corner-small, 8px);
 }
 
 nmui-button[split][large] > nmui-button:last-child > container {
-  border-start-start-radius: var(--md-sys-shape-corner-large, 16px);
-  border-end-start-radius: var(--md-sys-shape-corner-large, 16px);
+  border-start-start-radius: var(--md-sys-shape-corner-small, 8px);
+  border-end-start-radius: var(--md-sys-shape-corner-small, 8px);
 }
 
 nmui-button[split][xlarge] > nmui-button:first-child > container {
-  border-start-end-radius: var(--md-sys-shape-corner-large-increased, 20px);
-  border-end-end-radius: var(--md-sys-shape-corner-large-increased, 20px);
+  border-start-end-radius: var(--md-sys-shape-corner-medium, 12px);
+  border-end-end-radius: var(--md-sys-shape-corner-medium, 12px);
 }
 
 nmui-button[split][xlarge] > nmui-button:last-child > container {
-  border-start-start-radius: var(--md-sys-shape-corner-large-increased, 20px);
-  border-end-start-radius: var(--md-sys-shape-corner-large-increased, 20px);
+  border-start-start-radius: var(--md-sys-shape-corner-medium, 12px);
+  border-end-start-radius: var(--md-sys-shape-corner-medium, 12px);
 }
 
 /* The menu arrow spins and morphs while the menu is open. */

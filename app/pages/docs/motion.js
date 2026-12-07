@@ -14,10 +14,53 @@ export function render(mount, nmui) {
     ${nav("/docs/motion")}
     <header class="docs-header">
       <h1>Motion</h1>
-      <p>The M3 Expressive springs, as tokens. Expressive is Material's opinionated motion scheme — the default for hero moments and key interactions. Every spring below is a <code>linear()</code> approximation of a real spring, used as a transition or animation easing: <code>transition: transform var(--md-sys-motion-spring-fast-effects);</code>. Press Run on any of them and watch the dot travel — the difference between the curves is the whole point of the page.</p>
+      <p>Motion in M3 Expressive is physics: springs with a damping ratio and a stiffness, in two schemes. Spatial springs move things and may overshoot; effects springs fade and recolor, and never do. Expressive is the default scheme — the opinionated one, for hero moments and key interactions. Every spring below is a <code>linear()</code> approximation of a real spring, used as a transition or animation easing: <code>transition: transform var(--md-sys-motion-spring-fast-effects);</code>. Press Run on any of them and watch the dot travel — the difference between the curves is the whole point of the page.</p>
     </header>
 
     <main>
+      <section class="docs-section">
+        <h2>The springs</h2>
+        <p>Each scheme has six springs: fast, default and slow, for spatial and for effects changes. Use <strong>spatial</strong> springs for position, size, scale, rotation, corner radius and shape morph; <strong>effects</strong> springs for color, opacity and elevation. Fast suits small components, default most transitions, slow large or full-screen ones.</p>
+        <div class="docs-table-wrap">
+          <table class="docs-evtable">
+            <thead><tr><th>Spring</th><th>Expressive ζ / k</th><th>Standard ζ / k</th><th>Duration</th></tr></thead>
+            <tbody>
+              <tr><td><code>fast-spatial</code></td><td>0.6 / 800</td><td>0.9 / 1400</td><td>350ms</td></tr>
+              <tr><td><code>default-spatial</code></td><td>0.8 / 380</td><td>0.9 / 700</td><td>500ms</td></tr>
+              <tr><td><code>slow-spatial</code></td><td>0.8 / 200</td><td>0.9 / 300</td><td>650ms</td></tr>
+              <tr><td><code>fast-effects</code></td><td>1 / 3800</td><td>1 / 3800</td><td>150ms</td></tr>
+              <tr><td><code>default-effects</code></td><td>1 / 1600</td><td>1 / 1600</td><td>200ms</td></tr>
+              <tr><td><code>slow-effects</code></td><td>1 / 800</td><td>1 / 800</td><td>300ms</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="docs-note">ζ is the damping ratio (1 never overshoots) and k the stiffness, with a mass of 1 — from Compose's <code>ExpressiveMotionTokens.kt</code> and <code>StandardMotionTokens.kt</code>. Duration is the CSS curve's duration, the duration of the <code>--md-sys-motion-spring-*</code> token. Standard's effects springs are identical to Expressive's; only the spatial ones are stiffer.</p>
+      </section>
+
+      <section class="docs-section">
+        <h2>Curves</h2>
+        <p>Progress over each Expressive spring's duration, plotted from the token's own <code>linear()</code> stops; the dashed line is the end value. Spatial springs overshoot and come back; effects springs approach it from below.</p>
+        <svg class="motion-curves-chart" viewBox="0 0 600 220" role="img" aria-label="Progress curves for the six Expressive springs">
+          <line x1="34" y1="60" x2="590" y2="60" stroke="var(--md-sys-color-outline, #79747e)" stroke-width="1" stroke-dasharray="4 4" />
+          <text x="28" y="64" text-anchor="end" font-size="11" fill="var(--md-sys-color-on-surface-variant, #49454f)">1</text>
+          <text x="28" y="204" text-anchor="end" font-size="11" fill="var(--md-sys-color-on-surface-variant, #49454f)">0</text>
+          <polyline points="34.0,200.0 53.2,193.8 72.3,187.7 91.5,174.5 110.7,160.8 129.9,145.3 149.0,129.6 168.2,115.0 187.4,100.7 206.6,88.7 225.7,77.6 244.9,69.0 264.1,61.5 283.2,56.1 302.4,52.0 321.6,49.2 340.8,47.8 359.9,47.0 379.1,47.1 398.3,47.7 417.4,48.8 436.6,50.1 455.8,51.6 475.0,53.0 494.1,54.4 513.3,55.8 532.5,56.9 551.7,58.2 570.8,59.0 590.0,60.0" fill="none" stroke="currentColor" stroke-width="2" />
+          <polyline points="34.0,200.0 53.2,195.4 72.3,186.8 91.5,175.1 110.7,160.8 129.9,146.0 149.0,131.3 168.2,117.1 187.4,104.5 206.6,93.3 225.7,83.7 244.9,75.4 264.1,69.1 283.2,64.1 302.4,60.0 321.6,57.2 340.8,55.5 359.9,54.3 379.1,53.7 398.3,53.7 417.4,53.8 436.6,54.3 455.8,55.0 475.0,55.5 494.1,56.2 513.3,56.9 532.5,57.6 551.7,58.2 570.8,58.9 590.0,60.0" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="7 3" />
+          <polyline points="34.0,200.0 53.2,196.6 72.3,188.2 91.5,176.5 110.7,162.8 129.9,148.3 149.0,133.9 168.2,120.2 187.4,107.6 206.6,96.3 225.7,86.5 244.9,78.2 264.1,71.3 283.2,65.9 302.4,61.7 321.6,58.5 340.8,56.2 359.9,54.8 379.1,54.0 398.3,53.6 417.4,53.7 436.6,54.0 455.8,54.4 475.0,55.1 494.1,55.7 513.3,56.4 532.5,57.1 551.7,57.6 570.8,58.2 590.0,60.0" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2 3" />
+          <polyline points="34.0,200.0 53.2,190.8 72.3,181.5 91.5,172.1 110.7,162.9 129.9,152.0 149.0,140.6 168.2,129.3 187.4,118.0 206.6,109.8 225.7,103.0 244.9,96.1 264.1,89.1 283.2,84.2 302.4,80.7 321.6,77.2 340.8,73.7 359.9,71.1 379.1,69.4 398.3,67.8 417.4,66.2 436.6,64.9 455.8,64.2 475.0,63.4 494.1,62.7 513.3,62.1 532.5,61.5 551.7,61.0 570.8,60.6 590.0,60.0" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="11 4" />
+          <polyline points="34.0,200.0 53.2,193.0 72.3,186.0 91.5,178.6 110.7,167.0 129.9,155.3 149.0,144.1 168.2,134.1 187.4,123.8 206.6,114.6 225.7,107.3 244.9,100.0 264.1,93.7 283.2,88.8 302.4,84.1 321.6,80.2 340.8,77.1 359.9,74.0 379.1,71.8 398.3,69.8 417.4,68.0 436.6,66.7 455.8,65.6 475.0,64.5 494.1,63.8 513.3,63.1 532.5,62.5 551.7,61.7 570.8,60.8 590.0,60.0" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="1 2.5" />
+          <polyline points="34.0,200.0 53.2,194.1 72.3,187.8 91.5,176.1 110.7,164.3 129.9,152.0 149.0,140.1 168.2,129.2 187.4,118.9 206.6,110.3 225.7,102.3 244.9,95.7 264.1,89.7 283.2,84.8 302.4,80.6 321.6,77.1 340.8,74.0 359.9,71.5 379.1,69.5 398.3,67.7 417.4,66.4 436.6,65.2 455.8,64.2 475.0,63.4 494.1,62.8 513.3,62.2 532.5,61.8 551.7,61.5 570.8,60.7 590.0,60.0" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="15 4 2 4" />
+        </svg>
+        <ul class="motion-curves-legend">
+          <li><svg width="28" height="8" aria-hidden="true"><line x1="0" y1="4" x2="28" y2="4" stroke="currentColor" stroke-width="2" /></svg>fast-spatial</li>
+          <li><svg width="28" height="8" aria-hidden="true"><line x1="0" y1="4" x2="28" y2="4" stroke="currentColor" stroke-width="2" stroke-dasharray="7 3" /></svg>default-spatial</li>
+          <li><svg width="28" height="8" aria-hidden="true"><line x1="0" y1="4" x2="28" y2="4" stroke="currentColor" stroke-width="2" stroke-dasharray="2 3" /></svg>slow-spatial</li>
+          <li><svg width="28" height="8" aria-hidden="true"><line x1="0" y1="4" x2="28" y2="4" stroke="currentColor" stroke-width="2" stroke-dasharray="11 4" /></svg>fast-effects</li>
+          <li><svg width="28" height="8" aria-hidden="true"><line x1="0" y1="4" x2="28" y2="4" stroke="currentColor" stroke-width="2" stroke-dasharray="1 2.5" /></svg>default-effects</li>
+          <li><svg width="28" height="8" aria-hidden="true"><line x1="0" y1="4" x2="28" y2="4" stroke="currentColor" stroke-width="2" stroke-dasharray="15 4 2 4" /></svg>slow-effects</li>
+        </ul>
+      </section>
+
       <section class="docs-section">
         <h2>Effects — no overshoot</h2>
         <p>For fades, color, and size changes — anything that is not moving from one place to another. Effects springs are monotonic: they approach the target and stop, never passing it.</p>
@@ -43,13 +86,30 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>Standard — try not to use these</h2>
-        <p>The standard scheme exists too (<code>--md-sys-motion-spring-*-standard</code>: fast/default/slow, spatial and effects) — functional, minimal bounce, for utilitarian products. Expressive is the default; the standard curves are there for when a product genuinely wants to feel plain.</p>
+        <h2>Standard — the plain scheme</h2>
+        <p>The standard scheme (<code>--md-sys-motion-spring-*-standard</code>) is the functional one: stiffer spatial springs, minimal bounce, for utilitarian products. Expressive is the default; use standard when a product genuinely wants to feel plain.</p>
+        ${demo(`<div class="motion-demo"><div class="motion-track"><span class="motion-dot" style="transition: transform var(--md-sys-motion-spring-fast-spatial-standard);"></span></div><nmui-button outlined class="motion-run">Run</nmui-button></div>`)}
+        <p class="docs-note">350ms · <code>--md-sys-motion-spring-fast-spatial-standard</code> — ζ 0.9 / k 1400</p>
+        ${demo(`<div class="motion-demo"><div class="motion-track"><span class="motion-dot" style="transition: transform var(--md-sys-motion-spring-default-spatial-standard);"></span></div><nmui-button outlined class="motion-run">Run</nmui-button></div>`)}
+        <p class="docs-note">500ms · <code>--md-sys-motion-spring-default-spatial-standard</code> — ζ 0.9 / k 700</p>
+        ${demo(`<div class="motion-demo"><div class="motion-track"><span class="motion-dot" style="transition: transform var(--md-sys-motion-spring-slow-spatial-standard);"></span></div><nmui-button outlined class="motion-run">Run</nmui-button></div>`)}
+        <p class="docs-note">750ms · <code>--md-sys-motion-spring-slow-spatial-standard</code> — ζ 0.9 / k 300. Standard's effects springs are identical to Expressive's, so they aren't repeated here.</p>
+      </section>
+
+      <section class="docs-section">
+        <h2>In CSS</h2>
+        <p>Each token is a duration plus its <code>linear()</code> easing, so it drops straight into a transition — spatial for the moving property, effects for the fading one:</p>
+        <pre><code>.panel {
+  transition:
+    translate var(--md-sys-motion-spring-default-spatial),
+    opacity var(--md-sys-motion-spring-default-effects);
+}</code></pre>
+        <p>A CSS curve can't carry velocity into an interruption: it restarts from where the element is. And the tokens don't change under <code>prefers-reduced-motion</code> — components that animate continuously handle that themselves (the loading indicator slows its morph and stops rotating; menu, sheet and snackbar snap instead of sliding).</p>
       </section>
     </main>
 
     <footer class="docs-footer">
-      <p>nmui — spec: <a href="https://m3.material.io/styles/motion">m3.material.io/styles/motion</a></p>
+      <p>nmui — spec: <a href="https://m3.material.io/styles/motion">m3.material.io/styles/motion</a> · spring parameters: Compose <code>ExpressiveMotionTokens.kt</code> / <code>StandardMotionTokens.kt</code></p>
     </footer>
   </div>`;
 
