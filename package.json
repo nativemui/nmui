@@ -1,6 +1,6 @@
 {
   "name": "@nativemui/nmui",
-  "version": "0.43.49",
+  "version": "0.43.50",
   "description": "Material 3 Expressive, in vanilla JS/HTML/CSS. No framework. No build step. No dependencies.",
   "type": "module",
   "license": "MIT",

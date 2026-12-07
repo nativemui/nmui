@@ -8,6 +8,10 @@ if (!document.adoptedStyleSheets.includes(docsStyles)) {
 
 export const title = "Motion — nmui docs";
 
+// One resize listener at a time — render() runs on every
+// visit to the page, so the previous one is removed first.
+let travelResize = null;
+
 export function render(mount, nmui) {
   mount.innerHTML = `
   <div class="docs">
@@ -112,6 +116,22 @@ export function render(mount, nmui) {
       <p>nmui — spec: <a href="https://m3.material.io/styles/motion">m3.material.io/styles/motion</a> · spring parameters: Compose <code>ExpressiveMotionTokens.kt</code> / <code>StandardMotionTokens.kt</code></p>
     </footer>
   </div>`;
+
+  // The dot travels the track's inner width minus its own
+  // width, so it always ends 12px inside the right edge no
+  // matter how wide the track is — a fixed distance (the old
+  // 240px) overshoots a narrow track and undershoots a wide
+  // one. Re-measure on resize so a moved dot stays inside.
+  const measureTravel = () => {
+    mount.querySelectorAll(".motion-demo").forEach((demo) => {
+      const track = demo.querySelector(".motion-track");
+      if (track) demo.style.setProperty("--_travel", `${track.clientWidth - 48}px`);
+    });
+  };
+  measureTravel();
+  if (travelResize) window.removeEventListener("resize", travelResize);
+  travelResize = measureTravel;
+  window.addEventListener("resize", travelResize);
 
   mount.querySelectorAll(".motion-run").forEach((btn) => {
     btn.addEventListener("click", () => {

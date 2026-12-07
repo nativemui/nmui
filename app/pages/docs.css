@@ -317,8 +317,12 @@
   flex: none;
 }
 
+/* The travel is measured per demo in motion.js and set as
+   --_travel on .motion-demo: track inner width minus the dot,
+   so the dot always ends 12px inside the track's right edge
+   (the 240px fallback is only for before the first measure). */
 .motion-dot.moved {
-  transform: translateX(240px);
+  transform: translateX(var(--_travel, 240px));
 }
 
 @media (prefers-reduced-motion: reduce) {
