@@ -29,9 +29,16 @@ export function render(mount, nmui) {
 
       <section class="docs-section">
         <h2>Wavy — the Expressive shape</h2>
-        <p><code>[wavy]</code> puts the sine wave on the <strong>active indicator only</strong> — the track underneath stays a straight line, with the usual 4dp gap before the track remainder and the stop dot. Wavelength 40dp, amplitude 1.5dp at the default thickness (scaling with thicker tracks), drawn at the element's real pixel width so the wave keeps its size at any container width; the container grows to fit it.</p>
+        <p><code>[wavy]</code> puts the sine wave on the <strong>active indicator only</strong> — the track underneath stays a straight line, with the usual 4dp gap before the track remainder and the stop dot. Wavelength 40dp, amplitude 1.5dp at the default thickness (scaling with thicker tracks), drawn at the element's real pixel width so the wave keeps its size at any container width; the container grows to fit it. The wave <strong>travels</strong> one wavelength per second in the direction of progress, and its amplitude is full except near the ends — flat at 10% and below, flat again at 95% and above — easing in and out as the value crosses those points.</p>
         ${demo(`<nmui-progress wavy value="0.6" aria-label="Uploading file, wavy"></nmui-progress>
 <nmui-progress wavy aria-label="Loading article, wavy"></nmui-progress>`)}
+      </section>
+
+      <section class="docs-section">
+        <h2>Motion</h2>
+        <p>A determinate value change runs on the spec's progress spring — damping ratio 1 (no bounce), stiffness 50 — so a value that changes mid-flight keeps its velocity instead of restarting a tween. Indeterminate linear runs the spec's 1750ms two-line cycle; indeterminate circular runs the 6000ms cycle (the arc grows from 10% to 87% of the ring and back, while the drawing turns three times plus one extra turn). A flat indeterminate circular indicator draws <strong>no track</strong>. Under <code>prefers-reduced-motion</code> the wave holds still and value changes jump; the indeterminate animations keep moving — the motion is the only cue that work goes on.</p>
+        ${demo(`<nmui-progress value="0.2" aria-label="Slow progress"></nmui-progress>
+<nmui-progress value="0.85" aria-label="Nearly done"></nmui-progress>`)}
       </section>
 
       <section class="docs-section">
@@ -56,7 +63,7 @@ export function render(mount, nmui) {
         ${evTable([
           ["(none)", "—", "—", "a progress indicator dispatches no events — it only reflects a process"],
         ])}
-        <p>The native way works: <code>progress.value</code> reads the progress as a number (or <code>null</code> when indeterminate); setting it — <code>progress.value = 0.75</code>, or removing it with <code>progress.value = null</code> — redraws and keeps <code>aria-valuenow</code> in sync. Semantics: <code>role="progressbar"</code>; give it an <code>aria-label</code> that says what is progressing ("Uploading file"), as every demo here does. Reduced motion isn't altered — progress motion is information, and the indeterminate animations simply keep reporting that work is ongoing.</p>
+        <p>The native way works: <code>progress.value</code> reads the progress as a number (or <code>null</code> when indeterminate); setting it — <code>progress.value = 0.75</code>, or removing it with <code>progress.value = null</code> — redraws and keeps <code>aria-valuenow</code> in sync. Semantics: <code>role="progressbar"</code>; give it an <code>aria-label</code> that says what is progressing ("Uploading file"), as every demo here does. Reduced motion: the wave holds still and value changes jump, but the indeterminate animations keep reporting that work is ongoing.</p>
       </section>
     </main>
 

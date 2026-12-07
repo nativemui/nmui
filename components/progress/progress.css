@@ -44,15 +44,23 @@ nmui-progress:not([circular]):not([wavy]) > track > bar {
   background:
     linear-gradient(90deg, currentColor calc(100% - 4px), transparent calc(100% - 4px)) left / calc(var(--p, 0) * 100%) 100% no-repeat,
     var(--md-sys-color-secondary-container, #e8def8);
-  transition: background-size var(--md-sys-motion-spring-fast-effects, 200ms cubic-bezier(0.2, 0, 0, 1));
+  /* No CSS transition here — the value is driven by the
+   * spring in progress.js, which sets --p every frame. */
 }
 
-/* Indeterminate: TWO segments chase along the track, each
- * growing and shrinking — the animation from Google's own
- * implementation (material-web / MDC), keyframe values and
- * easings carried over exactly: each segment is a full-width
- * bar starting off-track (translate keyframes) whose inner
- * element scales (scale keyframes). 2s cycle. */
+/* Indeterminate: TWO segments chase along the track — the
+ * spec's cycle (Compose ProgressIndicator, 1750ms): line 1's
+ * head runs 0–1000ms and its tail 250–1250ms, line 2's head
+ * 650–1500ms and its tail 900–1750ms, all on the
+ * emphasized-accelerate easing (cubic-bezier(0.3, 0, 0.8,
+ * 0.15)). Each segment is a full-width bar whose transform
+ * puts its tail at translateX and whose scaleX spans to its
+ * head; the keyframe values below are the eased head/tail
+ * positions at each stop. One easing per keyframe interval
+ * can only be exact when a single end moves, so the
+ * intervals where both ends move are an approximation of
+ * the spec's two independent easings — the timing, the
+ * phasing and the easing shape are exact. */
 nmui-progress:not([circular]):not([wavy]) > track > bar > seg {
   display: none;
 }
@@ -68,7 +76,9 @@ nmui-progress:not([circular]):not([wavy]):not([determinate]) > track > bar > seg
   position: absolute;
   top: 0;
   bottom: 0;
+  left: 0;
   width: 100%;
+  transform-origin: left center;
 }
 
 nmui-progress:not([circular]):not([wavy]):not([determinate]) > track > bar > seg > i {
@@ -77,53 +87,30 @@ nmui-progress:not([circular]):not([wavy]):not([determinate]) > track > bar > seg
   height: 100%;
   border-radius: var(--md-sys-shape-corner-full, 999px);
   background-color: currentColor;
-  transform-origin: left center;
 }
 
 nmui-progress:not([determinate]) > track > bar > seg:not([second]) {
-  left: -145.167%;
-  animation: nmui-progress-pri-translate 2s linear infinite;
-}
-
-nmui-progress:not([determinate]) > track > bar > seg:not([second]) > i {
-  animation: nmui-progress-pri-scale 2s linear infinite;
+  animation: nmui-progress-line1 1750ms linear infinite;
 }
 
 nmui-progress:not([determinate]) > track > bar > seg[second] {
-  left: -54.8889%;
-  animation: nmui-progress-sec-translate 2s linear infinite;
+  animation: nmui-progress-line2 1750ms linear infinite;
 }
 
-nmui-progress:not([determinate]) > track > bar > seg[second] > i {
-  animation: nmui-progress-sec-scale 2s linear infinite;
+@keyframes nmui-progress-line1 {
+  0% { transform: translateX(0%) scaleX(0); animation-timing-function: cubic-bezier(0.3, 0, 0.8, 0.15); }
+  14.29% { transform: translateX(0%) scaleX(0.0353); animation-timing-function: cubic-bezier(0.3, 0, 0.8, 0.15); }
+  57.14% { transform: translateX(40.56%) scaleX(0.5944); animation-timing-function: cubic-bezier(0.3, 0, 0.8, 0.15); }
+  71.43% { transform: translateX(100%) scaleX(0); animation-timing-function: linear; }
+  100% { transform: translateX(100%) scaleX(0); }
 }
 
-@keyframes nmui-progress-pri-translate {
-  0% { transform: translateX(0); }
-  20% { animation-timing-function: cubic-bezier(0.5, 0, 0.701732, 0.495819); transform: translateX(0); }
-  59.15% { animation-timing-function: cubic-bezier(0.302435, 0.381352, 0.55, 0.956352); transform: translateX(83.6714%); }
-  100% { transform: translateX(200.611%); }
-}
-
-@keyframes nmui-progress-pri-scale {
-  0% { transform: scaleX(0.08); }
-  36.65% { animation-timing-function: cubic-bezier(0.334731, 0.12482, 0.785844, 1); transform: scaleX(0.08); }
-  69.15% { animation-timing-function: cubic-bezier(0.06, 0.11, 0.6, 1); transform: scaleX(0.661479); }
-  100% { transform: scaleX(0.08); }
-}
-
-@keyframes nmui-progress-sec-translate {
-  0% { animation-timing-function: cubic-bezier(0.15, 0, 0.515058, 0.409685); transform: translateX(0); }
-  25% { animation-timing-function: cubic-bezier(0.31033, 0.284058, 0.8, 0.733712); transform: translateX(37.6519%); }
-  48.35% { animation-timing-function: cubic-bezier(0.4, 0.627035, 0.6, 0.902026); transform: translateX(84.3862%); }
-  100% { transform: translateX(160.278%); }
-}
-
-@keyframes nmui-progress-sec-scale {
-  0% { animation-timing-function: cubic-bezier(0.205028, 0.057051, 0.57661, 0.453971); transform: scaleX(0.08); }
-  19.15% { animation-timing-function: cubic-bezier(0.152313, 0.196432, 0.648374, 1.00432); transform: scaleX(0.457104); }
-  44.15% { animation-timing-function: cubic-bezier(0.257759, -0.003163, 0.211762, 1.38179); transform: scaleX(0.72796); }
-  100% { transform: scaleX(0.08); }
+@keyframes nmui-progress-line2 {
+  0% { transform: translateX(0%) scaleX(0); animation-timing-function: linear; }
+  37.14% { transform: translateX(0%) scaleX(0); animation-timing-function: cubic-bezier(0.3, 0, 0.8, 0.15); }
+  51.43% { transform: translateX(0%) scaleX(0.0494); animation-timing-function: cubic-bezier(0.3, 0, 0.8, 0.15); }
+  85.71% { transform: translateX(34.71%) scaleX(0.6529); animation-timing-function: cubic-bezier(0.3, 0, 0.8, 0.15); }
+  100% { transform: translateX(100%) scaleX(0); }
 }
 
 /* -- the stop indicator --------------------------------------------------------- */
@@ -173,30 +160,33 @@ nmui-progress[wavy]:not([circular]) path.act {
   stroke: currentColor;
   stroke-width: var(--_t);
   stroke-linecap: round;
-  transition: stroke-dasharray var(--md-sys-motion-spring-fast-effects, 200ms cubic-bezier(0.2, 0, 0, 1));
+  /* No CSS transition here — the value is driven by the
+   * spring in progress.js, which sets the dasharray every
+   * frame, and the wave shape itself is redrawn per frame. */
 }
 
 /* Indeterminate wavy: the clip window (a rect over the wave
  * path, width set from JS to ~35% of the track) is animated
- * with TRANSFORMS — the same mechanism as Google's two-bar
- * animation, so it tweens smoothly: it grows in from the
+ * with TRANSFORMS — the same mechanism as the spec's two-line
+ * cycle, so it tweens smoothly: it grows in from the
  * leading edge, travels along the track, and shrinks out at
  * the trailing edge. Percentages are of the window's own
- * width (transform-box: fill-box). */
+ * width (transform-box: fill-box). Retime to the spec's
+ * 1750ms cycle, phasing the growth and exit on line 1's
+ * head (done at 57%) and tail (done at 71%). */
 nmui-progress[wavy]:not([circular]) > track > svg rect.win {
   transform-box: fill-box;
   transform-origin: left center;
 }
 
 nmui-progress[wavy]:not([circular]):not([determinate]) > track > svg rect.win {
-  animation: nmui-progress-wave-window 2s linear infinite;
+  animation: nmui-progress-wave-window 1750ms linear infinite;
 }
 
 @keyframes nmui-progress-wave-window {
-  0% { transform: translateX(-105%) scaleX(0.2); }
-  20% { animation-timing-function: cubic-bezier(0.5, 0, 0.701732, 0.495819); transform: translateX(-105%) scaleX(0.2); }
-  45% { animation-timing-function: cubic-bezier(0.302435, 0.381352, 0.55, 0.956352); transform: translateX(60%) scaleX(1); }
-  75% { transform: translateX(200%) scaleX(1); }
+  0% { transform: translateX(-105%) scaleX(0.2); animation-timing-function: cubic-bezier(0.3, 0, 0.8, 0.15); }
+  57.14% { transform: translateX(60%) scaleX(1); animation-timing-function: cubic-bezier(0.3, 0, 0.8, 0.15); }
+  71.43% { transform: translateX(200%) scaleX(1); animation-timing-function: cubic-bezier(0.3, 0, 0.8, 0.15); }
   100% { transform: translateX(290%) scaleX(0.2); }
 }
 
@@ -226,32 +216,49 @@ nmui-progress[circular] path.act {
   stroke: currentColor;
   stroke-width: var(--_t);
   stroke-linecap: round;
-  transition: stroke-dasharray var(--md-sys-motion-spring-fast-effects, 200ms cubic-bezier(0.2, 0, 0, 1));
+  /* No CSS transition here — the value is driven by the
+   * spring in progress.js, which sets the dasharray every
+   * frame. */
 }
 
-/* Indeterminate circular: an arc spinning clockwise from the
- * top that also grows and shrinks as it goes (the guidelines'
- * indeterminate behavior), one resize cycle per turn. */
+/* Indeterminate circular: the spec's 6000ms cycle (Compose
+ * ProgressIndicator). The arc's sweep grows from 10% to 87%
+ * of the ring over the first 3s and shrinks back over the
+ * next 3s, on the standard easing; the whole drawing turns
+ * 1080° over the 6s (three turns), plus one extra full turn
+ * over 1500–1800ms. The svg's own -90deg base rotation puts
+ * the arc's start at the top. A flat indeterminate circular
+ * indicator draws NO track (circularIndeterminateTrackColor
+ * is transparent); the wavy one keeps it. */
 nmui-progress[circular]:not([determinate]) > track {
-  animation: nmui-progress-spin 1.4s linear infinite;
+  animation: nmui-progress-spin 6s linear infinite;
 }
 
-/* The arc motion is the classic spinner cycle Google's
- * implementation composes (arc expands toward 270° while its
- * start advances, then the tail chases it around): in dash
- * terms the arc grows from ~1 to ~72 of the ring while the
- * offset sweeps it almost a full turn, under the linear spin. */
+nmui-progress[circular]:not([determinate]) svg {
+  animation: nmui-progress-addspin 6s linear infinite;
+}
+
 nmui-progress[circular]:not([determinate]) path.act {
-  stroke-dasharray: 26 74;
-  animation: nmui-progress-arc 1.5s cubic-bezier(0.2, 0, 0, 1) infinite;
+  animation: nmui-progress-arc 6s linear infinite;
+}
+
+nmui-progress[circular]:not([wavy]):not([determinate]) path.trk {
+  display: none;
 }
 
 @keyframes nmui-progress-spin {
-  to { transform: rotate(360deg); }
+  to { transform: rotate(1080deg); }
+}
+
+@keyframes nmui-progress-addspin {
+  0% { transform: rotate(-90deg); }
+  25% { transform: rotate(-90deg); }
+  30% { transform: rotate(270deg); }
+  100% { transform: rotate(270deg); }
 }
 
 @keyframes nmui-progress-arc {
-  0% { stroke-dasharray: 1 99; stroke-dashoffset: 0; }
-  50% { stroke-dasharray: 72 28; stroke-dashoffset: -28; }
-  100% { stroke-dasharray: 72 28; stroke-dashoffset: -99; }
+  0% { stroke-dasharray: 10 90; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }
+  50% { stroke-dasharray: 87 13; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }
+  100% { stroke-dasharray: 10 90; }
 }
