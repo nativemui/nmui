@@ -29,7 +29,8 @@ if (!document.adoptedStyleSheets.includes(textFieldStyles)) {
  * a note at the top of the form — that's the app's job.
  *
  * Adornments, all optional:
- *   <icon leading> / <icon trailing>     24dp icons
+ *   <icon> / <icon leading>              24dp icons — a bare
+ *     icon is trailing by default
  *   <button trailing> / <nmui-button trailing>  interactive
  *   <span prefix>$</span>                prefix text
  *   <span suffix>@gmail.com</span>       suffix text
@@ -74,7 +75,10 @@ class NMUITextField extends HTMLElement {
     }
 
     const leading = [...this.querySelectorAll(":scope > [leading]")];
-    const trailing = [...this.querySelectorAll(":scope > [trailing]")];
+    // A bare <icon> is trailing by default — it's inside the
+    // text field, so it can only be the trailing adornment.
+    // [leading] opts an icon into the leading side instead.
+    const trailing = [...this.querySelectorAll(":scope > [trailing], :scope > icon:not([leading])")];
     const prefix = this.querySelector(":scope > [prefix]");
     const suffix = this.querySelector(":scope > [suffix]");
     const supporting = this.querySelector(":scope > small:not([error])");

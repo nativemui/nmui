@@ -147,7 +147,7 @@ export function render(mount, nmui) {
         ${demo(`<nmui-text-field outlined id="m-field">
   <label>Phone type</label>
   <input readonly value="Mobile">
-  <icon trailing>arrow_drop_down</icon>
+  <icon>arrow_drop_down</icon>
 </nmui-text-field>
 <nmui-menu anchor="m-field" id="m-field-menu">
   <button value="Business"><icon>work</icon>Business</button>

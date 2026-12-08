@@ -73,7 +73,7 @@ export function render(mount, nmui) {
 
       <section class="docs-section">
         <h2>Icons</h2>
-        <p><code>&lt;icon leading&gt;</code> and <code>&lt;icon trailing&gt;</code> are 24dp adornments. A trailing element that's interactive — a button — keeps its own clicks. The accessibility guidelines' own example is the password field: the trailing button's label says what it does, "Show password" / "Hide password".</p>
+        <p>A bare <code>&lt;icon&gt;</code> is trailing by default — it's inside the text field, so it can only be the trailing adornment. <code>&lt;icon leading&gt;</code> puts it on the leading side instead. Both are 24dp adornments. A trailing element that's interactive — a button — keeps its own clicks. The accessibility guidelines' own example is the password field: the trailing button's label says what it does, "Show password" / "Hide password".</p>
         ${demo(`<div style="display: flex; gap: 16px; flex-wrap: wrap;">
   <nmui-text-field><icon leading>search</icon><label>Search</label><input></nmui-text-field>
   <nmui-text-field outlined>
