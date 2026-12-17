@@ -74,8 +74,10 @@ if (!document.adoptedStyleSheets.includes(NavigationStyles)) {
  * Labels: M3 requires one-word destination labels. A longer
  * phrase is never truncated and never shrunk — it breaks into
  * two lines, and the destination (collapsed rail or bar) grows
- * to fit. Keep labels to one word where you can; the wrapping
- * is the sanctioned fallback, not the goal.
+ * to fit. A single long word hyphenates; the component places
+ * the break itself, so it works without a browser hyphenation
+ * dictionary. Keep labels to one word where you can; the
+ * wrapping is the sanctioned fallback, not the goal.
  */
 class NMUINavigation extends HTMLElement {
   #ready = false;
@@ -83,6 +85,7 @@ class NMUINavigation extends HTMLElement {
   #groupsRolled = false;
   #switchTimer = null;
   #labelTimer = null;
+  #measureCtx = null;
   #scrim = null;
 
   static observedAttributes = ["expanded", "collapsed"];
@@ -132,13 +135,77 @@ class NMUINavigation extends HTMLElement {
         if (atFinalWidth) {
           const prev = label.style.width;
           label.style.width = "72px";
+          this.#fitLabelWords(label, 72);
           lines = Math.max(1, Math.round(label.scrollHeight / 16));
           label.style.width = prev;
         } else {
+          this.#fitLabelWords(label, label.clientWidth);
           lines = Math.max(1, Math.round(label.scrollHeight / 16));
         }
         label.parentElement.style.setProperty("--nmui-label-lines", lines);
       });
+  }
+
+  // A single word wider than the label box gets soft hyphens
+  // (U+00AD) at balanced break points, so it hyphenates —
+  // M3's answer for long words — whether or not the browser
+  // has a hyphenation dictionary for the page's language.
+  // (Dictionary hyphenation alone left "Components" breaking
+  // as "Component/s" in browsers without one.) Soft hyphens
+  // render only at a break, so the expanded label is
+  // untouched visually; the change event strips them from
+  // its value. Re-fitting strips first, so it is idempotent.
+  #fitLabelWords(label, width) {
+    if (!width) return;
+    const text = label.textContent.replace(/\u00AD/g, "");
+    const words = text.split(" ");
+    if (!words.some((w) => this.#wordWidth(label, w) > width)) {
+      if (label.textContent !== text) label.textContent = text;
+      return;
+    }
+    label.textContent = words
+      .map((w) => this.#hyphenateWord(label, w, width))
+      .join(" ");
+  }
+
+  #hyphenateWord(label, word, width) {
+    if (this.#wordWidth(label, word) <= width || word.length < 4) return word;
+    // Candidate splits have a head (carrying the hyphen) that
+    // fits the box. Prefer a fuller first line — head at least
+    // as wide as the tail, as in typeset hyphenation — and
+    // among those, the closest balance. A word too long for
+    // two lines splits again on its remainder.
+    let best = -1;
+    let bestScore = Infinity;
+    for (const fullerFirst of [true, false]) {
+      for (let i = 2; i <= word.length - 2; i++) {
+        const head = this.#wordWidth(label, word.slice(0, i) + "-");
+        const tail = this.#wordWidth(label, word.slice(i));
+        if (head > width) continue;
+        if (fullerFirst && head < tail) continue;
+        const score = Math.abs(head - tail) + (tail > width ? width : 0);
+        if (score < bestScore) {
+          bestScore = score;
+          best = i;
+        }
+      }
+      if (best >= 0) break;
+    }
+    if (best < 0) return word;
+    return (
+      word.slice(0, best) +
+      "\u00AD" +
+      this.#hyphenateWord(label, word.slice(best), width)
+    );
+  }
+
+  #wordWidth(label, word) {
+    this.#measureCtx ??= document.createElement("canvas").getContext("2d");
+    const cs = getComputedStyle(label);
+    this.#measureCtx.font = cs.font;
+    this.#measureCtx.letterSpacing =
+      cs.letterSpacing === "normal" ? "0px" : cs.letterSpacing;
+    return this.#measureCtx.measureText(word).width;
   }
 
   connectedCallback() {
@@ -343,6 +410,30 @@ class NMUINavigation extends HTMLElement {
       this.#select(dest);
     });
 
+    // Bar labels wrap like the rail's; a word wider than its
+    // destination gets soft hyphens. Destination widths move
+    // with the bar, so re-fit on width changes.
+    const fitBarLabels = () => {
+      destinations.querySelectorAll(":scope :is(a, button)").forEach((dest) => {
+        const label = dest.querySelector(":scope > label");
+        if (!label) return;
+        const cs = getComputedStyle(dest);
+        const width =
+          dest.clientWidth -
+          parseFloat(cs.paddingInlineStart) -
+          parseFloat(cs.paddingInlineEnd);
+        this.#fitLabelWords(label, width);
+      });
+    };
+    fitBarLabels();
+    document.fonts?.ready.then(fitBarLabels);
+    let lastBarWidth = this.clientWidth;
+    new ResizeObserver(() => {
+      if (this.clientWidth === lastBarWidth) return;
+      lastBarWidth = this.clientWidth;
+      fitBarLabels();
+    }).observe(this);
+
     this.#inited = true;
   }
 
@@ -532,8 +623,13 @@ class NMUINavigation extends HTMLElement {
           value:
             dest.getAttribute("value") ||
             dest.getAttribute("href") ||
-            dest.querySelector(":scope > label")?.textContent.trim() ||
-            dest.textContent.trim(),
+            // Soft hyphens the component inserted for wrapping
+            // are not part of the label's text.
+            dest
+              .querySelector(":scope > label")
+              ?.textContent.replace(/\u00AD/g, "")
+              .trim() ||
+            dest.textContent.replace(/\u00AD/g, "").trim(),
           destination: dest,
         },
         bubbles: true,

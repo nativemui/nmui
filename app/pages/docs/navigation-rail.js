@@ -118,9 +118,11 @@ export function render(mount, nmui) {
         truncated, never given an ellipsis, and never shrunk to fit — it
         breaks into two lines, and the collapsed destination grows to hold
         them (this site's own rail does it: "Getting started" wraps rather
-        than clips). A single long word hyphenates instead, following the
-        page's language. Write one-word labels where you can; the wrapping
-        is the sanctioned fallback, not the goal.</nmui-body>
+        than clips). A single long word hyphenates instead; the component
+        finds the break itself, so it works whether or not the browser
+        has a hyphenation dictionary for the page's language. Write
+        one-word labels where you can; the wrapping is the sanctioned
+        fallback, not the goal.</nmui-body>
       </section>
 
       <section class="docs-section">

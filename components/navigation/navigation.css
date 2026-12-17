@@ -518,12 +518,14 @@ nmui-navigation[rail][collapsed] > destinations :is(a, button) > label {
   text-align: center;
   white-space: normal;
   /* Hyphenate where the browser has a dictionary for the
-     page language; balance the lines so a mid-word break
-     never orphans a letter; break-word is the last resort
-     that keeps clipping impossible. */
+     page language; balance the lines so a break never
+     orphans a letter. A word still wider than the label
+     box gets soft hyphens from the component (see
+     #fitLabelWords), so no overflow-wrap fallback is
+     needed — and break-word would only fight the
+     hyphenation points. */
   hyphens: auto;
   text-wrap: balance;
-  overflow-wrap: break-word;
 }
 
 nmui-navigation[rail][collapsed] > destinations :is(a, button)[selected] {
@@ -633,7 +635,6 @@ nmui-navigation[bar] > destinations :is(a, button) > label {
   white-space: normal;
   hyphens: auto;
   text-wrap: balance;
-  overflow-wrap: break-word;
 }
 
 nmui-navigation[bar] > destinations :is(a, button) > indicator {
