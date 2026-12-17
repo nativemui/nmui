@@ -1,5 +1,4 @@
 import docsStyles from "../docs.css" with { type: "css" };
-import { nav } from "../nav.js";
 import { demo, evTable } from "../demo.js";
 
 if (!document.adoptedStyleSheets.includes(docsStyles)) {
@@ -10,17 +9,13 @@ export const title = "Split button — nmui docs";
 
 export function render(mount, nmui) {
   mount.innerHTML = `
-  <div class="docs">
-    ${nav("/docs/button")}
-    <header class="docs-header">
-      <h1>Split button</h1>
-      <p><code>&lt;nmui-button split&gt;</code> — a common button joined to a menu icon button. The host copies its variant and size to both children. Clicking the arrow toggles <code>[open]</code> on the host: the arrow button becomes a circle and its arrow rotates up.</p>
-    </header>
+  <article class="docs">
+      <display small role="heading" aria-level="1">Split button</display>
+      <nmui-title large class="page-lede"><code>&lt;nmui-button split&gt;</code> — a common button joined to a menu icon button. The host copies its variant and size to both children. Clicking the arrow toggles <code>[open]</code> on the host: the arrow button becomes a circle and its arrow rotates up.</nmui-title>
 
 
-    <main>
       <section class="docs-section">
-        <h2>Sizes — declared once, on the host</h2>
+        <headline medium role="heading" aria-level="2">Sizes — declared once, on the host</headline>
         ${demo(`<nmui-button split tonal xsmall>
   <nmui-button>Send</nmui-button>
   <nmui-button icon>arrow_drop_down</nmui-button>
@@ -40,7 +35,7 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>Variants</h2>
+        <headline medium role="heading" aria-level="2">Variants</headline>
         ${demo(`<nmui-button split filled>
   <nmui-button>Send</nmui-button>
   <nmui-button icon>arrow_drop_down</nmui-button>
@@ -56,8 +51,8 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>With a menu</h2>
-        <p class="demo-hint">The arrow's <code>[open]</code> state drives a real <code>&lt;nmui-menu&gt;</code> anchored to the split button; when the menu closes itself (a pick, Escape, an outside press) the split's <code>[open]</code> is cleared to match.</p>
+        <headline medium role="heading" aria-level="2">With a menu</headline>
+        <nmui-body small class="demo-hint">The arrow's <code>[open]</code> state drives a real <code>&lt;nmui-menu&gt;</code> anchored to the split button; when the menu closes itself (a pick, Escape, an outside press) the split's <code>[open]</code> is cleared to match.</nmui-body>
         ${demo(`<nmui-button split tonal id="demo-split">
   <nmui-button>Send</nmui-button>
   <nmui-button icon>arrow_drop_down</nmui-button>
@@ -71,19 +66,18 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>Events</h2>
+        <headline medium role="heading" aria-level="2">Events</headline>
         ${evTable([
           ["change (custom)", "the host", "detail: {value, button, open, event}", "the arrow is pressed; open is the new state, button is the arrow"],
           ["click / change", "the action button (bubbles through the host)", "the action button's own detail", "the main action is pressed — check e.target / detail.button to tell it from the arrow"],
         ])}
-        <p>Two buttons, two jobs: the host intercepts the arrow's <code>change</code>, flips its own <code>[open]</code> (and the arrow's <code>aria-expanded</code>), and re-emits it as the host's <code>change</code> — the log above is that event. The action button keeps its own standard-button contract. In code, the arrow button's <code>.click()</code> opens/closes the split the native way; there is no <code>open()</code> method on a split — state is the <code>[open]</code> attribute.</p>
+        <nmui-body large>Two buttons, two jobs: the host intercepts the arrow's <code>change</code>, flips its own <code>[open]</code> (and the arrow's <code>aria-expanded</code>), and re-emits it as the host's <code>change</code> — the log above is that event. The action button keeps its own standard-button contract. In code, the arrow button's <code>.click()</code> opens/closes the split the native way; there is no <code>open()</code> method on a split — state is the <code>[open]</code> attribute.</nmui-body>
       </section>
-    </main>
 
     <footer class="docs-footer">
-      <p>nmui — spec: <a href="https://m3.material.io/components/split-button/overview">m3.material.io/components/split-button</a></p>
+      <nmui-body medium>nmui — spec: <a href="https://m3.material.io/components/split-button/overview">m3.material.io/components/split-button</a></nmui-body>
     </footer>
-  </div>`;
+  </article>`;
 
   const out = mount.querySelector("#demo-split-out");
   const split = mount.querySelector("#demo-split");

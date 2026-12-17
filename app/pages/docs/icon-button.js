@@ -1,5 +1,4 @@
 import docsStyles from "../docs.css" with { type: "css" };
-import { nav } from "../nav.js";
 import { demo, btn, evTable } from "../demo.js";
 
 if (!document.adoptedStyleSheets.includes(docsStyles)) {
@@ -10,17 +9,13 @@ export const title = "Icon button — nmui docs";
 
 export function render(mount, nmui) {
   mount.innerHTML = `
-  <div class="docs">
-    ${nav("/docs/button")}
-    <header class="docs-header">
-      <h1>Icon button</h1>
-      <p><code>&lt;nmui-button icon&gt;</code> — the content becomes the icon. Four color styles: filled (the default), tonal, outlined, standard. Icons are filled by default; author <code>&lt;icon outline&gt;</code> for the outlined glyph. Xsmall and small keep a 48dp target under the smaller visual.</p>
-    </header>
+  <article class="docs">
+      <display small role="heading" aria-level="1">Icon button</display>
+      <nmui-title large class="page-lede"><code>&lt;nmui-button icon&gt;</code> — the content becomes the icon. Four color styles: filled (the default), tonal, outlined, standard. Icons are filled by default; author <code>&lt;icon outline&gt;</code> for the outlined glyph. Xsmall and small keep a 48dp target under the smaller visual.</nmui-title>
 
 
-    <main>
       <section class="docs-section">
-        <h2>Styles</h2>
+        <headline medium role="heading" aria-level="2">Styles</headline>
         ${demo(
           [
             btn("icon", "favorite"),
@@ -32,7 +27,7 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>Sizes</h2>
+        <headline medium role="heading" aria-level="2">Sizes</headline>
         ${demo(
           [
             btn("icon tonal xsmall", "favorite"),
@@ -45,8 +40,8 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>Widths — [narrow] and [wide]</h2>
-        <p>Expressive-only: an icon button can be narrower or wider than square. Widths per size (narrow / wide): XS 28 / 40 · S 32 / 52 · M 48 / 72 · L 64 / 128 · XL 104 / 184. The default is square — the size's height on both sides.</p>
+        <headline medium role="heading" aria-level="2">Widths — [narrow] and [wide]</headline>
+        <nmui-body large>Expressive-only: an icon button can be narrower or wider than square. Widths per size (narrow / wide): XS 28 / 40 · S 32 / 52 · M 48 / 72 · L 64 / 128 · XL 104 / 184. The default is square — the size's height on both sides.</nmui-body>
         ${demo(
           [
             btn("icon tonal narrow", "favorite"),
@@ -59,7 +54,7 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>Shapes</h2>
+        <headline medium role="heading" aria-level="2">Shapes</headline>
         ${demo(
           [
             btn("icon filled", "settings"),
@@ -71,7 +66,7 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>Glyph — filled by default, [outline] on the icon for outlined</h2>
+        <headline medium role="heading" aria-level="2">Glyph — filled by default, [outline] on the icon for outlined</headline>
         ${demo(
           [
             btn("icon", "favorite"),
@@ -83,7 +78,7 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>Disabled — every style</h2>
+        <headline medium role="heading" aria-level="2">Disabled — every style</headline>
         ${demo(
           [
             btn("icon disabled", "favorite"),
@@ -95,21 +90,20 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>Events</h2>
+        <headline medium role="heading" aria-level="2">Events</headline>
         ${demo(`<nmui-button icon filled id="demo-icon-ev" value="fav"><icon>favorite</icon></nmui-button>`)}
         <output id="demo-icon-ev-out" class="docs-output">press it…</output>
         ${evTable([
           ["click", "the host", "—", "every press — pointer, Enter, or Space"],
           ["change (custom)", "the host", "detail: {value, button, event}", "every press, right after click"],
         ])}
-        <p>An icon button is a button with only a glyph — the event contract is the standard button's. In code, <code>btn.click()</code> presses it for real; <code>btn.value</code> / <code>btn.disabled</code> properties reflect their attributes and fire nothing when set, the native pattern.</p>
+        <nmui-body large>An icon button is a button with only a glyph — the event contract is the standard button's. In code, <code>btn.click()</code> presses it for real; <code>btn.value</code> / <code>btn.disabled</code> properties reflect their attributes and fire nothing when set, the native pattern.</nmui-body>
       </section>
-    </main>
 
     <footer class="docs-footer">
-      <p>nmui — spec: <a href="https://m3.material.io/components/icon-buttons/specs">m3.material.io/components/icon-buttons</a></p>
+      <nmui-body medium>nmui — spec: <a href="https://m3.material.io/components/icon-buttons/specs">m3.material.io/components/icon-buttons</a></nmui-body>
     </footer>
-  </div>`;
+  </article>`;
 
   const iconOut = mount.querySelector("#demo-icon-ev-out");
   mount.querySelector("#demo-icon-ev")?.addEventListener("change", (e) => {

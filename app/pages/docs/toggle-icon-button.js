@@ -1,5 +1,4 @@
 import docsStyles from "../docs.css" with { type: "css" };
-import { nav } from "../nav.js";
 import { demo, btn, evTable } from "../demo.js";
 
 if (!document.adoptedStyleSheets.includes(docsStyles)) {
@@ -10,17 +9,13 @@ export const title = "Toggle icon button — nmui docs";
 
 export function render(mount, nmui) {
   mount.innerHTML = `
-  <div class="docs">
-    ${nav("/docs/button")}
-    <header class="docs-header">
-      <h1>Toggle icon button</h1>
-      <p><code>&lt;nmui-button icon toggle&gt;</code> — an icon button with a selected state. Unselected draws the <em>outlined</em> glyph; selected fills it. Colors follow the icon-button spec table per style, and the resting shape morphs round → square on selection.</p>
-    </header>
+  <article class="docs">
+      <display small role="heading" aria-level="1">Toggle icon button</display>
+      <nmui-title large class="page-lede"><code>&lt;nmui-button icon toggle&gt;</code> — an icon button with a selected state. Unselected draws the <em>outlined</em> glyph; selected fills it. Colors follow the icon-button spec table per style, and the resting shape morphs round → square on selection.</nmui-title>
 
 
-    <main>
       <section class="docs-section">
-        <h2>Styles — unselected / selected pairs</h2>
+        <headline medium role="heading" aria-level="2">Styles — unselected / selected pairs</headline>
         ${demo(
           [
             btn("icon toggle", "favorite"),
@@ -36,7 +31,7 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>Sizes</h2>
+        <headline medium role="heading" aria-level="2">Sizes</headline>
         ${demo(
           [
             btn("icon toggle xsmall", "favorite"),
@@ -48,7 +43,7 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>Shapes — square rests round when selected</h2>
+        <headline medium role="heading" aria-level="2">Shapes — square rests round when selected</headline>
         ${demo(
           [
             btn("icon toggle square medium", "favorite"),
@@ -58,7 +53,7 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>Two icons — [selected] on an icon swaps the glyph</h2>
+        <headline medium role="heading" aria-level="2">Two icons — [selected] on an icon swaps the glyph</headline>
         ${demo(
           btn(
             "icon toggle",
@@ -68,7 +63,7 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>Disabled</h2>
+        <headline medium role="heading" aria-level="2">Disabled</headline>
         ${demo(
           [
             btn("icon toggle disabled", "favorite"),
@@ -78,21 +73,20 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>Events</h2>
+        <headline medium role="heading" aria-level="2">Events</headline>
         ${demo(`<nmui-button icon toggle id="demo-ticon-ev"><icon>favorite</icon></nmui-button>`)}
         <output id="demo-ticon-ev-out" class="docs-output">press it…</output>
         ${evTable([
           ["click", "the host", "—", "every press — pointer, Enter, or Space"],
           ["change (custom)", "the host", "detail: {value, button, selected, event}", "every press, after the flip; selected is the new state"],
         ])}
-        <p>State lives in <code>btn.selected</code> / <code>[selected]</code> (mirrored to <code>aria-pressed</code>; the glyph fills when selected). In code: <code>btn.selected = true</code> sets state silently — no event, the native pattern; <code>btn.click()</code> flips it and fires both events.</p>
+        <nmui-body large>State lives in <code>btn.selected</code> / <code>[selected]</code> (mirrored to <code>aria-pressed</code>; the glyph fills when selected). In code: <code>btn.selected = true</code> sets state silently — no event, the native pattern; <code>btn.click()</code> flips it and fires both events.</nmui-body>
       </section>
-    </main>
 
     <footer class="docs-footer">
-      <p>nmui — spec: <a href="https://m3.material.io/components/icon-buttons/specs">m3.material.io/components/icon-buttons</a></p>
+      <nmui-body medium>nmui — spec: <a href="https://m3.material.io/components/icon-buttons/specs">m3.material.io/components/icon-buttons</a></nmui-body>
     </footer>
-  </div>`;
+  </article>`;
 
   const ticonOut = mount.querySelector("#demo-ticon-ev-out");
   mount.querySelector("#demo-ticon-ev")?.addEventListener("change", (e) => {

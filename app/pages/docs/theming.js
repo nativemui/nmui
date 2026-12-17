@@ -1,5 +1,4 @@
 import docsStyles from "../docs.css" with { type: "css" };
-import { nav } from "../nav.js";
 
 if (!document.adoptedStyleSheets.includes(docsStyles)) {
   document.adoptedStyleSheets.push(docsStyles);
@@ -250,35 +249,31 @@ export function render(mount, nmui) {
   let applyApp = true;
 
   mount.innerHTML = `
-  <div class="docs">
-    ${nav("/docs/theming")}
-    <header class="docs-header">
-      <h1>Theming tool</h1>
-      <p>Build an nmui theme and export it as one CSS file. A theme is just a block of <code>--md-sys-*</code> variables under a <code>[theme="…"]</code> selector — this tool edits the variables, previews real components live, checks the result for contrast and alarm-color safety, and writes the file nmui already knows how to load.</p>
-    </header>
+  <article class="docs">
+      <display small role="heading" aria-level="1">Theming tool</display>
+      <nmui-title large class="page-lede">Build an nmui theme and export it as one CSS file. A theme is just a block of <code>--md-sys-*</code> variables under a <code>[theme="…"]</code> selector — this tool edits the variables, previews real components live, checks the result for contrast and alarm-color safety, and writes the file nmui already knows how to load.</nmui-title>
 
-    <main>
       <section class="docs-section">
-        <h2>Safety checks</h2>
-        <p>Checked live, on purpose, before anything else on the page. Contrast is WCAG: normal text needs <strong>4.5:1</strong>, large text and UI boundaries <strong>3:1</strong>. And the error color is semantic — in a control room, red means <em>alarm</em>. Drift it out of the red family and this panel says so, and the warning travels into the exported file.</p>
+        <headline medium role="heading" aria-level="2">Safety checks</headline>
+        <nmui-body large>Checked live, on purpose, before anything else on the page. Contrast is WCAG: normal text needs <strong>4.5:1</strong>, large text and UI boundaries <strong>3:1</strong>. And the error color is semantic — in a control room, red means <em>alarm</em>. Drift it out of the red family and this panel says so, and the warning travels into the exported file.</nmui-body>
         <div class="theme-alarm" id="th-alarm" hidden></div>
         <div class="theme-contrast" id="th-contrast"></div>
       </section>
 
       <section class="docs-section">
-        <h2>Presets</h2>
+        <headline medium role="heading" aria-level="2">Presets</headline>
         <div class="docs-row" id="th-presets">
           <nmui-button tonal data-preset="light">NMUI Light</nmui-button>
           <nmui-button tonal data-preset="dark">NMUI Dark</nmui-button>
           <nmui-button tonal data-preset="industrial">Industrial Dark</nmui-button>
           <nmui-button tonal data-preset="contrast">High Contrast</nmui-button>
         </div>
-        <p class="docs-note">Industrial Dark is the OT console theme: charcoal surfaces, a restrained steel-blue primary, amber tertiary, squarer corners — and the error stays red, because on a console red is not a brand color.</p>
+        <nmui-body large class="docs-note">Industrial Dark is the OT console theme: charcoal surfaces, a restrained steel-blue primary, amber tertiary, squarer corners — and the error stays red, because on a console red is not a brand color.</nmui-body>
       </section>
 
       <section class="docs-section">
-        <h2>Colors</h2>
-        <p>Every role from the shipped themes. The swatch and the hex field stay in sync; the derivations fill in the partners you haven't touched — an on-color picks black or white by contrast, a container mixes its color over the surface.</p>
+        <headline medium role="heading" aria-level="2">Colors</headline>
+        <nmui-body large>Every role from the shipped themes. The swatch and the hex field stay in sync; the derivations fill in the partners you haven't touched — an on-color picks black or white by contrast, a container mixes its color over the surface.</nmui-body>
         <div class="docs-row">
           <nmui-button outlined id="th-derive">Derive on-colors &amp; containers</nmui-button>
           <nmui-switch id="th-applyapp"><input type="checkbox" checked>Apply to this app, not just the preview</nmui-switch>
@@ -287,13 +282,13 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>Shape</h2>
-        <p>The corner scale. <code>none</code> and <code>full</code> are fixed (0 and the pill); the five steps between them are yours. Industrial themes pull the scale down; expressive ones push it up.</p>
+        <headline medium role="heading" aria-level="2">Shape</headline>
+        <nmui-body large>The corner scale. <code>none</code> and <code>full</code> are fixed (0 and the pill); the five steps between them are yours. Industrial themes pull the scale down; expressive ones push it up.</nmui-body>
         <div id="th-shapes"></div>
       </section>
 
       <section class="docs-section">
-        <h2>Preview</h2>
+        <headline medium role="heading" aria-level="2">Preview</headline>
         <div class="theme-preview" id="th-preview">
           <nmui-app-bar>
             <nmui-button icon standard>menu</nmui-button>
@@ -338,23 +333,22 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>Export &amp; import</h2>
-        <p>The export is the whole theme — every role, not just the ones you changed — so the file stands on its own. Drop it in <code>css/themes/</code>, import it from <code>themes.css</code>, and set <code>&lt;html theme="…"&gt;</code> to the name below. If the alarm check is flagging, the warning is written into the file's header — it exports anyway; it's your theme.</p>
+        <headline medium role="heading" aria-level="2">Export &amp; import</headline>
+        <nmui-body large>The export is the whole theme — every role, not just the ones you changed — so the file stands on its own. Drop it in <code>css/themes/</code>, import it from <code>themes.css</code>, and set <code>&lt;html theme="…"&gt;</code> to the name below. If the alarm check is flagging, the warning is written into the file's header — it exports anyway; it's your theme.</nmui-body>
         <div class="theme-export-row">
           <label class="theme-name">Theme name <input type="text" id="th-name" value="NMUI Light"></label>
           <nmui-button id="th-download">Download .css</nmui-button>
           <nmui-button outlined id="th-copy">Copy CSS</nmui-button>
           <label class="theme-file">Load a theme file <input type="file" id="th-file" accept=".css,text/css"></label>
         </div>
-        <p class="theme-status" id="th-status" role="status"></p>
+        <nmui-body medium class="theme-status" id="th-status" role="status"></nmui-body>
         <pre><code id="th-css"></code></pre>
       </section>
-    </main>
 
     <footer class="docs-footer">
-      <p>nmui — theming: one attribute, one CSS file. <a href="https://m3.material.io/styles/color/system/overview">M3 color roles</a></p>
+      <nmui-body medium>nmui — theming: one attribute, one CSS file. <a href="https://m3.material.io/styles/color/system/overview">M3 color roles</a></nmui-body>
     </footer>
-  </div>`;
+  </article>`;
 
   // Scoped styles live in docs.css like the other page-specific demos;
   // the few one-offs that must win over the app theme (the preview's
@@ -647,7 +641,7 @@ export function render(mount, nmui) {
     paint();
   });
 
-  // The router owns <main>; leaving the page must hand the app back.
+  // The router owns the pane; leaving the page must hand the app back.
   new MutationObserver(() => {
     if (!mount.isConnected && rootEl.dataset.nmuiThemeTool !== undefined) {
       clearVars(rootEl);

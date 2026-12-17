@@ -1,5 +1,4 @@
 import docsStyles from "./docs.css" with { type: "css" };
-import { nav } from "./nav.js";
 
 if (!document.adoptedStyleSheets.includes(docsStyles)) {
   document.adoptedStyleSheets.push(docsStyles);
@@ -9,24 +8,20 @@ export const title = "Docs — nmui";
 
 export function render(mount, nmui) {
   mount.innerHTML = `
-  <div class="docs">
-    ${nav("/docs")}
-    <header class="docs-header">
-      <h1>Docs</h1>
-      <p>Everything below is built with the library itself. If the docs look right, the library works.</p>
-    </header>
+  <article class="docs">
+      <display small role="heading" aria-level="1">Docs</display>
+      <nmui-title large class="page-lede">Everything below is built with the library itself. If the docs look right, the library works.</nmui-title>
 
-    <main>
       <section class="docs-section" id="use">
-        <h2>Use it</h2>
-        <p>One component, on any page. Import the module — the tag registers itself:</p>
+        <headline medium role="heading" aria-level="2">Use it</headline>
+        <nmui-body large>One component, on any page. Import the module — the tag registers itself:</nmui-body>
         <pre><code>&lt;script type="module"&gt;
   import "./components/button/button.js";
 &lt;/script&gt;
 
 &lt;nmui-button tonal large&gt;Push me&lt;/nmui-button&gt;</code></pre>
-        <p>Or go full app. <code>index.html</code> stays almost empty — the module
-        finds the <code>&lt;App&gt;</code> mount and renders into it:</p>
+        <nmui-body large>Or go full app. <code>index.html</code> stays almost empty — the module
+        finds the <code>&lt;App&gt;</code> mount and renders into it:</nmui-body>
         <pre><code>&lt;!DOCTYPE html&gt;
 &lt;meta charset="UTF-8"&gt;
 &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
@@ -35,34 +30,34 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section" id="theme">
-        <h2>Theme</h2>
-        <p>
+        <headline medium role="heading" aria-level="2">Theme</headline>
+        <nmui-body large>
           The theme is <strong>one attribute</strong>:
           <code>&lt;html theme="dark"&gt;</code>. Every component reads
           <code>--md-sys-*</code> variables, so recoloring the library is
           recoloring CSS. Try it — this toggle flips the attribute live:
-        </p>
+        </nmui-body>
         <div class="docs-row">
           <nmui-button tonal id="theme-light">Light</nmui-button>
           <nmui-button tonal id="theme-dark">Dark</nmui-button>
           <nmui-button tonal id="theme-system">System</nmui-button>
         </div>
-        <p>Adding a theme is a CSS block. No JS theming layer exists:</p>
+        <nmui-body large>Adding a theme is a CSS block. No JS theming layer exists:</nmui-body>
         <pre><code>:root[theme="midnight"] {
   --md-sys-color-primary: #8ab4ff;
   --md-sys-color-on-primary: #001844;
   /* …only override what you want… */
 }</code></pre>
-        <p class="docs-note">
+        <nmui-body large class="docs-note">
           The theme is set on <code>&lt;html&gt;</code> by a tiny synchronous
           script in <code>&lt;head&gt;</code>, before first paint — dark mode
           never flashes white. The choice persists in
           <code>localStorage</code>, or call <code>nmui.theme("dark")</code>.
-        </p>
+        </nmui-body>
       </section>
 
       <section class="docs-section" id="guides">
-        <h2>Guides</h2>
+        <headline medium role="heading" aria-level="2">Guides</headline>
         <div class="docs-row">
           <a data-link href="/docs/getting-started" class="docs-card">
             <strong>Getting started</strong>
@@ -96,7 +91,7 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section" id="components">
-        <h2>Components</h2>
+        <headline medium role="heading" aria-level="2">Components</headline>
         <div class="docs-row">
           <a data-link href="/docs/button" class="docs-card">
             <strong>Button</strong>
@@ -262,8 +257,8 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section" id="pattern">
-        <h2>The pattern</h2>
-        <p>Every component follows the same module contract:</p>
+        <headline medium role="heading" aria-level="2">The pattern</headline>
+        <nmui-body large>Every component follows the same module contract:</nmui-body>
         <pre><code>import buttonStyles from "./button.css" with { type: "css" };
 
 document.adoptedStyleSheets.push(buttonStyles);
@@ -283,12 +278,11 @@ export { NMUIButton };</code></pre>
           <li>No guard rails for bad markup — the browser is the debugger.</li>
         </ul>
       </section>
-    </main>
 
     <footer class="docs-footer">
-      <p>nmui — spec: <a href="https://m3.material.io/">m3.material.io</a></p>
+      <nmui-body medium>nmui — spec: <a href="https://m3.material.io/">m3.material.io</a></nmui-body>
     </footer>
-  </div>`;
+  </article>`;
 
   const on = (id, fn) => mount.querySelector(id)?.addEventListener("click", fn);
   const setTheme = (name) => () => {

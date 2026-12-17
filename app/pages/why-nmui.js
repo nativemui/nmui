@@ -8,30 +8,27 @@ export const title = "Why NMUI";
 
 export function render(mount, nmui) {
   mount.innerHTML = `
-  <div class="docs">
-    <header class="docs-header">
-      <h1>Why NMUI</h1>
-      <p>Frontend tooling got heavy. The browser didn't.</p>
-    </header>
+  <article class="docs">
+      <display small role="heading" aria-level="1">Why NMUI</display>
+      <nmui-title large class="page-lede">Frontend tooling got heavy. The browser didn't.</nmui-title>
 
-    <main>
       <section class="docs-section">
-        <h2>The pitch</h2>
-        <p>A form, a dialog, a nav rail. Shipping those should not need a compiler, a bundler, and a folder of dependencies — but that is what the standard frontend setup asks for now. The browser already ships custom elements, CSS variables, and real inputs. <strong>NATIVE MUI</strong> is the bet that the platform is enough, and the bet pays off in time: no build config to write, no build errors to debug, no framework upgrade mornings. Edit a file, refresh the page, done.</p>
-        <p>The point is you don't need fancy build tools. Native JavaScript, native CSS, and HTML — and the browsers themselves — have come a long way since React (2013) and AngularJS (2010) first came out. Back then you needed a framework to paper over what browsers couldn't do. You don't anymore. You don't need a complex build process to make something that should be simple.</p>
+        <headline medium role="heading" aria-level="2">The pitch</headline>
+        <nmui-body large>A form, a dialog, a nav rail. Shipping those should not need a compiler, a bundler, and a folder of dependencies — but that is what the standard frontend setup asks for now. The browser already ships custom elements, CSS variables, and real inputs. <strong>NATIVE MUI</strong> is the bet that the platform is enough, and the bet pays off in time: no build config to write, no build errors to debug, no framework upgrade mornings. Edit a file, refresh the page, done.</nmui-body>
+        <nmui-body large>The point is you don't need fancy build tools. Native JavaScript, native CSS, and HTML — and the browsers themselves — have come a long way since React (2013) and AngularJS (2010) first came out. Back then you needed a framework to paper over what browsers couldn't do. You don't anymore. You don't need a complex build process to make something that should be simple.</nmui-body>
       </section>
 
       <section class="docs-section">
-        <h2>What you save</h2>
-        <p><strong>The build step.</strong> There is none — no config, no CI build minutes, no "it works on my machine" from a toolchain.</p>
-        <p><strong>The update treadmill.</strong> The UI layer has no dependencies, so there is nothing in it to update, audit, or break on a major version.</p>
-        <p><strong>The learning surface.</strong> One element per component family, settings as attributes. There is no framework API to memorize on top of the web platform you already know.</p>
-        <p><strong>The debugging layer.</strong> When something looks wrong, it is HTML and CSS in the page you wrote — not a compiled artifact three transforms away from your source.</p>
+        <headline medium role="heading" aria-level="2">What you save</headline>
+        <nmui-body large><strong>The build step.</strong> There is none — no config, no CI build minutes, no "it works on my machine" from a toolchain.</nmui-body>
+        <nmui-body large><strong>The update treadmill.</strong> The UI layer has no dependencies, so there is nothing in it to update, audit, or break on a major version.</nmui-body>
+        <nmui-body large><strong>The learning surface.</strong> One element per component family, settings as attributes. There is no framework API to memorize on top of the web platform you already know.</nmui-body>
+        <nmui-body large><strong>The debugging layer.</strong> When something looks wrong, it is HTML and CSS in the page you wrote — not a compiled artifact three transforms away from your source.</nmui-body>
       </section>
 
       <section class="docs-section">
-        <h2>NMUI vs the rest</h2>
-        <p>Every option below is a good tool for somebody. The question is only what it costs you to ship a page. Each matchup has its own page — click a name for the full head-to-head.</p>
+        <headline medium role="heading" aria-level="2">NMUI vs the rest</headline>
+        <nmui-body large>Every option below is a good tool for somebody. The question is only what it costs you to ship a page. Each matchup has its own page — click a name for the full head-to-head.</nmui-body>
         <div class="docs-table-wrap">
         <table class="docs-compare">
           <thead>
@@ -53,22 +50,21 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>But what about…</h2>
-        <p>Every framework pitch is a list of things you supposedly can't do without it. Here are the usual ones — and the native answer to each.</p>
-        <p><strong>"I need a router."</strong> The site you're reading has one. A tiny SPA router, no framework, with server fallback configs for every stack — <a data-link href="/docs/router">the Router guide</a>. We built a simple one, and it's literally all you need.</p>
-        <p><strong>"I need to customize the theme."</strong> We built a tool for that. Thirty color roles, live preview, contrast checks, export the CSS file — <a data-link href="/docs/theming">the Theming tool</a>. It's easy as shit.</p>
-        <p><strong>"I need state management."</strong> State lives in your JavaScript. The components emit events; you keep the state in plain objects — or in a tiny store you copy into your app: <a data-link href="/docs/state">the State guide</a>. No store library, no subscription model, no framework-shaped state.</p>
-        <p><strong>"I need server rendering."</strong> Most pages don't. Static hosting, the router, and the page you're on — that's the whole stack, and it works.</p>
+        <headline medium role="heading" aria-level="2">But what about…</headline>
+        <nmui-body large>Every framework pitch is a list of things you supposedly can't do without it. Here are the usual ones — and the native answer to each.</nmui-body>
+        <nmui-body large><strong>"I need a router."</strong> The site you're reading has one. A tiny SPA router, no framework, with server fallback configs for every stack — <a data-link href="/docs/router">the Router guide</a>. We built a simple one, and it's literally all you need.</nmui-body>
+        <nmui-body large><strong>"I need to customize the theme."</strong> We built a tool for that. Thirty color roles, live preview, contrast checks, export the CSS file — <a data-link href="/docs/theming">the Theming tool</a>. It's easy as shit.</nmui-body>
+        <nmui-body large><strong>"I need state management."</strong> State lives in your JavaScript. The components emit events; you keep the state in plain objects — or in a tiny store you copy into your app: <a data-link href="/docs/state">the State guide</a>. No store library, no subscription model, no framework-shaped state.</nmui-body>
+        <nmui-body large><strong>"I need server rendering."</strong> Most pages don't. Static hosting, the router, and the page you're on — that's the whole stack, and it works.</nmui-body>
       </section>
 
       <section class="docs-section">
-        <h2>The short version</h2>
-        <p>If the browser can do it, NMUI lets the browser do it.</p>
+        <headline medium role="heading" aria-level="2">The short version</headline>
+        <nmui-body large>If the browser can do it, NMUI lets the browser do it.</nmui-body>
       </section>
-    </main>
 
     <footer class="docs-footer">
-      <p><strong>NATIVE MUI</strong> — <a href="https://github.com/nativemui">github.com/nativemui</a></p>
+      <nmui-body medium><strong>NATIVE MUI</strong> — <a href="https://github.com/nativemui">github.com/nativemui</a></nmui-body>
     </footer>
-  </div>`;
+  </article>`;
 }

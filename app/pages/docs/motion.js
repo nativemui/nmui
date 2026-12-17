@@ -1,5 +1,4 @@
 import docsStyles from "../docs.css" with { type: "css" };
-import { nav } from "../nav.js";
 import { demo } from "../demo.js";
 
 if (!document.adoptedStyleSheets.includes(docsStyles)) {
@@ -14,17 +13,13 @@ let travelResize = null;
 
 export function render(mount, nmui) {
   mount.innerHTML = `
-  <div class="docs">
-    ${nav("/docs/motion")}
-    <header class="docs-header">
-      <h1>Motion</h1>
-      <p>Motion in M3 Expressive is physics: springs with a damping ratio and a stiffness, in two schemes. Spatial springs move things and may overshoot; effects springs fade and recolor, and never do. Expressive is the default scheme — the opinionated one, for hero moments and key interactions. Every spring below is a <code>linear()</code> approximation of a real spring, used as a transition or animation easing: <code>transition: transform var(--md-sys-motion-spring-fast-effects);</code>. Press Run on any of them and watch the dot travel — the difference between the curves is the whole point of the page.</p>
-    </header>
+  <article class="docs">
+      <display small role="heading" aria-level="1">Motion</display>
+      <nmui-title large class="page-lede">Motion in M3 Expressive is physics: springs with a damping ratio and a stiffness, in two schemes. Spatial springs move things and may overshoot; effects springs fade and recolor, and never do. Expressive is the default scheme — the opinionated one, for hero moments and key interactions. Every spring below is a <code>linear()</code> approximation of a real spring, used as a transition or animation easing: <code>transition: transform var(--md-sys-motion-spring-fast-effects);</code>. Press Run on any of them and watch the dot travel — the difference between the curves is the whole point of the page.</nmui-title>
 
-    <main>
       <section class="docs-section">
-        <h2>The springs</h2>
-        <p>Each scheme has six springs: fast, default and slow, for spatial and for effects changes. Use <strong>spatial</strong> springs for position, size, scale, rotation, corner radius and shape morph; <strong>effects</strong> springs for color, opacity and elevation. Fast suits small components, default most transitions, slow large or full-screen ones.</p>
+        <headline medium role="heading" aria-level="2">The springs</headline>
+        <nmui-body large>Each scheme has six springs: fast, default and slow, for spatial and for effects changes. Use <strong>spatial</strong> springs for position, size, scale, rotation, corner radius and shape morph; <strong>effects</strong> springs for color, opacity and elevation. Fast suits small components, default most transitions, slow large or full-screen ones.</nmui-body>
         <div class="docs-table-wrap">
           <table class="docs-evtable">
             <thead><tr><th>Spring</th><th>Expressive ζ / k</th><th>Standard ζ / k</th><th>Duration</th></tr></thead>
@@ -38,12 +33,12 @@ export function render(mount, nmui) {
             </tbody>
           </table>
         </div>
-        <p class="docs-note">ζ is the damping ratio (1 never overshoots) and k the stiffness, with a mass of 1 — from Compose's <code>ExpressiveMotionTokens.kt</code> and <code>StandardMotionTokens.kt</code>. Duration is the CSS curve's duration, the duration of the <code>--md-sys-motion-spring-*</code> token. Standard's effects springs are identical to Expressive's; only the spatial ones are stiffer.</p>
+        <nmui-body large class="docs-note">ζ is the damping ratio (1 never overshoots) and k the stiffness, with a mass of 1 — from Compose's <code>ExpressiveMotionTokens.kt</code> and <code>StandardMotionTokens.kt</code>. Duration is the CSS curve's duration, the duration of the <code>--md-sys-motion-spring-*</code> token. Standard's effects springs are identical to Expressive's; only the spatial ones are stiffer.</nmui-body>
       </section>
 
       <section class="docs-section">
-        <h2>Curves</h2>
-        <p>Progress over each Expressive spring's duration, plotted from the token's own <code>linear()</code> stops; the dashed line is the end value. Spatial springs overshoot and come back; effects springs approach it from below.</p>
+        <headline medium role="heading" aria-level="2">Curves</headline>
+        <nmui-body large>Progress over each Expressive spring's duration, plotted from the token's own <code>linear()</code> stops; the dashed line is the end value. Spatial springs overshoot and come back; effects springs approach it from below.</nmui-body>
         <svg class="motion-curves-chart" viewBox="0 0 600 220" role="img" aria-label="Progress curves for the six Expressive springs">
           <line x1="34" y1="60" x2="590" y2="60" stroke="var(--md-sys-color-outline, #79747e)" stroke-width="1" stroke-dasharray="4 4" />
           <text x="28" y="64" text-anchor="end" font-size="11" fill="var(--md-sys-color-on-surface-variant, #49454f)">1</text>
@@ -66,56 +61,55 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>Effects — no overshoot</h2>
-        <p>For fades, color, and size changes — anything that is not moving from one place to another. Effects springs are monotonic: they approach the target and stop, never passing it.</p>
+        <headline medium role="heading" aria-level="2">Effects — no overshoot</headline>
+        <nmui-body large>For fades, color, and size changes — anything that is not moving from one place to another. Effects springs are monotonic: they approach the target and stop, never passing it.</nmui-body>
         ${demo(`<div class="motion-demo"><div class="motion-track"><span class="motion-dot" style="transition: transform var(--md-sys-motion-spring-fast-effects);"></span></div><nmui-button outlined class="motion-run">Run</nmui-button></div>`)}
-        <p class="docs-note">150ms · <code>--md-sys-motion-spring-fast-effects</code></p>
+        <nmui-body large class="docs-note">150ms · <code>--md-sys-motion-spring-fast-effects</code></nmui-body>
         ${demo(`<div class="motion-demo"><div class="motion-track"><span class="motion-dot" style="transition: transform var(--md-sys-motion-spring-default-effects);"></span></div><nmui-button outlined class="motion-run">Run</nmui-button></div>`)}
-        <p class="docs-note">200ms · <code>--md-sys-motion-spring-default-effects</code></p>
+        <nmui-body large class="docs-note">200ms · <code>--md-sys-motion-spring-default-effects</code></nmui-body>
         ${demo(`<div class="motion-demo"><div class="motion-track"><span class="motion-dot" style="transition: transform var(--md-sys-motion-spring-medium-effects);"></span></div><nmui-button outlined class="motion-run">Run</nmui-button></div>`)}
-        <p class="docs-note">250ms · <code>--md-sys-motion-spring-medium-effects</code> — not an M3 token. Interpolated stop-by-stop between the default (200ms) and slow (300ms) effects springs, monotonic with no overshoot. It is the spring the library's own slides and variant switches run on.</p>
+        <nmui-body large class="docs-note">250ms · <code>--md-sys-motion-spring-medium-effects</code> — not an M3 token. Interpolated stop-by-stop between the default (200ms) and slow (300ms) effects springs, monotonic with no overshoot. It is the spring the library's own slides and variant switches run on.</nmui-body>
         ${demo(`<div class="motion-demo"><div class="motion-track"><span class="motion-dot" style="transition: transform var(--md-sys-motion-spring-slow-effects);"></span></div><nmui-button outlined class="motion-run">Run</nmui-button></div>`)}
-        <p class="docs-note">300ms · <code>--md-sys-motion-spring-slow-effects</code></p>
+        <nmui-body large class="docs-note">300ms · <code>--md-sys-motion-spring-slow-effects</code></nmui-body>
       </section>
 
       <section class="docs-section">
-        <h2>Spatial — overshoots by design</h2>
-        <p>For movement between places — a sheet sliding in, a page turning, a panel docking. Spatial springs overshoot their target (default-spatial peaks around 4–5% past it) and settle back: that overshoot is what makes the movement feel physical. Never use a spatial spring for geometry that has to land exactly — widths, docks, slides, indicators, notches. Use a monotonic effects spring for those.</p>
+        <headline medium role="heading" aria-level="2">Spatial — overshoots by design</headline>
+        <nmui-body large>For movement between places — a sheet sliding in, a page turning, a panel docking. Spatial springs overshoot their target (default-spatial peaks around 4–5% past it) and settle back: that overshoot is what makes the movement feel physical. Never use a spatial spring for geometry that has to land exactly — widths, docks, slides, indicators, notches. Use a monotonic effects spring for those.</nmui-body>
         ${demo(`<div class="motion-demo"><div class="motion-track"><span class="motion-dot" style="transition: transform var(--md-sys-motion-spring-fast-spatial);"></span></div><nmui-button outlined class="motion-run">Run</nmui-button></div>`)}
-        <p class="docs-note">350ms · <code>--md-sys-motion-spring-fast-spatial</code></p>
+        <nmui-body large class="docs-note">350ms · <code>--md-sys-motion-spring-fast-spatial</code></nmui-body>
         ${demo(`<div class="motion-demo"><div class="motion-track"><span class="motion-dot" style="transition: transform var(--md-sys-motion-spring-default-spatial);"></span></div><nmui-button outlined class="motion-run">Run</nmui-button></div>`)}
-        <p class="docs-note">500ms · <code>--md-sys-motion-spring-default-spatial</code></p>
+        <nmui-body large class="docs-note">500ms · <code>--md-sys-motion-spring-default-spatial</code></nmui-body>
         ${demo(`<div class="motion-demo"><div class="motion-track"><span class="motion-dot" style="transition: transform var(--md-sys-motion-spring-slow-spatial);"></span></div><nmui-button outlined class="motion-run">Run</nmui-button></div>`)}
-        <p class="docs-note">650ms · <code>--md-sys-motion-spring-slow-spatial</code></p>
+        <nmui-body large class="docs-note">650ms · <code>--md-sys-motion-spring-slow-spatial</code></nmui-body>
       </section>
 
       <section class="docs-section">
-        <h2>Standard — the plain scheme</h2>
-        <p>The standard scheme (<code>--md-sys-motion-spring-*-standard</code>) is the functional one: stiffer spatial springs, minimal bounce, for utilitarian products. Expressive is the default; use standard when a product genuinely wants to feel plain.</p>
+        <headline medium role="heading" aria-level="2">Standard — the plain scheme</headline>
+        <nmui-body large>The standard scheme (<code>--md-sys-motion-spring-*-standard</code>) is the functional one: stiffer spatial springs, minimal bounce, for utilitarian products. Expressive is the default; use standard when a product genuinely wants to feel plain.</nmui-body>
         ${demo(`<div class="motion-demo"><div class="motion-track"><span class="motion-dot" style="transition: transform var(--md-sys-motion-spring-fast-spatial-standard);"></span></div><nmui-button outlined class="motion-run">Run</nmui-button></div>`)}
-        <p class="docs-note">350ms · <code>--md-sys-motion-spring-fast-spatial-standard</code> — ζ 0.9 / k 1400</p>
+        <nmui-body large class="docs-note">350ms · <code>--md-sys-motion-spring-fast-spatial-standard</code> — ζ 0.9 / k 1400</nmui-body>
         ${demo(`<div class="motion-demo"><div class="motion-track"><span class="motion-dot" style="transition: transform var(--md-sys-motion-spring-default-spatial-standard);"></span></div><nmui-button outlined class="motion-run">Run</nmui-button></div>`)}
-        <p class="docs-note">500ms · <code>--md-sys-motion-spring-default-spatial-standard</code> — ζ 0.9 / k 700</p>
+        <nmui-body large class="docs-note">500ms · <code>--md-sys-motion-spring-default-spatial-standard</code> — ζ 0.9 / k 700</nmui-body>
         ${demo(`<div class="motion-demo"><div class="motion-track"><span class="motion-dot" style="transition: transform var(--md-sys-motion-spring-slow-spatial-standard);"></span></div><nmui-button outlined class="motion-run">Run</nmui-button></div>`)}
-        <p class="docs-note">750ms · <code>--md-sys-motion-spring-slow-spatial-standard</code> — ζ 0.9 / k 300. Standard's effects springs are identical to Expressive's, so they aren't repeated here.</p>
+        <nmui-body large class="docs-note">750ms · <code>--md-sys-motion-spring-slow-spatial-standard</code> — ζ 0.9 / k 300. Standard's effects springs are identical to Expressive's, so they aren't repeated here.</nmui-body>
       </section>
 
       <section class="docs-section">
-        <h2>In CSS</h2>
-        <p>Each token is a duration plus its <code>linear()</code> easing, so it drops straight into a transition — spatial for the moving property, effects for the fading one:</p>
+        <headline medium role="heading" aria-level="2">In CSS</headline>
+        <nmui-body large>Each token is a duration plus its <code>linear()</code> easing, so it drops straight into a transition — spatial for the moving property, effects for the fading one:</nmui-body>
         <pre><code>.panel {
   transition:
     translate var(--md-sys-motion-spring-default-spatial),
     opacity var(--md-sys-motion-spring-default-effects);
 }</code></pre>
-        <p>A CSS curve can't carry velocity into an interruption: it restarts from where the element is. And the tokens don't change under <code>prefers-reduced-motion</code> — components that animate continuously handle that themselves (the loading indicator slows its morph and stops rotating; menu, sheet and snackbar snap instead of sliding).</p>
+        <nmui-body large>A CSS curve can't carry velocity into an interruption: it restarts from where the element is. And the tokens don't change under <code>prefers-reduced-motion</code> — components that animate continuously handle that themselves (the loading indicator slows its morph and stops rotating; menu, sheet and snackbar snap instead of sliding).</nmui-body>
       </section>
-    </main>
 
     <footer class="docs-footer">
-      <p>nmui — spec: <a href="https://m3.material.io/styles/motion">m3.material.io/styles/motion</a> · spring parameters: Compose <code>ExpressiveMotionTokens.kt</code> / <code>StandardMotionTokens.kt</code></p>
+      <nmui-body medium>nmui — spec: <a href="https://m3.material.io/styles/motion">m3.material.io/styles/motion</a> · spring parameters: Compose <code>ExpressiveMotionTokens.kt</code> / <code>StandardMotionTokens.kt</code></nmui-body>
     </footer>
-  </div>`;
+  </article>`;
 
   // The dot travels the track's inner width minus its own
   // width, so it always ends 12px inside the right edge no

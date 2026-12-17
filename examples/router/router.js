@@ -1,6 +1,6 @@
 // router.js — the standalone client-side router from the nmui demo app.
 // No dependencies, no build step. Edit routes.js (see routes.example.js),
-// give it a <main> element to render into, done.
+// give it a mount element to render into (this site uses a <Pane>), done.
 //
 // How it works:
 //   - the route table maps paths to dynamic import()s (lazy pages),
@@ -11,7 +11,7 @@
 // see the per-stack folders next to this file.
 import { routes } from "./routes.js";
 
-const mount = document.querySelector("main");
+const mount = document.querySelector("Pane");
 
 async function render(path) {
   const page = await routes[path](); // lazy-loads the page module

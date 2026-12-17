@@ -14,7 +14,7 @@ if (!mount) {
 const systemQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
 const nmui = {
-  version: "0.43.52",
+  version: "0.43.53",
 
   // Dead-simple theming: the theme is one attribute on <html>, so it
   // cascades into every component through CSS variables. The attribute
@@ -64,15 +64,19 @@ const nmui = {
 window.nmui = nmui;
 
 // -- app shell ---------------------------------------------------------------
-// The demo app's chrome is our own expanded navigation rail. Pages
-// render into <main>; the rail owns Home / Docs / component links, the
-// collapse toggle, and the theme toggle.
+// The M3 scaffold, built from the library: an app bar (the bar
+// region, compact windows only), the expanded navigation rail
+// (the rail region), and Panes holding the page in a Pane —
+// all content lives in a pane. Pages render into the pane; the
+// rail owns Home / Docs / component links, the collapse toggle,
+// and the theme toggle.
 //
-// Compact windows (<600px) get the M3 phone pattern instead: a top bar
-// (menu, brand, theme) and the rail as a MODAL overlay — a 96dp rail
-// eating a phone's width helps nobody. The mode is chosen before the
-// markup lands so the rail connects already knowing it's modal, and
-// re-applied if the window crosses the breakpoint while open.
+// Compact windows (<600px) get the M3 phone pattern: the app
+// bar on top (menu, brand, theme) and the rail as a MODAL
+// overlay — a 96dp rail eating a phone's width helps nobody.
+// The mode is chosen before the markup lands so the rail
+// connects already knowing it's modal, and re-applied if the
+// window crosses the breakpoint while open.
 
 const compactQuery = window.matchMedia("(max-width: 599px)");
 let railPref = "expanded";
@@ -86,22 +90,16 @@ const bootRailAttrs = compactQuery.matches
     : "rail expanded";
 
 mount.innerHTML = `
-  <div class="app-topbar">
+  <nmui-app-bar id="app-bar">
     <nmui-button icon standard id="topbar-menu" aria-label="Open navigation">menu</nmui-button>
-    <img class="rail-brand" src="/assets/mark.svg" alt="">
-    <headline small class="topbar-title brand-word">NATIVE <span>MUI</span></headline>
+    <headline class="topbar-title brand-word"><img class="rail-brand" src="/assets/mark.svg" alt=""><span class="brand-name">NATIVE <span>MUI</span></span></headline>
     <nmui-button icon standard id="topbar-theme" aria-label="Toggle theme">dark_mode</nmui-button>
-  </div>
+  </nmui-app-bar>
   <nmui-navigation ${bootRailAttrs} id="app-rail">
     <header>
-      <div class="rail-brand-row">
-        <img class="rail-brand" src="/assets/mark.svg" alt="">
-        <headline small class="rail-title brand-word">NATIVE <span>MUI</span></headline>
-      </div>
-      <div class="rail-tools">
-        <nmui-button icon standard id="rail-collapse" aria-label="Collapse rail">menu</nmui-button>
-        <nmui-button icon standard id="rail-theme" aria-label="Toggle theme">dark_mode</nmui-button>
-      </div>
+      <nmui-button icon standard id="rail-collapse" aria-label="Collapse rail">menu</nmui-button>
+      <headline small class="rail-title brand-word"><img class="rail-brand" src="/assets/mark.svg" alt=""><span class="brand-name">NATIVE <span>MUI</span></span></headline>
+      <nmui-button icon standard id="rail-theme" aria-label="Toggle theme">dark_mode</nmui-button>
     </header>
     <a data-link href="/"><icon>home</icon>Home</a>
     <a data-link href="/docs/getting-started"><icon>rocket_launch</icon>Getting started</a>
@@ -188,9 +186,18 @@ mount.innerHTML = `
       <nmui-button icon standard href="https://ko-fi.com/nativemui" target="_blank" aria-label="Ko-fi"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="24" height="24"><path fill="currentColor" d="M11.351 2.715c-2.7 0-4.986.025-6.83.26C2.078 3.285 0 5.154 0 8.61c0 3.506.182 6.13 1.585 8.493 1.584 2.701 4.233 4.182 7.662 4.182h.83c4.209 0 6.494-2.234 7.637-4a9.5 9.5 0 0 0 1.091-2.338C21.792 14.688 24 12.22 24 9.208v-.415c0-3.247-2.13-5.507-5.792-5.87-1.558-.156-2.65-.208-6.857-.208m0 1.947c4.208 0 5.09.052 6.571.182 2.624.311 4.13 1.584 4.13 4v.39c0 2.156-1.792 3.844-3.87 3.844h-.935l-.156.649c-.208 1.013-.597 1.818-1.039 2.546-.909 1.428-2.545 3.064-5.922 3.064h-.805c-2.571 0-4.831-.883-6.078-3.195-1.09-2-1.298-4.155-1.298-7.506 0-2.181.857-3.402 3.012-3.714 1.533-.233 3.559-.26 6.39-.26m6.547 2.287c-.416 0-.65.234-.65.546v2.935c0 .311.234.545.65.545 1.324 0 2.051-.754 2.051-2s-.727-2.026-2.052-2.026m-10.39.182c-1.818 0-3.013 1.48-3.013 3.142 0 1.533.858 2.857 1.949 3.897.727.701 1.87 1.429 2.649 1.896a1.47 1.47 0 0 0 1.507 0c.78-.467 1.922-1.195 2.623-1.896 1.117-1.039 1.974-2.364 1.974-3.897 0-1.662-1.247-3.142-3.039-3.142-1.065 0-1.792.545-2.338 1.298-.493-.753-1.246-1.298-2.312-1.298"/></svg></nmui-button>
     </footer>
   </nmui-navigation>
-  <main id="app-main"></main>`;
+  <Panes id="app-panes">
+    <Pane id="app-pane"></Pane>
+  </Panes>`;
 
-const main = mount.querySelector("#app-main");
+const pane = mount.querySelector("#app-pane");
+
+// The app bar fills on scroll (M3's [scrolled] state) — the
+// bar can't know which element scrolls, so the shell tells it.
+const appBar = mount.querySelector("#app-bar");
+pane.addEventListener("scroll", () => {
+  appBar.toggleAttribute("scrolled", pane.scrollTop > 0);
+}, { passive: true });
 const rail = mount.querySelector("#app-rail");
 const collapseBtn = rail.querySelector("#rail-collapse");
 const themeBtn = rail.querySelector("#rail-theme");
@@ -313,17 +320,24 @@ topbarMenuBtn.addEventListener("click", () => rail.show());
 // otherwise the longest matching prefix. Group parents (a
 // destination with a <section> after it) are toggles, not pages,
 // so they never match a route themselves; the current page's
-// destination carries the pill and its groups open around it.
-// Only in the collapsed rail — where groups are hidden — do the
-// parents also take the pill, so the top level still shows where
-// you are. Pages with no rail destination of their own (the
-// unlisted component drafts) fall back to the Components parent
-// instead of the Docs hub: "/docs" itself is exact-match only,
-// never a prefix, or it would swallow every docs page.
+// destination carries the pill. The component rolls the groups
+// to match the selection (the selected chain opens, the rest
+// close) — here we only set [selected], plus the collapsed
+// rail's stand-in: parents also take the pill so the top level
+// still shows where you are. Pages with no rail destination of
+// their own (the unlisted component drafts) fall back to the
+// Components parent instead of the Docs hub: "/docs" itself is
+// exact-match only, never a prefix, or it would swallow every
+// docs page.
+//
+// Selection is applied idempotently: attributes only change
+// when the desired set differs, so a re-sync with the same
+// selection (a rail expand, a breakpoint crossing) doesn't
+// re-fire the component's roll-up and undo a group the user
+// just opened by hand.
 
 function syncRail(path) {
   const anchors = [...rail.querySelectorAll("a[data-link]")];
-  anchors.forEach((a) => a.removeAttribute("selected"));
   const isParent = (a) => a.nextElementSibling?.tagName === "SECTION";
   let best = null;
   const exact = [];
@@ -359,25 +373,25 @@ function syncRail(path) {
       );
     }
   }
-  const collapsed = rail.hasAttribute("collapsed");
-  selected.forEach((a) => {
-    a.setAttribute("selected", "");
-    // Open the group this destination heads, and every group it
-    // sits inside, so the current page is visible in the rail.
-    if (isParent(a)) {
-      a.nextElementSibling.setAttribute("open", "");
-      a.setAttribute("aria-expanded", "true");
-    }
-    let el = a;
-    while (el) {
-      const section = el.closest("section");
-      const parent = section?.previousElementSibling;
-      if (!parent?.matches("a, button")) break;
-      section.setAttribute("open", "");
-      parent.setAttribute("aria-expanded", "true");
-      if (collapsed) parent.setAttribute("selected", "");
-      el = parent;
-    }
+  const want = new Set(selected);
+  if (rail.hasAttribute("collapsed")) {
+    // The collapsed rail hides groups whole, so the parents
+    // above the current page also carry the pill.
+    selected.forEach((a) => {
+      let el = a;
+      while (el) {
+        const section = el.closest("section");
+        const parent = section?.previousElementSibling;
+        if (!parent?.matches("a, button")) break;
+        want.add(parent);
+        el = parent;
+      }
+    });
+  }
+  anchors.forEach((a) => {
+    const has = a.hasAttribute("selected");
+    if (want.has(a) && !has) a.setAttribute("selected", "");
+    else if (!want.has(a) && has) a.removeAttribute("selected");
   });
 }
 
@@ -391,10 +405,10 @@ applyShellMode();
 
 async function render(path) {
   const page = await routes[path]();
-  main.innerHTML = "";
-  await page.render(main, nmui);
+  pane.innerHTML = "";
+  await page.render(pane, nmui);
   document.title = page.title || "nmui";
-  main.scrollTo(0, 0);
+  pane.scrollTo(0, 0);
   syncRail(path);
 }
 

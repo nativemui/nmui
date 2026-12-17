@@ -1,5 +1,4 @@
 import docsStyles from "../docs.css" with { type: "css" };
-import { nav } from "../nav.js";
 import { demo, evTable } from "../demo.js";
 
 if (!document.adoptedStyleSheets.includes(docsStyles)) {
@@ -10,19 +9,15 @@ export const title = "Search — nmui docs";
 
 export function render(mount, nmui) {
   mount.innerHTML = `
-  <div class="docs">
-    ${nav("/docs/search")}
-    <header class="docs-header">
-      <h1>Search</h1>
-      <p>M3 search in the contained style: a search bar that opens a view of suggestions or results. The component decorates a native input and provides the chrome — the view's content is yours, authored as a list (the container is empty by default; use <code>&lt;nmui-list&gt;</code>).</p>
-      <p class="docs-note">Spec geometry: the bar is 56dp tall with full corners, filled surface-container-high with no cast shadow — the tonal fill is the separation. The input text is on-surface and the hinted text (the input's <code>placeholder</code>, which is also the view's accessible label) is on-surface-variant. Trailing: at most two icon actions, plus an avatar at 30dp. The open docked view shares the bar's filled container, min height 240dp, results capped at 2/3 of the screen height.</p>
-      <p class="docs-note">Two things are deliberately not built. The divided (baseline) style, because M3 Expressive marks it "not recommended — use contained." And the search app bar, which is a separate component (an app bar variant), not part of search itself.</p>
-    </header>
+  <article class="docs">
+      <display small role="heading" aria-level="1">Search</display>
+      <nmui-title large class="page-lede">M3 search in the contained style: a search bar that opens a view of suggestions or results. The component decorates a native input and provides the chrome — the view's content is yours, authored as a list (the container is empty by default; use <code>&lt;nmui-list&gt;</code>).</nmui-title>
+      <nmui-body large class="docs-note">Spec geometry: the bar is 56dp tall with full corners, filled surface-container-high with no cast shadow — the tonal fill is the separation. The input text is on-surface and the hinted text (the input's <code>placeholder</code>, which is also the view's accessible label) is on-surface-variant. Trailing: at most two icon actions, plus an avatar at 30dp. The open docked view shares the bar's filled container, min height 240dp, results capped at 2/3 of the screen height.</nmui-body>
+      <nmui-body large class="docs-note">Two things are deliberately not built. The divided (baseline) style, because M3 Expressive marks it "not recommended — use contained." And the search app bar, which is a separate component (an app bar variant), not part of search itself.</nmui-body>
 
-    <main>
       <section class="docs-section">
-        <h2>Search bar</h2>
-        <p>With no <code>[view]</code> content, it's just the bar: leading search icon, hinted text, and a clear button that appears once there's text (Escape clears too). Trailing actions are authored with <code>[trailing]</code>; an <code>&lt;img avatar trailing&gt;</code> sits last at 30dp.</p>
+        <headline medium role="heading" aria-level="2">Search bar</headline>
+        <nmui-body large>With no <code>[view]</code> content, it's just the bar: leading search icon, hinted text, and a clear button that appears once there's text (Escape clears too). Trailing actions are authored with <code>[trailing]</code>; an <code>&lt;img avatar trailing&gt;</code> sits last at 30dp.</nmui-body>
         ${demo(`<nmui-search><input type="search" placeholder="Search"></nmui-search>
 <nmui-search>
   <input type="search" placeholder="Search your messages">
@@ -36,8 +31,8 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>Docked</h2>
-        <p>The desktop/tablet layout: focus the bar and the view docks below it in the same filled container. Suggestions can appear before typing; here the list filters as you type. Choosing one fills the input, fires <code>select</code>, and closes the view. Escape or an outside click dismisses it; the back behavior is the scrim's job in this layout, so there's no back button.</p>
+        <headline medium role="heading" aria-level="2">Docked</headline>
+        <nmui-body large>The desktop/tablet layout: focus the bar and the view docks below it in the same filled container. Suggestions can appear before typing; here the list filters as you type. Choosing one fills the input, fires <code>select</code>, and closes the view. Escape or an outside click dismisses it; the back behavior is the scrim's job in this layout, so there's no back button.</nmui-body>
         ${demo(`<nmui-search id="demo-docked">
   <input type="search" placeholder="Search components">
   <nmui-list view id="demo-docked-list">
@@ -57,8 +52,8 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>Full-screen</h2>
-        <p>The compact-window layout: add <code>[fullscreen]</code> and the open view fills the screen on surface-container-low. The leading icon gives way to a back button, which releases the view and returns the bar to its original state — the guidelines' back behavior. Recent searches lead, with a category label on the list.</p>
+        <headline medium role="heading" aria-level="2">Full-screen</headline>
+        <nmui-body large>The compact-window layout: add <code>[fullscreen]</code> and the open view fills the screen on surface-container-low. The leading icon gives way to a back button, which releases the view and returns the bar to its original state — the guidelines' back behavior. Recent searches lead, with a category label on the list.</nmui-body>
         ${demo(`<nmui-search fullscreen id="demo-full">
   <input type="search" placeholder="Search recipes">
   <nmui-list view>
@@ -72,8 +67,8 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>Events</h2>
-        <p>Three custom events for the view's lifecycle and the pick; everything about the text itself stays native — listen to the input for <code>input</code> / <code>change</code>, and wrap the search in a <code>&lt;form&gt;</code> if you want a submit on Enter (an input of type <code>search</code> also fires the native <code>search</code> event on Enter in Chromium).</p>
+        <headline medium role="heading" aria-level="2">Events</headline>
+        <nmui-body large>Three custom events for the view's lifecycle and the pick; everything about the text itself stays native — listen to the input for <code>input</code> / <code>change</code>, and wrap the search in a <code>&lt;form&gt;</code> if you want a submit on Enter (an input of type <code>search</code> also fires the native <code>search</code> event on Enter in Chromium).</nmui-body>
         ${evTable([
           ["open", "the host", "{ search }", "the view opens — input focus, typing after a dismissal, or open()"],
           ["close", "the host", "{ search }", "the view closes — Escape, outside click, back button, a selection, or close()"],
@@ -86,12 +81,11 @@ search.addEventListener("select", (e) =&gt; {
   navigate("/components/" + e.detail.value.toLowerCase());
 });</code></pre>
       </section>
-    </main>
 
     <footer class="docs-footer">
-      <p>nmui — spec: <a href="https://m3.material.io/">m3.material.io</a></p>
+      <nmui-body medium>nmui — spec: <a href="https://m3.material.io/">m3.material.io</a></nmui-body>
     </footer>
-  </div>`;
+  </article>`;
 
   // Docked demo: live filtering + selection readout.
   const docked = mount.querySelector("#demo-docked");

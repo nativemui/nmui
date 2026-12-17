@@ -1,5 +1,4 @@
 import docsStyles from "../docs.css" with { type: "css" };
-import { nav } from "../nav.js";
 import { demo, evTable } from "../demo.js";
 
 if (!document.adoptedStyleSheets.includes(docsStyles)) {
@@ -10,20 +9,16 @@ export const title = "Radio — nmui docs";
 
 export function render(mount, nmui) {
   mount.innerHTML = `
-  <div class="docs">
-    ${nav("/docs/radio")}
-    <header class="docs-header">
-      <h1>Radio</h1>
-      <p>Decorates native radio inputs — grouping, forms, validation, and keyboard behavior come free. The <code>name</code> attribute groups radios natively: selecting one clears the others. The label text is wrapped in a native <code>&lt;label&gt;</code> at runtime, so it is the input's accessible name and clicking it selects natively.</p>
-      <p class="docs-note">Spec geometry: 20dp icon (2dp ring, 10dp dot), 40dp state layer, 48dp target (the row height — 14dp padding-block around the 20dp icon). Selected ring and dot are primary; the unselected ring is on-surface-variant; the state layer is on-surface unselected and primary selected (hover 8%, focus 12%, pressed 12%). The label stays on-surface whatever the state; disabled is on-surface at 38% for ring, dot, and label alike.</p>
-      <p class="docs-note">Keyboard is the platform's: Tab lands on the selected radio (or the first if none is), the arrows move <em>and</em> select with wrap-around, and Space selects the focused radio. A group may start with nothing selected, but once something is selected it can't be unselected by clicking — give people a way out (a "None" option) when they need one.</p>
-      <p class="docs-note">Programmatic sets work: <code>input.checked = true</code> fires no change event, and the radio the platform silently unchecks fires nothing either, so the component reflects sets through accessors that re-sync the whole group after delegating to the native setter — the input stays native, so forms and <code>:checked</code> matching still work.</p>
-    </header>
+  <article class="docs">
+      <display small role="heading" aria-level="1">Radio</display>
+      <nmui-title large class="page-lede">Decorates native radio inputs — grouping, forms, validation, and keyboard behavior come free. The <code>name</code> attribute groups radios natively: selecting one clears the others. The label text is wrapped in a native <code>&lt;label&gt;</code> at runtime, so it is the input's accessible name and clicking it selects natively.</nmui-title>
+      <nmui-body large class="docs-note">Spec geometry: 20dp icon (2dp ring, 10dp dot), 40dp state layer, 48dp target (the row height — 14dp padding-block around the 20dp icon). Selected ring and dot are primary; the unselected ring is on-surface-variant; the state layer is on-surface unselected and primary selected (hover 8%, focus 12%, pressed 12%). The label stays on-surface whatever the state; disabled is on-surface at 38% for ring, dot, and label alike.</nmui-body>
+      <nmui-body large class="docs-note">Keyboard is the platform's: Tab lands on the selected radio (or the first if none is), the arrows move <em>and</em> select with wrap-around, and Space selects the focused radio. A group may start with nothing selected, but once something is selected it can't be unselected by clicking — give people a way out (a "None" option) when they need one.</nmui-body>
+      <nmui-body large class="docs-note">Programmatic sets work: <code>input.checked = true</code> fires no change event, and the radio the platform silently unchecks fires nothing either, so the component reflects sets through accessors that re-sync the whole group after delegating to the native setter — the input stays native, so forms and <code>:checked</code> matching still work.</nmui-body>
 
-    <main>
       <section class="docs-section">
-        <h2>Group</h2>
-        <p>One selection from a visible list — five or fewer options is the guidelines' sweet spot; past that, consider a menu. Stacked vertically, with one option pre-selected.</p>
+        <headline medium role="heading" aria-level="2">Group</headline>
+        <nmui-body large>One selection from a visible list — five or fewer options is the guidelines' sweet spot; past that, consider a menu. Stacked vertically, with one option pre-selected.</nmui-body>
         ${demo(`<div style="display: flex; flex-direction: column; align-items: flex-start;">
   <nmui-radio><input type="radio" name="demo-sort" value="relevance" checked>Relevance</nmui-radio>
   <nmui-radio><input type="radio" name="demo-sort" value="newest">Newest</nmui-radio>
@@ -34,19 +29,19 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>States</h2>
+        <headline medium role="heading" aria-level="2">States</headline>
         ${demo(`<div style="display: flex; flex-direction: column; align-items: flex-start;">
   <nmui-radio><input type="radio" name="demo-st-a" value="off">Unselected</nmui-radio>
   <nmui-radio><input type="radio" name="demo-st-a" value="on" checked>Selected</nmui-radio>
   <nmui-radio><input type="radio" name="demo-st-b" value="off" disabled>Disabled</nmui-radio>
   <nmui-radio><input type="radio" name="demo-st-b" value="on" checked disabled>Disabled, selected</nmui-radio>
 </div>`)}
-        <p>Hover a radio for the state layer, Tab to one for the focus layer, press down for the pressed layer.</p>
+        <nmui-body large>Hover a radio for the state layer, Tab to one for the focus layer, press down for the pressed layer.</nmui-body>
       </section>
 
       <section class="docs-section">
-        <h2>Starting empty</h2>
-        <p>A group can start with nothing selected. Notice the way out once you've picked: the last option is the accessibility guidance's escape hatch, so the choice is never a trap.</p>
+        <headline medium role="heading" aria-level="2">Starting empty</headline>
+        <nmui-body large>A group can start with nothing selected. Notice the way out once you've picked: the last option is the accessibility guidance's escape hatch, so the choice is never a trap.</nmui-body>
         ${demo(`<div style="display: flex; flex-direction: column; align-items: flex-start;">
   <nmui-radio><input type="radio" name="demo-ring" value="callisto">Callisto</nmui-radio>
   <nmui-radio><input type="radio" name="demo-ring" value="ganymede">Ganymede</nmui-radio>
@@ -56,8 +51,8 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>Events</h2>
-        <p>This component fires <strong>no custom events</strong> — it decorates a native input, so every event is a native input event, with native timing. One radio-specific wrinkle: when the selection moves, <code>change</code> fires on the <em>newly selected</em> input only. The radio that lost the selection fires nothing — read the group's state from the event, or from the form, not from the old input.</p>
+        <headline medium role="heading" aria-level="2">Events</headline>
+        <nmui-body large>This component fires <strong>no custom events</strong> — it decorates a native input, so every event is a native input event, with native timing. One radio-specific wrinkle: when the selection moves, <code>change</code> fires on the <em>newly selected</em> input only. The radio that lost the selection fires nothing — read the group's state from the event, or from the form, not from the old input.</nmui-body>
         ${evTable([
           ["change", "the newly selected input", "read e.target.checked / .value", "after a selection — click, label click, arrow key, Space, or input.click()"],
           ["input", "the newly selected input", "read e.target.checked / .value", "just before change, on a user selection"],
@@ -70,8 +65,8 @@ export function render(mount, nmui) {
     console.log("size:", e.target.value); // only the newly selected one fires
   });
 });</code></pre>
-        <h3>The native way works too</h3>
-        <p>Because the input stays a real input, the whole native toolbox applies: <code>name</code> / <code>value</code> in form data, <code>required</code> validation (a required group with no selection blocks submit), and <code>form.reset()</code> (the component re-syncs the group after a reset). Setting state in code — <code>input.checked = true</code> — updates every radio in the group on screen, including clearing the one that was selected, but fires <strong>no event</strong>: that is native browser behavior, not a gap. When you want the event as well, call <code>input.click()</code> — it selects and fires <code>click</code> → <code>input</code> → <code>change</code> exactly like a user press. Try both against the log:</p>
+        <nmui-title medium role="heading" aria-level="3">The native way works too</nmui-title>
+        <nmui-body large>Because the input stays a real input, the whole native toolbox applies: <code>name</code> / <code>value</code> in form data, <code>required</code> validation (a required group with no selection blocks submit), and <code>form.reset()</code> (the component re-syncs the group after a reset). Setting state in code — <code>input.checked = true</code> — updates every radio in the group on screen, including clearing the one that was selected, but fires <strong>no event</strong>: that is native browser behavior, not a gap. When you want the event as well, call <code>input.click()</code> — it selects and fires <code>click</code> → <code>input</code> → <code>change</code> exactly like a user press. Try both against the log:</nmui-body>
         ${demo(`<div style="display: flex; flex-direction: column; align-items: flex-start;">
   <nmui-radio><input type="radio" name="demo-ev" value="small">Small</nmui-radio>
   <nmui-radio><input type="radio" name="demo-ev" value="medium" checked>Medium</nmui-radio>
@@ -84,12 +79,11 @@ export function render(mount, nmui) {
         </div>
         <pre><code id="demo-ev-log">(pick a size, then try the two buttons)</code></pre>
       </section>
-    </main>
 
     <footer class="docs-footer">
-      <p>nmui — spec: <a href="https://m3.material.io/">m3.material.io</a></p>
+      <nmui-body medium>nmui — spec: <a href="https://m3.material.io/">m3.material.io</a></nmui-body>
     </footer>
-  </div>`;
+  </article>`;
 
   // Group demo readout.
   mount.addEventListener("change", (e) => {

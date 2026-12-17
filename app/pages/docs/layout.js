@@ -1,6 +1,5 @@
 import layoutPageStyles from "./layout.css" with { type: "css" };
 import docsStyles from "../docs.css" with { type: "css" };
-import { nav } from "../nav.js";
 import { esc } from "../demo.js";
 import "../../../layout/panes.js"; // drag-handle behavior for Panes[resizable]
 
@@ -16,7 +15,7 @@ export const title = "Layout — nmui docs";
    queries — no JavaScript. Output and code from the same markup. */
 const frame = (html, hint = "drag the corner to resize — panes reflow, no JavaScript") => `
   <div class="demo-frame">${html}</div>
-  <p class="demo-hint">${hint}</p>
+  <nmui-body small class="demo-hint">${hint}</nmui-body>
   <pre><code>${esc(html)}</code></pre>`;
 
 const split = `<Panes>
@@ -133,105 +132,124 @@ const feed = `<Panes feed>
 
 export function render(mount, nmui) {
   mount.innerHTML = `
-  <div class="docs">
-    ${nav("/docs/layout")}
-    <header class="docs-header">
-      <h1>Layout</h1>
-      <p>M3 panes as pure CSS. <code>&lt;Panes&gt;</code> responds to
-      the space it's <em>given</em> — resize the demos and watch.</p>
-    </header>
+  <article class="docs">
+      <display small role="heading" aria-level="1">Layout</display>
+      <nmui-title large class="page-lede">M3 panes as pure CSS. <code>&lt;Panes&gt;</code> responds to
+      the space it's <em>given</em> — resize the demos and watch.</nmui-title>
 
-    <main>
       <section class="docs-section">
-        <h2>Breakpoints</h2>
-        <p>compact &lt;600 · medium 600–839 · expanded 840–1199 · large 1200–1599 · x-large 1600+</p>
-        <p>Pane counts follow the spec: one pane on compact/medium, two on
-        expanded/large, up to three on x-large.</p>
+        <headline medium role="heading" aria-level="2">Breakpoints</headline>
+        <nmui-body large>compact &lt;600 · medium 600–839 · expanded 840–1199 · large 1200–1599 · x-large 1600+</nmui-body>
+        <nmui-body large>Pane counts follow the spec: one pane on compact, one or two on
+        medium, two from expanded up (a single pane is always allowed), three
+        only on x-large. The window size decides how many panes show — you
+        declare the panes and their behavior, never the count per breakpoint.</nmui-body>
       </section>
 
       <section class="docs-section">
-        <h2>Scaffold</h2>
-        <p>M3 structures every adaptive layout into <strong>bars</strong>,
-        <strong>rails</strong>, and <strong>panes</strong> — those are the only
-        three scaffold parts. Bars frame the screen (top app bar, bottom
-        navigation bar); rails fill the perimeter (navigation rail lives on the
-        leading rail); panes are the content center. Panes ship now; bars and
-        rails are next.</p>
+        <headline medium role="heading" aria-level="2">Scaffold</headline>
+        <nmui-body large>M3 structures every adaptive layout into <strong>bars</strong>,
+        <strong>rails</strong>, and <strong>panes</strong>. Bars frame the
+        content (top app bar, bottom navigation bar); rails fill the
+        perimeter around the panes (the navigation rail lives on the leading
+        rail); panes hold the content — all of it: "all content must be in a
+        pane." All three ship: the app bar and navigation bar are the bars,
+        the navigation rail and toolbars are the rails, and
+        <code>&lt;Panes&gt;</code> holds the panes.</nmui-body>
+        <nmui-body large>The scaffold sits in a <strong>window</strong>. M3 names no element
+        for it — nmui's <code>&lt;App&gt;</code> is that window: the mount
+        point, and the container the panes measure. Panes respond to the
+        space they're given, not the viewport, so a dialog or an embedded
+        app adapts the same way.</nmui-body>
+        <nmui-body large>This site is the worked example. Its shell is the scaffold: an app
+        bar on compact windows, the expanded navigation rail on the leading
+        perimeter, and one flexible pane holding the page you're reading.
+        One pane is a complete layout at every breakpoint — the rail only
+        reduces the pane's width. Add a second pane and the mechanism takes
+        over: two panes from expanded up, one below it, adapting by
+        show-and-hide, levitate, or reflow.</nmui-body>
+        <pre><code>${esc(`<App>
+  <nmui-app-bar>…</nmui-app-bar>            <!-- compact windows -->
+  <nmui-navigation rail expanded>…</nmui-navigation>
+  <Panes>
+    <Pane>…the page…</Pane>
+  </Panes>
+</App>`)}</code></pre>
       </section>
 
       <section class="docs-section">
-        <h2>Panes describe behavior, not content</h2>
-        <p>A "list-detail" is a content concept — the same panes could hold
+        <headline medium role="heading" aria-level="2">Panes describe behavior, not content</headline>
+        <nmui-body large>A "list-detail" is a content concept — the same panes could hold
         list-list. So a <code>&lt;Pane&gt;</code> takes two independent axes,
         one attribute each. A bare <code>&lt;Pane&gt;</code> is flexible and
-        persistent:</p>
+        persistent:</nmui-body>
         <pre><code>${esc(`<Pane fixed>                  sizing: fixed | flexible (default flexible)
 <Pane temporary>              lifetime: temporary | persistent (default persistent)`)}</code></pre>
-        <p>1–3 panes per layout, in order — the first is primary. All layouts
+        <nmui-body large>1–3 panes per layout, in order — the first is primary. All layouts
         need at least one flexible pane. The fixed pane can come first or last
-        in DOM order, whichever fits the content.</p>
+        in DOM order, whichever fits the content.</nmui-body>
       </section>
 
       <section class="docs-section">
-        <h2>Split</h2>
-        <p>Two flexible panes <em>are</em> a split-pane — nothing to declare on
-        <code>&lt;Panes&gt;</code>. Spacer visually centered, 50/50 by default:</p>
+        <headline medium role="heading" aria-level="2">Split</headline>
+        <nmui-body large>Two flexible panes <em>are</em> a split-pane — nothing to declare on
+        <code>&lt;Panes&gt;</code>. Spacer visually centered, 50/50 by default:</nmui-body>
         ${frame(split)}
       </section>
 
       <section class="docs-section">
-        <h2>Fixed-and-flexible</h2>
-        <p>Put <code>fixed</code> on one pane and the layout follows — fixed
-        pane first or last, whichever fits the content:</p>
+        <headline medium role="heading" aria-level="2">Fixed-and-flexible</headline>
+        <nmui-body large>Put <code>fixed</code> on one pane and the layout follows — fixed
+        pane first or last, whichever fits the content:</nmui-body>
         ${frame(fixedFlexible)}
       </section>
 
       <section class="docs-section">
-        <h2>Resizable</h2>
-        <p>Add <code>resizable</code> and import <code>layout/panes.js</code> —
+        <headline medium role="heading" aria-level="2">Resizable</headline>
+        <nmui-body large>Add <code>resizable</code> and import <code>layout/panes.js</code> —
         it inserts the drag handle. Drag to resize (snaps to 360/412),
         double-click to collapse the fixed pane entirely — the spec's own
         single-pane ↔ two-pane switch. Persistent panes remember their width
         across reloads and breakpoints; mark a pane
-        <code>temporary</code> to opt out:</p>
+        <code>temporary</code> to opt out:</nmui-body>
         ${frame(resizable, "drag the divider between the panes — double-click collapses it")}
       </section>
 
       <section class="docs-section">
-        <h2>Display</h2>
-        <p>Non-primary panes choose where they live: co-planar (default),
+        <headline medium role="heading" aria-level="2">Display</headline>
+        <nmui-body large>Non-primary panes choose where they live: co-planar (default),
         <code>floating</code> (centered like a dialog), or <code>docked</code>
         (pinned to the bottom like a sheet). Overlays are never grid items —
-        put them last. Visibility is the app's job:</p>
+        put them last. Visibility is the app's job:</nmui-body>
         ${frame(floatingDemo, "click the button — the app toggles hidden")}
       </section>
 
       <section class="docs-section">
-        <h2>Adapt</h2>
-        <p>What a non-primary pane does when space runs out. <code>showhide</code>
+        <headline medium role="heading" aria-level="2">Adapt</headline>
+        <nmui-body large>What a non-primary pane does when space runs out. <code>showhide</code>
         (default) hides everything but the first pane below expanded.
         <code>levitate="floating|docked"</code> stays co-planar when room
         allows and lifts over everything when not. <code>reflow</code> stacks
-        vertically instead of hiding:</p>
+        vertically instead of hiding:</nmui-body>
         ${frame(levitateDemo)}
         ${frame(reflowDemo)}
       </section>
 
       <section class="docs-section">
-        <h2>Breakpoint overrides</h2>
-        <p>Display per breakpoint, mobile-first — the named breakpoint and up.
+        <headline medium role="heading" aria-level="2">Breakpoint overrides</headline>
+        <nmui-body large>Display per breakpoint, mobile-first — the named breakpoint and up.
         Base <em>is</em> compact, so there's no <code>compact=</code>. This is
         the spec's levitate chain; <code>large=</code> and <code>xlarge=</code>
-        work the same:</p>
+        work the same:</nmui-body>
         ${frame(overridesDemo, "drag the frame — docked, floating, then co-planar")}
       </section>
 
       <section class="docs-section">
-        <h2>Show and hide</h2>
-        <p>Below expanded, two-pane layouts become a navigation stack: only the
+        <headline medium role="heading" aria-level="2">Show and hide</headline>
+        <nmui-body large>Below expanded, two-pane layouts become a navigation stack: only the
         <strong>first</strong> pane shows. Panes go in order — first is primary.
         To navigate, reorder the panes. Click a conversation, then shrink the
-        frame below 840px — the back button appears:</p>
+        frame below 840px — the back button appears:</nmui-body>
         ${frame(`<Panes id="demo-inbox">
   <Pane fixed>
     <div class="demo-pane demo-inbox-list">
@@ -252,12 +270,11 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>Feed</h2>
-        <p>Reflowing card grid — no queries needed, <code>auto-fill</code> does it:</p>
+        <headline medium role="heading" aria-level="2">Feed</headline>
+        <nmui-body large>Reflowing card grid — no queries needed, <code>auto-fill</code> does it:</nmui-body>
         ${frame(feed)}
       </section>
-    </main>
-  </div>`;
+  </article>`;
 
   // Floating demo: the app owns visibility.
   mount.querySelector("#demo-float-open")?.addEventListener("click", () => {

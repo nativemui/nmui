@@ -1,5 +1,4 @@
 import docsStyles from "../docs.css" with { type: "css" };
-import { nav } from "../nav.js";
 import { demo, btn, evTable } from "../demo.js";
 
 if (!document.adoptedStyleSheets.includes(docsStyles)) {
@@ -10,17 +9,13 @@ export const title = "Toggle button — nmui docs";
 
 export function render(mount, nmui) {
   mount.innerHTML = `
-  <div class="docs">
-    ${nav("/docs/button")}
-    <header class="docs-header">
-      <h1>Toggle button</h1>
-      <p><code>&lt;nmui-button toggle&gt;</code> — a button with a persistent selected state. Clicking flips <code>[selected]</code> and <code>aria-pressed</code>. Colors follow the spec's per-variant table, and a selected toggle rests square (round when <code>[square]</code>). There is no toggle text button.</p>
-    </header>
+  <article class="docs">
+      <display small role="heading" aria-level="1">Toggle button</display>
+      <nmui-title large class="page-lede"><code>&lt;nmui-button toggle&gt;</code> — a button with a persistent selected state. Clicking flips <code>[selected]</code> and <code>aria-pressed</code>. Colors follow the spec's per-variant table, and a selected toggle rests square (round when <code>[square]</code>). There is no toggle text button.</nmui-title>
 
 
-    <main>
       <section class="docs-section">
-        <h2>Variants — unselected</h2>
+        <headline medium role="heading" aria-level="2">Variants — unselected</headline>
         ${demo(
           [
             btn("toggle elevated", "Elevated"),
@@ -32,7 +27,7 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>Variants — selected</h2>
+        <headline medium role="heading" aria-level="2">Variants — selected</headline>
         ${demo(
           [
             btn("toggle elevated selected", "Elevated"),
@@ -44,7 +39,7 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>Sizes</h2>
+        <headline medium role="heading" aria-level="2">Sizes</headline>
         ${demo(
           [
             btn("toggle tonal xsmall", "Xsmall"),
@@ -57,7 +52,7 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>Shapes — square rests round when selected</h2>
+        <headline medium role="heading" aria-level="2">Shapes — square rests round when selected</headline>
         ${demo(
           [
             btn("toggle tonal medium square", "Square"),
@@ -67,14 +62,14 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>With icon</h2>
+        <headline medium role="heading" aria-level="2">With icon</headline>
         ${demo(`<nmui-button toggle filled id="demo-toggle"><icon>wifi</icon>Wi-Fi</nmui-button>
 <nmui-button toggle tonal selected><icon>bluetooth</icon>Bluetooth</nmui-button>
 <nmui-button toggle tonal><icon>mic</icon><icon selected>mic_off</icon>Mic</nmui-button>`)}
       </section>
 
       <section class="docs-section">
-        <h2>Disabled</h2>
+        <headline medium role="heading" aria-level="2">Disabled</headline>
         ${demo(
           [
             btn("toggle tonal disabled", "Unselected"),
@@ -85,22 +80,21 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>Events</h2>
+        <headline medium role="heading" aria-level="2">Events</headline>
         ${evTable([
           ["click", "the host", "—", "every press — pointer, Enter, or Space"],
           ["change (custom)", "the host", "detail: {value, button, selected, event}", "every press, after the flip; selected is the new state"],
         ])}
-        <p>The demo above logs <code>change</code> from the Wi-Fi button. State is readable any time as <code>btn.selected</code> or the <code>[selected]</code> attribute (and mirrored to <code>aria-pressed</code>). The native way works in code too: <code>btn.selected = true</code> sets the state and the visuals but fires no event — like <code>input.checked = true</code>; <code>btn.click()</code> flips it <em>and</em> fires <code>click</code> + <code>change</code>. Inside a group, the group owns selection — a grouped toggle does not flip itself; listen on the group instead.</p>
+        <nmui-body large>The demo above logs <code>change</code> from the Wi-Fi button. State is readable any time as <code>btn.selected</code> or the <code>[selected]</code> attribute (and mirrored to <code>aria-pressed</code>). The native way works in code too: <code>btn.selected = true</code> sets the state and the visuals but fires no event — like <code>input.checked = true</code>; <code>btn.click()</code> flips it <em>and</em> fires <code>click</code> + <code>change</code>. Inside a group, the group owns selection — a grouped toggle does not flip itself; listen on the group instead.</nmui-body>
         <pre><code>wifi.addEventListener("change", (e) =&gt; {
   console.log("wifi on:", e.detail.selected);
 });</code></pre>
       </section>
-    </main>
 
     <footer class="docs-footer">
-      <p>nmui — spec: <a href="https://m3.material.io/components/buttons/specs">m3.material.io/components/buttons</a></p>
+      <nmui-body medium>nmui — spec: <a href="https://m3.material.io/components/buttons/specs">m3.material.io/components/buttons</a></nmui-body>
     </footer>
-  </div>`;
+  </article>`;
 
   const out = mount.querySelector("#demo-toggle-out");
   mount.querySelector("#demo-toggle")?.addEventListener("change", (e) => {

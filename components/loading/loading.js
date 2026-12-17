@@ -219,7 +219,12 @@ class NMUILoading extends HTMLElement {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const stepMs = reduced ? 2400 : 650;
     const tick = (now) => {
-      const elapsed = now - this.#start;
+      // rAF's timestamp is the frame's start time, which can
+      // precede the performance.now() captured at connect —
+      // an unclamped negative elapsed floors to segment -1,
+      // SHAPES[-1] is undefined, and the throw kills the loop
+      // (a frozen indicator). Clamp at zero.
+      const elapsed = Math.max(0, now - this.#start);
       const segFloat = elapsed / stepMs;
       const seg = Math.floor(segFloat) % SHAPES.length;
       const p = segFloat - Math.floor(segFloat);

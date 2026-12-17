@@ -1,5 +1,4 @@
 import docsStyles from "../docs.css" with { type: "css" };
-import { nav } from "../nav.js";
 import { demo, evTable } from "../demo.js";
 
 if (!document.adoptedStyleSheets.includes(docsStyles)) {
@@ -10,19 +9,15 @@ export const title = "Switch — nmui docs";
 
 export function render(mount, nmui) {
   mount.innerHTML = `
-  <div class="docs">
-    ${nav("/docs/switch")}
-    <header class="docs-header">
-      <h1>Switch</h1>
-      <p>Decorates a native checkbox input — forms, validation, and keyboard behavior come free — and gives it <code>role="switch"</code>, since that's what assistive tech should announce. The label text is wrapped in a native <code>&lt;label&gt;</code> at runtime, so it is the input's accessible name and clicking it toggles natively. A switch is a <em>setting</em>: its effect starts immediately, with no save step. For choices that wait for a submit, use a checkbox; for one-of-many, a radio.</p>
-      <p class="docs-note">Spec geometry: track 52×32dp with a 2dp outline (off only), handle 16dp off / 24dp on / 28dp while pressed, 40dp state layer, 48dp target. Off: surface-container-highest track, outline handle. On: primary track, on-primary handle. Hover, focus, and press deepen the handle (on-surface-variant off, primary-container on) over the state layer at 8% / 12% / 12%. The label stays on-surface in every state.</p>
-      <p class="docs-note">Keyboard is the platform's: Tab lands on the handle, Space (or Enter, per the accessibility table) toggles. Programmatic sets work the same as the other form controls: <code>input.checked = true</code> fires no event, and the component still re-syncs, because the input's own setters are reflected to the host.</p>
-    </header>
+  <article class="docs">
+      <display small role="heading" aria-level="1">Switch</display>
+      <nmui-title large class="page-lede">Decorates a native checkbox input — forms, validation, and keyboard behavior come free — and gives it <code>role="switch"</code>, since that's what assistive tech should announce. The label text is wrapped in a native <code>&lt;label&gt;</code> at runtime, so it is the input's accessible name and clicking it toggles natively. A switch is a <em>setting</em>: its effect starts immediately, with no save step. For choices that wait for a submit, use a checkbox; for one-of-many, a radio.</nmui-title>
+      <nmui-body large class="docs-note">Spec geometry: track 52×32dp with a 2dp outline (off only), handle 16dp off / 24dp on / 28dp while pressed, 40dp state layer, 48dp target. Off: surface-container-highest track, outline handle. On: primary track, on-primary handle. Hover, focus, and press deepen the handle (on-surface-variant off, primary-container on) over the state layer at 8% / 12% / 12%. The label stays on-surface in every state.</nmui-body>
+      <nmui-body large class="docs-note">Keyboard is the platform's: Tab lands on the handle, Space (or Enter, per the accessibility table) toggles. Programmatic sets work the same as the other form controls: <code>input.checked = true</code> fires no event, and the component still re-syncs, because the input's own setters are reflected to the host.</nmui-body>
 
-    <main>
       <section class="docs-section">
-        <h2>Settings</h2>
-        <p>The canonical use: a stacked list of standalone options, each taking effect the moment it flips. Labels describe what the control does when it's <em>on</em> — short and direct.</p>
+        <headline medium role="heading" aria-level="2">Settings</headline>
+        <nmui-body large>The canonical use: a stacked list of standalone options, each taking effect the moment it flips. Labels describe what the control does when it's <em>on</em> — short and direct.</nmui-body>
         ${demo(`<div style="display: flex; flex-direction: column; align-items: flex-start;">
   <nmui-switch><input type="checkbox" name="demo-set" value="wifi" checked>Wi-Fi</nmui-switch>
   <nmui-switch><input type="checkbox" name="demo-set" value="bluetooth">Bluetooth</nmui-switch>
@@ -32,8 +27,8 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>Icons</h2>
-        <p>Author an <code>&lt;icon&gt;</code> for the off state and an <code>&lt;icon selected&gt;</code> for the on state — either or both. With any icon the handle is 24dp in both states. The guidelines are blunt about glyph choice: the icon must read as a binary, like check / x. A moon or a pencil is decoration, not information.</p>
+        <headline medium role="heading" aria-level="2">Icons</headline>
+        <nmui-body large>Author an <code>&lt;icon&gt;</code> for the off state and an <code>&lt;icon selected&gt;</code> for the on state — either or both. With any icon the handle is 24dp in both states. The guidelines are blunt about glyph choice: the icon must read as a binary, like check / x. A moon or a pencil is decoration, not information.</nmui-body>
         ${demo(`<div style="display: flex; flex-direction: column; align-items: flex-start;">
   <nmui-switch><input type="checkbox" checked><icon>close</icon><icon selected>check</icon>Both states</nmui-switch>
   <nmui-switch><input type="checkbox"><icon selected>check</icon>Selected only</nmui-switch>
@@ -42,19 +37,19 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>States</h2>
+        <headline medium role="heading" aria-level="2">States</headline>
         ${demo(`<div style="display: flex; flex-direction: column; align-items: flex-start;">
   <nmui-switch><input type="checkbox">Off</nmui-switch>
   <nmui-switch><input type="checkbox" checked>On</nmui-switch>
   <nmui-switch><input type="checkbox" disabled>Off, disabled</nmui-switch>
   <nmui-switch><input type="checkbox" checked disabled>On, disabled</nmui-switch>
 </div>`)}
-        <p>Hover for the state layer, Tab to one for the focus layer, press and hold for the 28dp pressed handle. Disabled is painted per part from the tokens — track on-surface at 12%, handle at 38% (a solid surface disc when on) — never as host opacity.</p>
+        <nmui-body large>Hover for the state layer, Tab to one for the focus layer, press and hold for the 28dp pressed handle. Disabled is painted per part from the tokens — track on-surface at 12%, handle at 38% (a solid surface disc when on) — never as host opacity.</nmui-body>
       </section>
 
       <section class="docs-section">
-        <h2>Events</h2>
-        <p>This component fires <strong>no custom events</strong> — it decorates a native input, so every event is a native input event, with native timing.</p>
+        <headline medium role="heading" aria-level="2">Events</headline>
+        <nmui-body large>This component fires <strong>no custom events</strong> — it decorates a native input, so every event is a native input event, with native timing.</nmui-body>
         ${evTable([
           ["change", "the authored input (bubbles)", "e.target.checked / .value", "after a toggle — click, label click, Space, or input.click()"],
           ["input", "the authored input (bubbles)", "e.target.checked / .value", "just before change, on the same toggle"],
@@ -62,8 +57,8 @@ export function render(mount, nmui) {
           ["focusin / focusout", "host (they bubble)", "—", "the handle gains / loses focus; plain focus / blur do not bubble — attach those to the input"],
           ["invalid", "the input (does not bubble)", "—", "form validation blocks a submit, e.g. a required switch left off"],
         ])}
-        <h3>The native way works too</h3>
-        <p>Because the input stays a real input, the whole native toolbox applies: <code>name</code> / <code>value</code> in form data, <code>required</code> validation, and <code>form.reset()</code> (the component re-syncs after a reset). Setting state in code — <code>input.checked = true</code> — updates the switch on screen but fires <strong>no event</strong>: native behavior, not a gap. When you want the event as well, call <code>input.click()</code>. Try both against the log:</p>
+        <nmui-title medium role="heading" aria-level="3">The native way works too</nmui-title>
+        <nmui-body large>Because the input stays a real input, the whole native toolbox applies: <code>name</code> / <code>value</code> in form data, <code>required</code> validation, and <code>form.reset()</code> (the component re-syncs after a reset). Setting state in code — <code>input.checked = true</code> — updates the switch on screen but fires <strong>no event</strong>: native behavior, not a gap. When you want the event as well, call <code>input.click()</code>. Try both against the log:</nmui-body>
         ${demo(`<nmui-switch id="demo-ev-sw"><input type="checkbox" id="demo-ev-input">Airplane mode</nmui-switch>`)}
         <div class="docs-row">
           <nmui-button tonal id="demo-ev-set">Set input.checked = true in code</nmui-button>
@@ -72,12 +67,11 @@ export function render(mount, nmui) {
         </div>
         <pre><code id="demo-ev-log">(flip the switch, then try the two buttons)</code></pre>
       </section>
-    </main>
 
     <footer class="docs-footer">
-      <p>nmui — spec: <a href="https://m3.material.io/">m3.material.io</a></p>
+      <nmui-body medium>nmui — spec: <a href="https://m3.material.io/">m3.material.io</a></nmui-body>
     </footer>
-  </div>`;
+  </article>`;
 
   // Settings demo readout.
   const setOut = mount.querySelector("#demo-set-out");

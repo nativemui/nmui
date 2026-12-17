@@ -1,5 +1,4 @@
 import docsStyles from "../docs.css" with { type: "css" };
-import { nav } from "../nav.js";
 import { demo, evTable } from "../demo.js";
 
 if (!document.adoptedStyleSheets.includes(docsStyles)) {
@@ -10,18 +9,14 @@ export const title = "Dialog — nmui docs";
 
 export function render(mount, nmui) {
   mount.innerHTML = `
-  <div class="docs">
-    ${nav("/docs/dialog")}
-    <header class="docs-header">
-      <h1>Dialog</h1>
-      <p>A modal surface over a scrim, dedicated to a single task: an alert, a confirmation, a short form. The headline and supporting text are light DOM, the actions are an <code>&lt;actions&gt;</code> row of buttons, and any child with <code>data-close</code> dismisses the dialog when clicked. Escape and scrim clicks close it too.</p>
-      <p class="docs-note">A dialog interrupts. Reach for it when the user must act — a destructive confirmation, a required choice — not for information that can wait. If it doesn't need an answer, a snackbar carries it without stopping anyone.</p>
-    </header>
+  <article class="docs">
+      <display small role="heading" aria-level="1">Dialog</display>
+      <nmui-title large class="page-lede">A modal surface over a scrim, dedicated to a single task: an alert, a confirmation, a short form. The headline and supporting text are light DOM, the actions are an <code>&lt;actions&gt;</code> row of buttons, and any child with <code>data-close</code> dismisses the dialog when clicked. Escape and scrim clicks close it too.</nmui-title>
+      <nmui-body large class="docs-note">A dialog interrupts. Reach for it when the user must act — a destructive confirmation, a required choice — not for information that can wait. If it doesn't need an answer, a snackbar carries it without stopping anyone.</nmui-body>
 
-    <main>
       <section class="docs-section">
-        <h2>Basic</h2>
-        <p>Centered, 280–560dp wide, 28dp corners. Headline in headline-small, supporting text in body-medium, text buttons at the end with 8dp between them. State is the <code>[open]</code> attribute; <code>show()</code> and <code>close()</code> drive it.</p>
+        <headline medium role="heading" aria-level="2">Basic</headline>
+        <nmui-body large>Centered, 280–560dp wide, 28dp corners. Headline in headline-small, supporting text in body-medium, text buttons at the end with 8dp between them. State is the <code>[open]</code> attribute; <code>show()</code> and <code>close()</code> drive it.</nmui-body>
         ${demo(`<nmui-button tonal id="demo-open-basic">Delete item</nmui-button>
 <nmui-dialog id="demo-dlg-basic">
   <headline>Delete item?</headline>
@@ -34,8 +29,8 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>With icon</h2>
-        <p>An <code>&lt;icon&gt;</code> as the first child — 24dp, secondary color — centers the headline and supporting text. The actions stay at the end. Without an icon, everything start-aligns, like the dialog above.</p>
+        <headline medium role="heading" aria-level="2">With icon</headline>
+        <nmui-body large>An <code>&lt;icon&gt;</code> as the first child — 24dp, secondary color — centers the headline and supporting text. The actions stay at the end. Without an icon, everything start-aligns, like the dialog above.</nmui-body>
         ${demo(`<nmui-button tonal id="demo-open-icon">Delete forever</nmui-button>
 <nmui-dialog id="demo-dlg-icon">
   <icon>delete</icon>
@@ -49,8 +44,8 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>Divider</h2>
-        <p>An optional divider (anatomy #5, 1dp) between the supporting text and the actions: author an <code>&lt;nmui-divider&gt;</code> there and it runs full-bleed to the surface edges. It splits the spec's 24dp body↔actions gap into 12 + 12.</p>
+        <headline medium role="heading" aria-level="2">Divider</headline>
+        <nmui-body large>An optional divider (anatomy #5, 1dp) between the supporting text and the actions: author an <code>&lt;nmui-divider&gt;</code> there and it runs full-bleed to the surface edges. It splits the spec's 24dp body↔actions gap into 12 + 12.</nmui-body>
         ${demo(`<nmui-button tonal id="demo-open-divider">Delete item</nmui-button>
 <nmui-dialog id="demo-dlg-divider">
   <headline>Delete item?</headline>
@@ -64,8 +59,8 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>Full-screen</h2>
-        <p><code>[fullscreen]</code> takes the whole screen (capped at 560dp wide) for a task with real content — creating or editing an entry. The component builds a 56dp header: a close affordance, the headline, and your actions, over a divider. The rest of the content scrolls under it.</p>
+        <headline medium role="heading" aria-level="2">Full-screen</headline>
+        <nmui-body large><code>[fullscreen]</code> takes the whole screen (capped at 560dp wide) for a task with real content — creating or editing an entry. The component builds a 56dp header: a close affordance, the headline, and your actions, over a divider. The rest of the content scrolls under it.</nmui-body>
         ${demo(`<nmui-button tonal id="demo-open-full">New event</nmui-button>
 <nmui-dialog fullscreen id="demo-dlg-full">
   <headline>New event</headline>
@@ -78,14 +73,14 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>Events</h2>
-        <p>The buttons inside a dialog report themselves — a click on Delete is the button's own event. The dialog's events exist so an app can watch it open and close, whichever way it happened.</p>
+        <headline medium role="heading" aria-level="2">Events</headline>
+        <nmui-body large>The buttons inside a dialog report themselves — a click on Delete is the button's own event. The dialog's events exist so an app can watch it open and close, whichever way it happened.</nmui-body>
         ${evTable([
           ["open", "the dialog (bubbles)", "{ dialog }", "the dialog appears — show(), toggle(), or [open] is set in markup or code"],
           ["close", "the dialog (bubbles)", "{ dialog }", "the dialog disappears — close(), Escape, a scrim click, or a [data-close] child"],
         ])}
-        <h3>Programmatic control</h3>
-        <p><code>show()</code> / <code>close()</code> / <code>toggle()</code> and the <code>[open]</code> attribute are the same state. Try them against the log:</p>
+        <nmui-title medium role="heading" aria-level="3">Programmatic control</nmui-title>
+        <nmui-body large><code>show()</code> / <code>close()</code> / <code>toggle()</code> and the <code>[open]</code> attribute are the same state. Try them against the log:</nmui-body>
         ${demo(`<nmui-button tonal id="demo-open-events">Open the events dialog</nmui-button>
 <nmui-dialog id="demo-dlg-events">
   <headline>Dialog events</headline>
@@ -101,12 +96,11 @@ export function render(mount, nmui) {
         </div>
         <pre><code id="demo-ev-log">(open the dialog, then try the buttons)</code></pre>
       </section>
-    </main>
 
     <footer class="docs-footer">
-      <p>nmui — spec: <a href="https://m3.material.io/">m3.material.io</a></p>
+      <nmui-body medium>nmui — spec: <a href="https://m3.material.io/">m3.material.io</a></nmui-body>
     </footer>
-  </div>`;
+  </article>`;
 
   const wire = (openId, dlgId) => {
     const dlg = mount.querySelector(dlgId);

@@ -70,18 +70,25 @@ nmui-dialog nmui-title {
 }
 
 /* Scoped to [open] so the rule outranks host-page paragraph
-   styles (the docs page's .docs-section p sets a 16px bottom
+   styles (the docs page's section prose sets a 16px bottom
    margin, which used to leak into dialogs and push the actions
    16px too far down). The surface only displays when open, so
-   the scoping changes nothing about the dialog itself. */
-nmui-dialog[open] > surface p {
+   the scoping changes nothing about the dialog itself.
+   Supporting text is a <p> or the library's own <nmui-body> —
+   both take the same body-medium treatment. */
+nmui-dialog[open] > surface p,
+nmui-dialog[open] > surface nmui-body {
+  display: block;
   font: var(--md-sys-typescale-body-medium);
   letter-spacing: var(--md-sys-typescale-body-medium-tracking, 0.25px);
   color: var(--md-sys-color-on-surface-variant, #49454f);
   margin: 0;
 }
 
-nmui-dialog[open] > surface p + p {
+nmui-dialog[open] > surface p + p,
+nmui-dialog[open] > surface nmui-body + nmui-body,
+nmui-dialog[open] > surface p + nmui-body,
+nmui-dialog[open] > surface nmui-body + p {
   margin-top: 12px;
 }
 

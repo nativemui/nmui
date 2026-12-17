@@ -1,5 +1,4 @@
 import docsStyles from "../docs.css" with { type: "css" };
-import { nav } from "../nav.js";
 import { demo, evTable } from "../demo.js";
 
 if (!document.adoptedStyleSheets.includes(docsStyles)) {
@@ -10,17 +9,13 @@ export const title = "Connected button group — nmui docs";
 
 export function render(mount, nmui) {
   mount.innerHTML = `
-  <div class="docs">
-    ${nav("/docs/button")}
-    <header class="docs-header">
-      <h1>Connected button group</h1>
-      <p><code>&lt;nmui-button group connected&gt;</code> — buttons joined into one shape: 2dp apart, fully round outside, inner corners sized by the group (XS 4 · S/M 8 · L 16 · XL 20). A selected button becomes fully round. Connected groups replace the old segmented button, which M3 Expressive no longer recommends.</p>
-    </header>
+  <article class="docs">
+      <display small role="heading" aria-level="1">Connected button group</display>
+      <nmui-title large class="page-lede"><code>&lt;nmui-button group connected&gt;</code> — buttons joined into one shape: 2dp apart, fully round outside, inner corners sized by the group (XS 4 · S/M 8 · L 16 · XL 20). A selected button becomes fully round. Connected groups replace the old segmented button, which M3 Expressive no longer recommends.</nmui-title>
 
 
-    <main>
       <section class="docs-section">
-        <h2>Single-select (default)</h2>
+        <headline medium role="heading" aria-level="2">Single-select (default)</headline>
         ${demo(`<nmui-button group connected id="demo-connected">
   <nmui-button value="counts" selected>Counts</nmui-button>
   <nmui-button value="rates">Rates</nmui-button>
@@ -30,7 +25,7 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>Sizes — inner corners follow the host size</h2>
+        <headline medium role="heading" aria-level="2">Sizes — inner corners follow the host size</headline>
         ${demo(`<nmui-button group connected xsmall>
   <nmui-button selected>Day</nmui-button>
   <nmui-button>Week</nmui-button>
@@ -49,7 +44,7 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>Square</h2>
+        <headline medium role="heading" aria-level="2">Square</headline>
         ${demo(`<nmui-button group connected square>
   <nmui-button selected>Day</nmui-button>
   <nmui-button>Week</nmui-button>
@@ -58,7 +53,7 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>Multi-select — [multiple], toggle children</h2>
+        <headline medium role="heading" aria-level="2">Multi-select — [multiple], toggle children</headline>
         ${demo(`<nmui-button group connected multiple>
   <nmui-button toggle value="bold">Bold</nmui-button>
   <nmui-button toggle value="italic">Italic</nmui-button>
@@ -67,7 +62,7 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>Variants — declared once, on the host</h2>
+        <headline medium role="heading" aria-level="2">Variants — declared once, on the host</headline>
         ${demo(`<nmui-button group connected tonal>
   <nmui-button selected>Day</nmui-button>
   <nmui-button>Week</nmui-button>
@@ -81,18 +76,17 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>Events</h2>
+        <headline medium role="heading" aria-level="2">Events</headline>
         ${evTable([
           ["change (custom)", "the group host", "detail: {value, button, event} — plus selected in [multiple]", "a child is picked; value / button are the picked child's"],
         ])}
-        <p>Same contract as the standard group — connected only changes the geometry. Listen on the <strong>host</strong>: child <code>change</code> events are swallowed and re-emitted from the group (the demo at the top of this page logs it). A child's <code>.click()</code> picks it and fires the group's <code>change</code>; setting a child's <code>selected</code> property changes the visuals silently, no event — the native pattern.</p>
+        <nmui-body large>Same contract as the standard group — connected only changes the geometry. Listen on the <strong>host</strong>: child <code>change</code> events are swallowed and re-emitted from the group (the demo at the top of this page logs it). A child's <code>.click()</code> picks it and fires the group's <code>change</code>; setting a child's <code>selected</code> property changes the visuals silently, no event — the native pattern.</nmui-body>
       </section>
-    </main>
 
     <footer class="docs-footer">
-      <p>nmui — spec: <a href="https://m3.material.io/components/button-groups/specs">m3.material.io/components/button-groups</a></p>
+      <nmui-body medium>nmui — spec: <a href="https://m3.material.io/components/button-groups/specs">m3.material.io/components/button-groups</a></nmui-body>
     </footer>
-  </div>`;
+  </article>`;
 
   const out = mount.querySelector("#demo-connected-out");
   mount.querySelector("#demo-connected")?.addEventListener("change", (e) => {

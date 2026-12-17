@@ -3,7 +3,7 @@
 .home {
   max-width: 960px;
   margin: 0 auto;
-  padding: 0 24px 96px;
+  padding: 48px 24px 96px;
 }
 
 .home-kicker {
@@ -17,7 +17,6 @@
 .home-mark {
   width: 96px;
   height: auto;
-  margin-top: 48px;
 }
 
 .home-hero display {
@@ -52,12 +51,16 @@
   margin-bottom: 8px;
 }
 
-.home-points p,
-.home-showcase p,
-.home-get p,
-.home-why p,
-.home-support p,
-.home-footer p,
+.home-points nmui-body,
+.home-showcase nmui-body,
+.home-get nmui-body,
+.home-why nmui-body,
+.home-support nmui-body,
+.home-footer nmui-body {
+  display: block;
+  margin: 0;
+}
+
 .home code {
   font: var(--md-sys-typescale-body-medium, 400 14px/20px system-ui, sans-serif);
   color: var(--md-sys-color-on-surface-variant, #49454f);
@@ -112,7 +115,7 @@
   border-top: 1px solid var(--md-sys-color-outline-variant, #cac4d0);
 }
 
-.home-footer p + p {
+.home-footer nmui-body + nmui-body {
   margin-top: 8px;
 }
 
@@ -128,12 +131,11 @@
 /* Compact windows: shrink the hero to phone scale. */
 @media (max-width: 599px) {
   .home {
-    padding: 0 16px 64px;
+    padding: 24px 16px 64px;
   }
 
   .home-mark {
     width: 64px;
-    margin-top: 24px;
   }
 
   .home-hero display {

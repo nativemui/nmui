@@ -1,48 +1,55 @@
 /* Docs pages — plain page CSS, not part of the library. */
 
+/* Docs pages: an <article> in the shell's pane. The column
+   is the reading measure (960 max, M3 margins: 24, 16 on
+   compact); type comes from the library's type elements —
+   display for the page title, headline for sections, title
+   for subheads, body for prose — and these rules only place
+   them (margins, color, measure). */
+
 .docs {
   max-width: 960px;
   margin: 0 auto;
-  padding: 0 24px 96px;
+  padding: 48px 24px 96px;
 }
 
-.docs-header {
-  margin: 48px 0 48px;
-}
-
-.docs-header h1 {
-  font: var(--md-sys-typescale-display-small, 400 36px/44px system-ui, sans-serif);
+.docs > display {
   margin: 0 0 8px;
-  color: var(--md-sys-color-on-background, #1c1b1f);
 }
 
-.docs-header p {
-  font: var(--md-sys-typescale-title-large, 400 22px/28px system-ui, sans-serif);
+.page-lede {
   color: var(--md-sys-color-on-surface-variant, #49454f);
-  margin: 0;
+  margin: 0 0 48px;
 }
 
 .docs-section {
   margin-bottom: 64px;
 }
 
-.docs-section h2 {
-  font: var(--md-sys-typescale-headline-medium, 400 28px/36px system-ui, sans-serif);
+.docs-section > headline {
   margin: 0 0 16px;
-  color: var(--md-sys-color-on-background, #1c1b1f);
 }
 
-.docs-section h3 {
-  font: var(--md-sys-typescale-title-medium, 500 16px/24px system-ui, sans-serif);
+.docs-section > nmui-title {
   margin: 32px 0 12px;
   color: var(--md-sys-color-on-surface-variant, #49454f);
 }
 
-.docs-section p {
-  font: var(--md-sys-typescale-body-large, 400 16px/24px system-ui, sans-serif);
+.docs-section > nmui-body,
+.docs > nmui-body,
+.docs-footer nmui-body {
+  display: block;
   color: var(--md-sys-color-on-surface-variant, #49454f);
   max-width: 44em;
   margin: 0 0 16px;
+}
+
+.docs-footer nmui-body {
+  margin: 0;
+}
+
+.docs-section > nmui-body.demo-hint {
+  margin: 0 0 12px;
 }
 
 .docs-section code {
@@ -204,7 +211,6 @@
 }
 
 .demo-hint {
-  font: var(--md-sys-typescale-body-small, 400 12px/16px system-ui, sans-serif);
   color: var(--md-sys-color-on-surface-variant, #49454f);
   margin: 0 0 12px;
 }
@@ -467,16 +473,10 @@ nmui-dialog.router-dialog > surface {
   max-width: min(880px, calc(100vw - 48px));
 }
 
-.router-dialog h3 {
+.router-dialog nmui-title {
   font: var(--md-sys-typescale-title-medium, 500 16px/24px system-ui, sans-serif);
   margin: 32px 0 12px;
   color: var(--md-sys-color-on-surface-variant, #49454f);
-}
-
-.router-dialog p {
-  font: var(--md-sys-typescale-body-large, 400 16px/24px system-ui, sans-serif);
-  color: var(--md-sys-color-on-surface-variant, #49454f);
-  margin: 0 0 16px;
 }
 
 .router-dialog code {
@@ -494,7 +494,7 @@ nmui-dialog.router-dialog > surface {
   border-radius: 12px;
   padding: 20px;
   overflow-x: auto;
-  margin: 0 0 16px;
+  margin: 12px 0 16px;
 }
 
 .router-dialog pre code {
@@ -706,7 +706,6 @@ nmui-dialog.router-dialog > surface {
 }
 
 .theme-status {
-  font: var(--md-sys-typescale-body-medium, 400 14px/20px system-ui, sans-serif);
   color: var(--md-sys-color-primary, #6750a4);
   min-height: 20px;
 }
@@ -761,26 +760,23 @@ nmui-dialog.router-dialog > surface {
    full width. Step the docs type down a rung under 600px. */
 @media (max-width: 599px) {
   .docs {
-    padding: 0 16px 64px;
+    padding: 24px 16px 64px;
   }
 
-  .docs-header {
-    margin: 24px 0 32px;
-  }
-
-  .docs-header h1 {
+  .docs > display {
     font: var(--md-sys-typescale-headline-large, 400 32px/40px system-ui, sans-serif);
   }
 
-  .docs-header p {
+  .page-lede {
     font: var(--md-sys-typescale-title-medium, 500 16px/24px system-ui, sans-serif);
+    margin-bottom: 32px;
   }
 
   .docs-section {
     margin-bottom: 48px;
   }
 
-  .docs-section h2 {
+  .docs-section > headline {
     font: var(--md-sys-typescale-headline-small, 400 24px/32px system-ui, sans-serif);
   }
 }

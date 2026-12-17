@@ -1,5 +1,4 @@
 import docsStyles from "../docs.css" with { type: "css" };
-import { nav } from "../nav.js";
 import { demo, evTable } from "../demo.js";
 
 if (!document.adoptedStyleSheets.includes(docsStyles)) {
@@ -10,27 +9,23 @@ export const title = "Snackbar — nmui docs";
 
 export function render(mount, nmui) {
   mount.innerHTML = `
-  <div class="docs">
-    ${nav("/docs/snackbar")}
-    <header class="docs-header">
-      <h1>Snackbar</h1>
-      <p>A brief, low-priority message about a process the app has performed. It appears at the bottom, never interrupts, never moves focus — <code>role="status"</code> announces it politely — and only one snackbar is ever on screen: calling <code>show()</code> replaces whatever is currently up.</p>
-      <p class="docs-note">Container: inverse-surface, 4dp corners, elevation level 3, 48dp tall on one line. Supporting text is body-medium in inverse-on-surface; the single optional action is a text button in inverse-primary (never filled or elevated — the guidelines call that out); the optional close icon is 24dp in inverse-on-surface. Keep the text to one line when you can; two lines is the compact maximum.</p>
-      <p class="docs-note">Timing is the accessibility spec's, not a preference: a snackbar <strong>with an action never auto-dismisses</strong> — people get to read and act at their own pace. Without an action it dismisses itself after <code>duration</code> ms (default 4000; the acceptable window is 4–10 seconds), and <code>persistent</code> stays until dismissed either way. On web, pair auto-dismissing messages with inline feedback near the trigger — the guidelines require the information to live somewhere that doesn't vanish.</p>
-      <p class="docs-note">Call <code>show()</code> (or <code>show("New text")</code>) and <code>dismiss()</code>, or toggle the <code>open</code> attribute. Escape dismisses a snackbar that has focus. Avoid icons and links inside the message — the guidelines steer both to other components.</p>
-    </header>
+  <article class="docs">
+      <display small role="heading" aria-level="1">Snackbar</display>
+      <nmui-title large class="page-lede">A brief, low-priority message about a process the app has performed. It appears at the bottom, never interrupts, never moves focus — <code>role="status"</code> announces it politely — and only one snackbar is ever on screen: calling <code>show()</code> replaces whatever is currently up.</nmui-title>
+      <nmui-body large class="docs-note">Container: inverse-surface, 4dp corners, elevation level 3, 48dp tall on one line. Supporting text is body-medium in inverse-on-surface; the single optional action is a text button in inverse-primary (never filled or elevated — the guidelines call that out); the optional close icon is 24dp in inverse-on-surface. Keep the text to one line when you can; two lines is the compact maximum.</nmui-body>
+      <nmui-body large class="docs-note">Timing is the accessibility spec's, not a preference: a snackbar <strong>with an action never auto-dismisses</strong> — people get to read and act at their own pace. Without an action it dismisses itself after <code>duration</code> ms (default 4000; the acceptable window is 4–10 seconds), and <code>persistent</code> stays until dismissed either way. On web, pair auto-dismissing messages with inline feedback near the trigger — the guidelines require the information to live somewhere that doesn't vanish.</nmui-body>
+      <nmui-body large class="docs-note">Call <code>show()</code> (or <code>show("New text")</code>) and <code>dismiss()</code>, or toggle the <code>open</code> attribute. Escape dismisses a snackbar that has focus. Avoid icons and links inside the message — the guidelines steer both to other components.</nmui-body>
 
-    <main>
       <section class="docs-section">
-        <h2>Single line</h2>
-        <p>No action, so this one dismisses itself after four seconds. Watch the trigger button: its label changes too — that's the inline-feedback half of the web accessibility rule.</p>
+        <headline medium role="heading" aria-level="2">Single line</headline>
+        <nmui-body large>No action, so this one dismisses itself after four seconds. Watch the trigger button: its label changes too — that's the inline-feedback half of the web accessibility rule.</nmui-body>
         ${demo(`<nmui-button tonal id="demo-save">Save draft</nmui-button>
 <nmui-snackbar id="demo-plain"><span>Draft saved</span></nmui-snackbar>`)}
       </section>
 
       <section class="docs-section">
-        <h2>With action</h2>
-        <p>An action makes the snackbar stay put until it's used or dismissed — no countdown. Clicking the action fires <code>action</code> and dismisses.</p>
+        <headline medium role="heading" aria-level="2">With action</headline>
+        <nmui-body large>An action makes the snackbar stay put until it's used or dismissed — no countdown. Clicking the action fires <code>action</code> and dismisses.</nmui-body>
         ${demo(`<nmui-button tonal id="demo-archive">Archive email</nmui-button>
 <output id="demo-archive-out" class="docs-output">inbox: 1 message</output>
 <nmui-snackbar id="demo-action">
@@ -40,8 +35,8 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>With close icon</h2>
-        <p>Put <code>close</code> on the snackbar and it builds the close icon itself — a standard icon button that dismisses <em>without</em> firing <code>action</code>. The close icon is not an action, so a close-only snackbar still auto-dismisses (this one is <code>persistent</code> so it stays until dismissed). Mark any child element <code>close</code> instead for a custom affordance.</p>
+        <headline medium role="heading" aria-level="2">With close icon</headline>
+        <nmui-body large>Put <code>close</code> on the snackbar and it builds the close icon itself — a standard icon button that dismisses <em>without</em> firing <code>action</code>. The close icon is not an action, so a close-only snackbar still auto-dismisses (this one is <code>persistent</code> so it stays until dismissed). Mark any child element <code>close</code> instead for a custom affordance.</nmui-body>
         ${demo(`<nmui-button tonal id="demo-offline">Go offline</nmui-button>
 <nmui-snackbar id="demo-closeable" persistent close>
   <span>You're offline. Changes will sync later.</span>
@@ -49,8 +44,8 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>Longer action</h2>
-        <p>When the action's label is long, <code>long-action</code> moves it to its own line under the text, right-aligned — one of the spec's five configurations.</p>
+        <headline medium role="heading" aria-level="2">Longer action</headline>
+        <nmui-body large>When the action's label is long, <code>long-action</code> moves it to its own line under the text, right-aligned — one of the spec's five configurations.</nmui-body>
         ${demo(`<nmui-button tonal id="demo-long">Delete photo</nmui-button>
 <nmui-snackbar id="demo-long-snack" long-action>
   <span>Photo moved to trash. It will be permanently deleted in 30 days unless you restore it.</span>
@@ -59,8 +54,8 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>One at a time</h2>
-        <p>Consecutive snackbars never stack or sit side by side — a new <code>show()</code> immediately replaces the current one, which is also how an updated message supersedes an outdated one.</p>
+        <headline medium role="heading" aria-level="2">One at a time</headline>
+        <nmui-body large>Consecutive snackbars never stack or sit side by side — a new <code>show()</code> immediately replaces the current one, which is also how an updated message supersedes an outdated one.</nmui-body>
         ${demo(`<div class="docs-row">
   <nmui-button tonal id="demo-first">First message</nmui-button>
   <nmui-button tonal id="demo-second">Second message</nmui-button>
@@ -70,14 +65,14 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>Placement</h2>
-        <p>Centered at the bottom by default, inset 8dp from the edges on compact screens. <code>start</code> anchors it to the bottom-start on wide layouts instead. Either way it floats in front of content but should never cover navigation or a FAB — nudge it with CSS margins in your app if something lives down there.</p>
+        <headline medium role="heading" aria-level="2">Placement</headline>
+        <nmui-body large>Centered at the bottom by default, inset 8dp from the edges on compact screens. <code>start</code> anchors it to the bottom-start on wide layouts instead. Either way it floats in front of content but should never cover navigation or a FAB — nudge it with CSS margins in your app if something lives down there.</nmui-body>
         ${demo(`<nmui-button tonal id="demo-start">Show start-anchored</nmui-button>
 <nmui-snackbar id="demo-start-snack" start><span>Anchored to the start edge</span></nmui-snackbar>`)}
       </section>
 
       <section class="docs-section">
-        <h2>Events</h2>
+        <headline medium role="heading" aria-level="2">Events</headline>
         ${evTable([
           ["open", "the snackbar (bubbles)", "{ snackbar }", "the bar finished opening"],
           ["close", "the snackbar (bubbles)", "{ snackbar }", "the bar finished closing — timeout, action, close affordance, Escape, or replacement"],
@@ -88,12 +83,11 @@ snack.show();              // stays: it has an action
 plain.show("Draft saved"); // gone in 4s — no action
 plain.dismiss();</code></pre>
       </section>
-    </main>
 
     <footer class="docs-footer">
-      <p>nmui — spec: <a href="https://m3.material.io/">m3.material.io</a></p>
+      <nmui-body medium>nmui — spec: <a href="https://m3.material.io/">m3.material.io</a></nmui-body>
     </footer>
-  </div>`;
+  </article>`;
 
   const save = mount.querySelector("#demo-save");
   const plain = mount.querySelector("#demo-plain");

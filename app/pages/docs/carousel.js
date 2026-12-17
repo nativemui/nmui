@@ -1,5 +1,4 @@
 import docsStyles from "../docs.css" with { type: "css" };
-import { nav } from "../nav.js";
 import { demo } from "../demo.js";
 
 if (!document.adoptedStyleSheets.includes(docsStyles)) {
@@ -49,27 +48,23 @@ const photos = (n) =>
 
 export function render(mount, nmui) {
   mount.innerHTML = `
-  <div class="docs">
-    ${nav("/docs/carousel")}
-    <header class="docs-header">
-      <h1>Carousel</h1>
-      <p>Six layouts, one element. Children are the items; on multi-browse and hero they change size as they scroll — the leading item is large, the next is medium on multi-browse, the rest are small.</p>
-      <p class="docs-note">Spec geometry: 16dp leading/trailing padding, 8dp top/bottom, 8dp between items, 28dp item radius on every layout except full-screen (no padding, 16dp between items, one edge-to-edge item, vertical scroll). Uncontained layouts have leading padding only — items bleed past the trailing edge — and scroll freely; multi-browse, hero, and full-screen snap. Large is min(480px, 45%) — set <code>--nmui-carousel-large-max</code> to change it; medium is min(300px, 25%); small is 48px, inside the spec's 40–56 range.</p>
-      <p class="docs-note">No arrow buttons, by design: the accessibility guidance forbids buttons inside or beside the carousel container. Navigation is scroll, swipe, snap, and keyboard — Tab reaches the items, arrows move between them. Move it by dragging the strip, scrolling over it (a wheel or touchpad scroll moves the strip until it hits an edge, then the page scrolls), or clicking an item to bring it forward (centered, on center layouts). Under reduced motion there are no size changes and no parallax; every item stays one size. On a vertically-scrolling page, the accessible way to see every item without horizontal scrolling is app-level: a Show all button below the carousel opening a full page of items.</p>
-    </header>
+  <article class="docs">
+      <display small role="heading" aria-level="1">Carousel</display>
+      <nmui-title large class="page-lede">Six layouts, one element. Children are the items; on multi-browse and hero they change size as they scroll — the leading item is large, the next is medium on multi-browse, the rest are small.</nmui-title>
+      <nmui-body large class="docs-note">Spec geometry: 16dp leading/trailing padding, 8dp top/bottom, 8dp between items, 28dp item radius on every layout except full-screen (no padding, 16dp between items, one edge-to-edge item, vertical scroll). Uncontained layouts have leading padding only — items bleed past the trailing edge — and scroll freely; multi-browse, hero, and full-screen snap. Large is min(480px, 45%) — set <code>--nmui-carousel-large-max</code> to change it; medium is min(300px, 25%); small is 48px, inside the spec's 40–56 range.</nmui-body>
+      <nmui-body large class="docs-note">No arrow buttons, by design: the accessibility guidance forbids buttons inside or beside the carousel container. Navigation is scroll, swipe, snap, and keyboard — Tab reaches the items, arrows move between them. Move it by dragging the strip, scrolling over it (a wheel or touchpad scroll moves the strip until it hits an edge, then the page scrolls), or clicking an item to bring it forward (centered, on center layouts). Under reduced motion there are no size changes and no parallax; every item stays one size. On a vertically-scrolling page, the accessible way to see every item without horizontal scrolling is app-level: a Show all button below the carousel opening a full page of items.</nmui-body>
 
-    <main>
       <section class="docs-section">
-        <h2>Multi-browse</h2>
-        <p>At least one large, one medium, and one small item at a time — at the end of the strip the medium sits just before the large item. Drag the strip to scroll, like the M3 demo, or click any item to make it large. The strip is capped at 720px here so it always has something to scroll to, whatever the window width.</p>
+        <headline medium role="heading" aria-level="2">Multi-browse</headline>
+        <nmui-body large>At least one large, one medium, and one small item at a time — at the end of the strip the medium sits just before the large item. Drag the strip to scroll, like the M3 demo, or click any item to make it large. The strip is capped at 720px here so it always has something to scroll to, whatever the window width.</nmui-body>
         ${demo(`<nmui-carousel style="max-width: 720px;">
   ${tiles(10)}
 </nmui-carousel>`)}
       </section>
 
       <section class="docs-section">
-        <h2>Uncontained</h2>
-        <p>One size, no size changes, free scrolling, items bleed past the trailing edge. This is the text-heavy layout — cards fit here.</p>
+        <headline medium role="heading" aria-level="2">Uncontained</headline>
+        <nmui-body large>One size, no size changes, free scrolling, items bleed past the trailing edge. This is the text-heavy layout — cards fit here.</nmui-body>
         ${demo(`<nmui-carousel uncontained>
   <nmui-card filled style="width: 240px;"><headline small>One</headline><p>First item, with room for text.</p></nmui-card>
   <nmui-card filled style="width: 240px;"><headline small>Two</headline><p>Second item, with room for text.</p></nmui-card>
@@ -81,8 +76,8 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>Uncontained multi-aspect ratio</h2>
-        <p>Same layout as uncontained, but the items have various widths — 9:16 up to 16:9. Widths come from the items themselves (here: a shared 180px height with different aspect ratios).</p>
+        <headline medium role="heading" aria-level="2">Uncontained multi-aspect ratio</headline>
+        <nmui-body large>Same layout as uncontained, but the items have various widths — 9:16 up to 16:9. Widths come from the items themselves (here: a shared 180px height with different aspect ratios).</nmui-body>
         ${demo(`<nmui-carousel multi-aspect>
   <div style="height: 180px; aspect-ratio: 16 / 9; background: linear-gradient(135deg, #ff6b35, #ff3d77); border-radius: 28px;"></div>
   <div style="height: 180px; aspect-ratio: 9 / 16; background: linear-gradient(135deg, #0077be, #00c8ff); border-radius: 28px;"></div>
@@ -96,24 +91,24 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>Hero</h2>
-        <p>One large item at a time, with a small preview of what's next. Swipes one item at a time.</p>
+        <headline medium role="heading" aria-level="2">Hero</headline>
+        <nmui-body large>One large item at a time, with a small preview of what's next. Swipes one item at a time.</nmui-body>
         ${demo(`<nmui-carousel hero>
   ${tiles(12, 200)}
 </nmui-carousel>`)}
       </section>
 
       <section class="docs-section">
-        <h2>Center-aligned hero</h2>
-        <p>Hero plus <code>center</code>: the large item sits centered with a small preview on each side.</p>
+        <headline medium role="heading" aria-level="2">Center-aligned hero</headline>
+        <nmui-body large>Hero plus <code>center</code>: the large item sits centered with a small preview on each side.</nmui-body>
         ${demo(`<nmui-carousel hero center>
   ${tiles(10, 200)}
 </nmui-carousel>`)}
       </section>
 
       <section class="docs-section">
-        <h2>Full-screen</h2>
-        <p>One edge-to-edge item at a time, scrolling vertically with snap. Portrait content only, per the guidelines — the carousel takes its height from wherever you put it (480px here).</p>
+        <headline medium role="heading" aria-level="2">Full-screen</headline>
+        <nmui-body large>One edge-to-edge item at a time, scrolling vertically with snap. Portrait content only, per the guidelines — the carousel takes its height from wherever you put it (480px here).</nmui-body>
         ${demo(`<nmui-carousel full-screen style="height: 480px;">
   <div style="background: linear-gradient(180deg, #ff6b35, #ff3d77);"></div>
   <div style="background: linear-gradient(180deg, #0077be, #00c8ff);"></div>
@@ -122,16 +117,15 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
-        <h2>Parallax</h2>
-        <p>Item images drift against their frames as they move — the image content moves slower than the item. Scroll this one and watch the suns and moons slide inside their frames. The sources are 21:9, wider than the 16:9 frames, so the drift has room to show.</p>
+        <headline medium role="heading" aria-level="2">Parallax</headline>
+        <nmui-body large>Item images drift against their frames as they move — the image content moves slower than the item. Scroll this one and watch the suns and moons slide inside their frames. The sources are 21:9, wider than the 16:9 frames, so the drift has room to show.</nmui-body>
         ${demo(`<nmui-carousel>
   ${photos(10)}
 </nmui-carousel>`)}
       </section>
-    </main>
 
     <footer class="docs-footer">
-      <p>nmui — spec: <a href="https://m3.material.io/">m3.material.io</a></p>
+      <nmui-body medium>nmui — spec: <a href="https://m3.material.io/">m3.material.io</a></nmui-body>
     </footer>
-  </div>`;
+  </article>`;
 }

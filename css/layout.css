@@ -5,7 +5,9 @@
  *   rails → top/bottom rail regions on compact; leading/trailing side rails
  *           on larger screens (navigation rail lives on the leading rail)
  *   panes → layout containers: fixed, flexible, floating, or semi-permanent.
- * (bars/rails components are next on the roadmap; panes ship now.)
+ * (bars and rails are components — app bar, navigation; panes are
+ * this file. The scaffold sits in a window: <App> is nmui's
+ * window, the mount and container the panes measure.)
  *
  * M3 breakpoints: compact <600px · medium 600–839px · expanded 840–1199px
  *                 large 1200–1599px · extra-large 1600px+

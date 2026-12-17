@@ -41,7 +41,12 @@ if (!document.adoptedStyleSheets.includes(NavigationStyles)) {
  *                      or closes the group inline instead of
  *                      selecting or firing "change". Groups start
  *                      closed; author [open] on the <section> to
- *                      start one open. The title renders above the
+ *                      start one open. Once a destination is
+ *                      selected, the groups follow it: the chain
+ *                      holding the selection stays open and the
+ *                      rest roll up, so navigating out of a group
+ *                      never leaves it expanded behind you. The
+ *                      title renders above the
  *                      group; omit it for an untitled group. The
  *                      collapsed rail hides groups whole — the
  *                      parent destination stands for them.
@@ -69,6 +74,7 @@ if (!document.adoptedStyleSheets.includes(NavigationStyles)) {
 class NMUINavigation extends HTMLElement {
   #ready = false;
   #inited = false;
+  #groupsRolled = false;
   #switchTimer = null;
   #labelTimer = null;
   #scrim = null;
@@ -224,9 +230,11 @@ class NMUINavigation extends HTMLElement {
 
     // Group parents carry [data-group-active] while one of
     // their children is selected, so the rail shows which
-    // section the current page belongs to. Selection can
-    // arrive from a click (#select) or from the app syncing
-    // [selected] directly, so watch the attribute too.
+    // section the current page belongs to — and the groups
+    // roll to match: the selected chain stays open, the rest
+    // close. Selection can arrive from a click (#select) or
+    // from the app syncing [selected] directly, so watch the
+    // attribute too.
     this.#syncGroupActive();
     this._selObserver = new MutationObserver(() => this.#syncGroupActive());
     this._selObserver.observe(destinations, {
@@ -401,17 +409,53 @@ class NMUINavigation extends HTMLElement {
 
   /**
    * Mark each group parent whose section holds the selected
-   * destination. The parent is the visible stand-in for its
-   * section, so the rail reads which section you're in.
+   * destination, and roll the groups to match: the chain
+   * holding the current page stays open, every other group
+   * closes — navigating out of a group rolls it up instead of
+   * leaving it expanded behind you. Selection can arrive from
+   * a click (#select) or from the app syncing [selected]
+   * directly, so this runs on the attribute too. With no
+   * selection at all, authored [open] state stands.
    */
   #syncGroupActive() {
     const destinations = this.querySelector("destinations");
     if (!destinations) return;
+    const selected = [...destinations.querySelectorAll("[selected]")];
+    // The page is the selected destination that isn't a group
+    // parent. Apps may also mark parents [selected] as the
+    // collapsed rail's stand-in pill; a parent only counts as
+    // the page when no destination is selected (an unlisted
+    // sibling page standing under its parent).
+    const isParent = (d) => d.nextElementSibling?.tagName === "SECTION";
+    const page = selected.find((d) => !isParent(d)) ?? selected[0];
+    // The first selection-driven sync lands instantly — a rail
+    // booting with its group already open shouldn't slide it
+    // open on page load. Later changes roll.
+    const instant = !this.#groupsRolled;
+    if (page) this.#groupsRolled = true;
+    const keepOpen = new Set();
+    if (page && isParent(page)) keepOpen.add(page.nextElementSibling);
+    let el = page;
+    while (el) {
+      const section = el.closest("section");
+      if (!section) break;
+      keepOpen.add(section);
+      el = section.previousElementSibling;
+    }
     destinations.querySelectorAll("section").forEach((group) => {
       const parent = group.previousElementSibling;
       if (!parent?.matches("a, button")) return;
-      const active = !!group.querySelector("[selected]");
-      parent.toggleAttribute("data-group-active", active);
+      parent.toggleAttribute("data-group-active", !!group.querySelector("[selected]"));
+      if (!page) return;
+      const shouldOpen = keepOpen.has(group);
+      const isOpen = group._openTarget ?? group.hasAttribute("open");
+      if (shouldOpen === isOpen) return;
+      if (instant) {
+        group.toggleAttribute("open", shouldOpen);
+        parent.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
+      } else {
+        this.#toggleGroup(group, parent);
+      }
     });
   }
 
