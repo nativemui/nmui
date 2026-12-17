@@ -112,6 +112,18 @@ export function render(mount, nmui) {
       </section>
 
       <section class="docs-section">
+        <headline medium role="heading" aria-level="2">Labels — one word; longer phrases wrap</headline>
+        <nmui-body large>M3 requires one-word destination labels: short, meaningful
+        descriptions of the page each icon opens. A longer phrase is never
+        truncated, never given an ellipsis, and never shrunk to fit — it
+        breaks into two lines, and the collapsed destination grows to hold
+        them (this site's own rail does it: "Getting started" wraps rather
+        than clips). A single long word hyphenates instead, following the
+        page's language. Write one-word labels where you can; the wrapping
+        is the sanctioned fallback, not the goal.</nmui-body>
+      </section>
+
+      <section class="docs-section">
         <headline medium role="heading" aria-level="2">Events</headline>
         ${evTable([
           ["change (custom)", "the rail host", "detail: {value, destination}", "a destination is clicked; value is its value attribute, else its href, else its label text; destination is the element. A group parent is the exception: clicking it toggles its section and fires no change — read the state from the section's [open] and the parent's aria-expanded"],

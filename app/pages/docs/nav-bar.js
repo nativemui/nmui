@@ -43,6 +43,9 @@ export function render(mount, nmui) {
         ${demo(`<nmui-navigation bar labels-selected>
   ${DESTS}
 </nmui-navigation>`)}
+        <nmui-body large>Labels follow the rail's rule: one word where you can. A
+        longer phrase breaks into two lines and the bar grows to fit —
+        never truncated, never shrunk.</nmui-body>
       </section>
 
       <section class="docs-section">

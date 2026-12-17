@@ -70,6 +70,12 @@ if (!document.adoptedStyleSheets.includes(NavigationStyles)) {
  * only the selected destination's label, [labels-none] shows none.
  * At medium window widths (600dp and up) destinations lay out
  * horizontally — icon beside label — centred as a group.
+ *
+ * Labels: M3 requires one-word destination labels. A longer
+ * phrase is never truncated and never shrunk — it breaks into
+ * two lines, and the destination (collapsed rail or bar) grows
+ * to fit. Keep labels to one word where you can; the wrapping
+ * is the sanctioned fallback, not the goal.
  */
 class NMUINavigation extends HTMLElement {
   #ready = false;
@@ -90,10 +96,49 @@ class NMUINavigation extends HTMLElement {
     // drops so they flash back mid-flight instead of after.
     this.setAttribute("switching", "");
     this.setAttribute("labels-out", "");
+    // Collapsing: measure label wrapping now, while the labels
+    // are faded out, so destination heights animate to their
+    // final values with the rest of the switch.
+    this.#measureLabels(true);
     clearTimeout(this.#switchTimer);
     clearTimeout(this.#labelTimer);
     this.#labelTimer = setTimeout(() => this.removeAttribute("labels-out"), 130);
-    this.#switchTimer = setTimeout(() => this.removeAttribute("switching"), 270);
+    this.#switchTimer = setTimeout(() => {
+      this.removeAttribute("switching");
+      // Settled: re-measure at the rendered width as a
+      // self-correction (a no-op when the switch-start
+      // measurement was already right).
+      this.#measureLabels();
+    }, 270);
+  }
+
+  // M3's label rule: one word; a longer phrase breaks into two
+  // lines rather than truncating. The collapsed label wraps in
+  // CSS; here we count its lines and hand the count to CSS,
+  // which grows the destination 16px per extra line. At switch
+  // start the destinations' padding is mid-transition, so
+  // measure at the collapsed content width the CSS geometry
+  // is built on (96px rail, 12px side padding → 72px); the
+  // label is absolutely positioned, so the temporary width
+  // touches nothing else. At rest, measure as rendered.
+  #measureLabels(atFinalWidth = false) {
+    if (!this.hasAttribute("collapsed")) return;
+    const destinations = this.querySelector(":scope > destinations");
+    if (!destinations) return;
+    destinations
+      .querySelectorAll(":scope :is(a, button) > label")
+      .forEach((label) => {
+        let lines;
+        if (atFinalWidth) {
+          const prev = label.style.width;
+          label.style.width = "72px";
+          lines = Math.max(1, Math.round(label.scrollHeight / 16));
+          label.style.width = prev;
+        } else {
+          lines = Math.max(1, Math.round(label.scrollHeight / 16));
+        }
+        label.parentElement.style.setProperty("--nmui-label-lines", lines);
+      });
   }
 
   connectedCallback() {
@@ -242,6 +287,12 @@ class NMUINavigation extends HTMLElement {
       attributeFilter: ["selected"],
       subtree: true,
     });
+
+    // A rail that starts collapsed needs its label line counts
+    // measured before first paint settles; a font swap can
+    // change wrapping, so measure again when fonts land.
+    this.#measureLabels();
+    document.fonts?.ready.then(() => this.#measureLabels());
 
     this.#inited = true;
   }

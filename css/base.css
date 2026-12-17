@@ -16,6 +16,13 @@ app {
 
 #app-bar {
   grid-area: bar;
+  /* The bar's menu icon centers on the rail's icon column
+     below it: expanded destination icons center at 44px
+     (16px container padding + 16px indicator inset + 12px),
+     collapsed at 48px (the rail's center). 22px of leading
+     padding puts the 48px button's icon at 46px — within
+     2px of both, so neither state reads as misaligned. */
+  padding-inline-start: 22px;
 }
 
 #app-rail {
