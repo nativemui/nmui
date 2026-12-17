@@ -207,12 +207,15 @@ export function render(mount, nmui) {
       <section class="docs-section">
         <headline medium role="heading" aria-level="2">Resizable</headline>
         <nmui-body large>Add <code>resizable</code> and import <code>layout/panes.js</code> —
-        it inserts the drag handle. Drag to resize (snaps to 360/412),
+        it inserts the drag handle. The handle floats in the spacer between
+        the panes: invisible at rest, it fades in when the cursor dwells in
+        the gap (touch pointers keep it visible, and keyboard focus shows it
+        at once). Drag to resize (snaps to 360/412),
         double-click to collapse the fixed pane entirely — the spec's own
         single-pane ↔ two-pane switch. Persistent panes remember their width
         across reloads and breakpoints; mark a pane
         <code>temporary</code> to opt out:</nmui-body>
-        ${frame(resizable, "drag the divider between the panes — double-click collapses it")}
+        ${frame(resizable, "hover the gap between the panes to reveal the handle — drag it, double-click collapses")}
       </section>
 
       <section class="docs-section">

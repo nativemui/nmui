@@ -446,16 +446,45 @@ Panes[feed] {
   top: 0;
   bottom: 0;
   width: 24px;
-  margin-inline-start: -12px;
   cursor: col-resize;
   z-index: 4;
   touch-action: none;
+  /* At rest the handle is invisible; it fades in when the
+     cursor dwells in the spacer gap, and shows at once for
+     keyboard focus and while dragging. Touch pointers have
+     no hover, so there the handle stays visible — an
+     invisible affordance is no affordance. */
+  opacity: 0;
+  transition: opacity 200ms cubic-bezier(0.2, 0, 0, 1);
 }
 
+.panes-handle:hover {
+  opacity: 1;
+  transition-delay: 400ms;
+}
+
+.panes-handle:focus-visible,
+.panes-handle[data-dragging] {
+  opacity: 1;
+  transition-delay: 0ms;
+}
+
+@media (hover: none) {
+  .panes-handle {
+    opacity: 1;
+  }
+}
+
+/* The pill floats in the spacer: short, vertically centered,
+   never butted against either pane. (panes.js centers the
+   24px hit area on the gap; the pill centers inside it.) */
 .panes-handle::after {
   content: "";
   position: absolute;
-  inset: 12px 10px;
+  top: 50%;
+  inset-inline: 10px;
+  height: 48px;
+  margin-top: -24px;
   border-radius: 2px;
   background: var(--md-sys-color-outline-variant, #cac4d0);
   transition: background-color 150ms;
@@ -463,6 +492,13 @@ Panes[feed] {
 
 .panes-handle:hover::after,
 .panes-handle:focus-visible::after {
+  background: var(--md-sys-color-primary, #6750a4);
+}
+
+/* While dragging, the pill thickens (4px to 8px) so the grip
+   reads as held. */
+.panes-handle[data-dragging]::after {
+  inset-inline: 8px;
   background: var(--md-sys-color-primary, #6750a4);
 }
 

@@ -22,6 +22,11 @@
  *   breakpoint changes — a collapsed pane stays collapsed. Any
  *   <Pane temporary> (or a missing id) skips persistence.
  * - keyboard: arrows nudge, Enter toggles. The handle is role="separator".
+ * - the handle floats centered in the spacer gap (a short pill,
+ *   never butted against a pane), rests invisible, and fades in
+ *   when the cursor dwells in the gap; keyboard focus and
+ *   dragging show it at once, and touch pointers keep it
+ *   visible (no hover to reveal it).
  */
 
 const SNAP_WIDTHS = [360, 412];
@@ -138,6 +143,7 @@ function enhance(panes) {
   let dragging = false;
   handle.addEventListener("pointerdown", (e) => {
     dragging = true;
+    handle.setAttribute("data-dragging", "");
     handle.setPointerCapture(e.pointerId);
     e.preventDefault();
   });
@@ -160,6 +166,7 @@ function enhance(panes) {
   const endDrag = () => {
     if (!dragging) return;
     dragging = false;
+    handle.removeAttribute("data-dragging");
     if (split) {
       const r = panes.getBoundingClientRect();
       const leftW = r.width * state.ratio;
