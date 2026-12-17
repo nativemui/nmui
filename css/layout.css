@@ -453,19 +453,25 @@ Panes[feed] {
      cursor dwells in the spacer gap, and shows at once for
      keyboard focus and while dragging. Touch pointers have
      no hover, so there the handle stays visible — an
-     invisible affordance is no affordance. */
+     invisible affordance is no affordance.
+     The reveal is deliberately gentle: a 300ms dwell, then a
+     500ms ease-in-out ramp. A short front-loaded curve reads
+     as a pop, not a fade. Leaving fades out faster (300ms)
+     with no dwell. */
   opacity: 0;
-  transition: opacity 200ms cubic-bezier(0.2, 0, 0, 1);
+  transition: opacity 300ms cubic-bezier(0.42, 0, 0.58, 1);
 }
 
 .panes-handle:hover {
   opacity: 1;
-  transition-delay: 400ms;
+  transition: opacity 500ms cubic-bezier(0.42, 0, 0.58, 1);
+  transition-delay: 300ms;
 }
 
 .panes-handle:focus-visible,
 .panes-handle[data-dragging] {
   opacity: 1;
+  transition: opacity 150ms cubic-bezier(0.42, 0, 0.58, 1);
   transition-delay: 0ms;
 }
 
@@ -487,12 +493,15 @@ Panes[feed] {
   margin-top: -24px;
   border-radius: 2px;
   background: var(--md-sys-color-outline-variant, #cac4d0);
-  transition: background-color 150ms;
+  transition: background-color 300ms cubic-bezier(0.42, 0, 0.58, 1), inset-inline 150ms cubic-bezier(0.42, 0, 0.58, 1);
 }
 
 .panes-handle:hover::after,
 .panes-handle:focus-visible::after {
   background: var(--md-sys-color-primary, #6750a4);
+  /* the color cross-fades at the reveal's pace so it never
+     pops ahead of the opacity */
+  transition: background-color 500ms cubic-bezier(0.42, 0, 0.58, 1), inset-inline 150ms cubic-bezier(0.42, 0, 0.58, 1);
 }
 
 /* While dragging, the pill thickens (4px to 8px) so the grip
