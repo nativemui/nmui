@@ -149,12 +149,14 @@ export function render(mount, nmui) {
       <section class="docs-section">
         <headline medium role="heading" aria-level="2">Scaffold</headline>
         <nmui-body large>M3 structures every adaptive layout into <strong>bars</strong>,
-        <strong>rails</strong>, and <strong>panes</strong>. Bars frame the
-        content (top app bar, bottom navigation bar); rails fill the
-        perimeter around the panes (the navigation rail lives on the leading
-        rail); panes hold the content — all of it: "all content must be in a
-        pane." All three ship: the app bar and navigation bar are the bars,
-        the navigation rail and toolbars are the rails, and
+        <strong>rails</strong>, and <strong>panes</strong>, in that order.
+        Bars frame the window (top app bar, bottom navigation bar) and can
+        span a single pane or the full width; the app-level bar spans the
+        full width. Rails sit adjacent to the bars, filling the perimeter
+        around the panes between them (the navigation rail lives on the
+        leading rail). Panes hold the content — all of it: "all content
+        must be in a pane." All three ship: the app bar and navigation bar
+        are the bars, the navigation rail and toolbars are the rails, and
         <code>&lt;Panes&gt;</code> holds the panes.</nmui-body>
         <nmui-body large>The scaffold sits in a <strong>window</strong>. M3 names no element
         for it — nmui's <code>&lt;App&gt;</code> is that window: the mount
@@ -162,15 +164,17 @@ export function render(mount, nmui) {
         space they're given, not the viewport, so a dialog or an embedded
         app adapts the same way.</nmui-body>
         <nmui-body large>This site is the worked example. Its shell is the scaffold: an app
-        bar on compact windows, the expanded navigation rail on the leading
-        perimeter, and one flexible pane holding the page you're reading.
-        One pane is a complete layout at every breakpoint — the rail only
-        reduces the pane's width. Add a second pane and the mechanism takes
-        over: two panes from expanded up, one below it, adapting by
-        show-and-hide, levitate, or reflow.</nmui-body>
+        bar across the top (menu, brand, theme), the expanded navigation
+        rail below it on the leading side, and one flexible pane holding
+        the page you're reading. On compact windows the bar stays and the
+        rail becomes a modal overlay. One pane is a complete layout at
+        every breakpoint — the rail only reduces the pane's width. Add a
+        second pane and the mechanism takes over: two panes from expanded
+        up, one below it, adapting by show-and-hide, levitate, or
+        reflow.</nmui-body>
         <pre><code>${esc(`<App>
-  <nmui-app-bar>…</nmui-app-bar>            <!-- compact windows -->
-  <nmui-navigation rail expanded>…</nmui-navigation>
+  <nmui-app-bar>…menu, brand, theme…</nmui-app-bar>
+  <nmui-navigation rail expanded>…links…</nmui-navigation>
   <Panes>
     <Pane>…the page…</Pane>
   </Panes>
@@ -214,8 +218,10 @@ export function render(mount, nmui) {
         double-click to collapse the fixed pane entirely — the spec's own
         single-pane ↔ two-pane switch. Persistent panes remember their width
         across reloads and breakpoints; mark a pane
-        <code>temporary</code> to opt out:</nmui-body>
-        ${frame(resizable, "hover the gap between the panes to reveal the handle — drag it, double-click collapses")}
+        <code>temporary</code> to opt out. Below the expanded breakpoint the
+        panes stack to one and the handle hides with them, so widen the
+        window (or collapse the rail) if this demo shows a single pane:</nmui-body>
+        ${frame(resizable, "hover the gap between the panes to reveal the handle — drag it, double-click collapses (widen the window if the panes are stacked)")}
       </section>
 
       <section class="docs-section">

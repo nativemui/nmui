@@ -14,7 +14,7 @@ if (!mount) {
 const systemQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
 const nmui = {
-  version: "0.43.55",
+  version: "0.43.56",
 
   // Dead-simple theming: the theme is one attribute on <html>, so it
   // cascades into every component through CSS variables. The attribute
@@ -64,19 +64,22 @@ const nmui = {
 window.nmui = nmui;
 
 // -- app shell ---------------------------------------------------------------
-// The M3 scaffold, built from the library: an app bar (the bar
-// region, compact windows only), the expanded navigation rail
-// (the rail region), and Panes holding the page in a Pane —
-// all content lives in a pane. Pages render into the pane; the
-// rail owns Home / Docs / component links, the collapse toggle,
-// and the theme toggle.
+// The M3 scaffold, built from the library, in the scaffold's own
+// order: bars frame the window, rails sit adjacent to the bars,
+// panes hold the content. The app bar spans the full width at
+// the top (menu, brand, theme); below it, the expanded
+// navigation rail fills the leading perimeter and Panes holds
+// the page in a Pane — all content lives in a pane. Pages
+// render into the pane; the bar owns the menu and theme
+// toggles, the rail owns the links.
 //
-// Compact windows (<600px) get the M3 phone pattern: the app
-// bar on top (menu, brand, theme) and the rail as a MODAL
-// overlay — a 96dp rail eating a phone's width helps nobody.
-// The mode is chosen before the markup lands so the rail
-// connects already knowing it's modal, and re-applied if the
-// window crosses the breakpoint while open.
+// Compact windows (<600px) keep the same frame: the bar on
+// top, and the rail as a MODAL overlay — a 96dp rail eating a
+// phone's width helps nobody. The bar's menu button opens it;
+// the overlay carries its own close button (the rail header,
+// hidden while docked). The mode is chosen before the markup
+// lands so the rail connects already knowing it's modal, and
+// re-applied if the window crosses the breakpoint while open.
 
 const compactQuery = window.matchMedia("(max-width: 599px)");
 let railPref = "expanded";
@@ -91,15 +94,13 @@ const bootRailAttrs = compactQuery.matches
 
 mount.innerHTML = `
   <nmui-app-bar id="app-bar">
-    <nmui-button icon standard id="topbar-menu" aria-label="Open navigation">menu</nmui-button>
-    <headline class="topbar-title brand-word"><img class="rail-brand" src="/assets/mark.svg" alt=""><span class="brand-name">NATIVE <span>MUI</span></span></headline>
-    <nmui-button icon standard id="topbar-theme" aria-label="Toggle theme">dark_mode</nmui-button>
+    <nmui-button icon standard id="bar-menu" aria-label="Open navigation">menu</nmui-button>
+    <headline class="bar-title brand-word"><img class="brand-mark" src="/assets/mark.svg" alt=""><span class="brand-name">NATIVE <span>MUI</span></span></headline>
+    <nmui-button icon standard id="bar-theme" aria-label="Toggle theme">dark_mode</nmui-button>
   </nmui-app-bar>
   <nmui-navigation ${bootRailAttrs} id="app-rail">
     <header>
-      <nmui-button icon standard id="rail-collapse" aria-label="Collapse rail">menu</nmui-button>
-      <headline small class="rail-title brand-word"><img class="rail-brand" src="/assets/mark.svg" alt=""><span class="brand-name">NATIVE <span>MUI</span></span></headline>
-      <nmui-button icon standard id="rail-theme" aria-label="Toggle theme">dark_mode</nmui-button>
+      <nmui-button icon standard id="rail-close" aria-label="Close navigation">menu_open</nmui-button>
     </header>
     <a data-link href="/"><icon>home</icon>Home</a>
     <a data-link href="/docs/getting-started"><icon>rocket_launch</icon>Getting started</a>
@@ -199,10 +200,9 @@ pane.addEventListener("scroll", () => {
   appBar.toggleAttribute("scrolled", pane.scrollTop > 0);
 }, { passive: true });
 const rail = mount.querySelector("#app-rail");
-const collapseBtn = rail.querySelector("#rail-collapse");
-const themeBtn = rail.querySelector("#rail-theme");
-const topbarMenuBtn = mount.querySelector("#topbar-menu");
-const topbarThemeBtn = mount.querySelector("#topbar-theme");
+const railCloseBtn = rail.querySelector("#rail-close");
+const barMenuBtn = mount.querySelector("#bar-menu");
+const barThemeBtn = mount.querySelector("#bar-theme");
 
 function setRailIcon(btn, name) {
   const icon = btn.querySelector("icon");
@@ -240,11 +240,8 @@ const THEME_ICONS = { light: "light_mode", dark: "dark_mode", system: "brightnes
 
 function syncThemeIcons() {
   const pref = nmui.themeName;
-  setRailIcon(themeBtn, THEME_ICONS[pref]);
-  setRailIcon(topbarThemeBtn, THEME_ICONS[pref]);
-  const label = `Toggle theme (currently ${pref})`;
-  themeBtn.setAttribute("aria-label", label);
-  topbarThemeBtn.setAttribute("aria-label", label);
+  setRailIcon(barThemeBtn, THEME_ICONS[pref]);
+  barThemeBtn.setAttribute("aria-label", `Toggle theme (currently ${pref})`);
 }
 // Pages cycle the theme too (home page button, docs hub); let them keep
 // the shell icons in sync after they do.
@@ -260,23 +257,24 @@ systemQuery.addEventListener("change", () => {
 });
 
 // Apply the shell mode for the current window size. Compact: the
-// rail is a modal overlay (expanded width, opened from the top
-// bar) and its header button closes it. Wider: the rail docks at
-// the user's saved preference and its header button collapses it.
+// rail is a modal overlay (expanded width, opened from the bar;
+// its header close button shows only in this mode). Wider: the
+// rail docks below the bar at the user's saved preference and
+// the bar's menu button collapses it.
 function applyShellMode() {
   if (compactQuery.matches) {
     rail.setAttribute("modal", "");
     rail.setAttribute("expanded", "");
     rail.removeAttribute("collapsed");
-    setRailIcon(collapseBtn, "menu_open");
-    collapseBtn.setAttribute("aria-label", "Close navigation");
+    setRailIcon(barMenuBtn, "menu");
+    barMenuBtn.setAttribute("aria-label", "Open navigation");
   } else {
     rail.close();
     rail.removeAttribute("modal");
     rail.toggleAttribute("expanded", railPref === "expanded");
     rail.toggleAttribute("collapsed", railPref !== "expanded");
-    setRailIcon(collapseBtn, railPref === "expanded" ? "menu_open" : "menu");
-    collapseBtn.setAttribute(
+    setRailIcon(barMenuBtn, railPref === "expanded" ? "menu_open" : "menu");
+    barMenuBtn.setAttribute(
       "aria-label",
       railPref === "expanded" ? "Collapse rail" : "Expand rail"
     );
@@ -292,29 +290,28 @@ function setRailExpanded(expanded) {
   railPref = expanded ? "expanded" : "collapsed";
   rail.toggleAttribute("expanded", expanded);
   rail.toggleAttribute("collapsed", !expanded);
-  spinRailIcon(collapseBtn, expanded ? "menu_open" : "menu");
-  collapseBtn.setAttribute("aria-label", expanded ? "Collapse rail" : "Expand rail");
+  spinRailIcon(barMenuBtn, expanded ? "menu_open" : "menu");
+  barMenuBtn.setAttribute("aria-label", expanded ? "Collapse rail" : "Expand rail");
   try {
     localStorage.setItem("nmui-rail", railPref);
   } catch (e) { /* private mode */ }
   syncRail(location.pathname);
 }
 
-collapseBtn.addEventListener("click", () => {
+barMenuBtn.addEventListener("click", () => {
   if (compactQuery.matches) {
-    rail.close();
+    rail.show();
     return;
   }
   setRailExpanded(!rail.hasAttribute("expanded"));
 });
+railCloseBtn.addEventListener("click", () => rail.close());
 
 function toggleTheme() {
   nmui.cycleTheme();
   syncThemeIcons();
 }
-themeBtn.addEventListener("click", toggleTheme);
-topbarThemeBtn.addEventListener("click", toggleTheme);
-topbarMenuBtn.addEventListener("click", () => rail.show());
+barThemeBtn.addEventListener("click", toggleTheme);
 
 // The rail's [selected] follows the route: exact matches win,
 // otherwise the longest matching prefix. Group parents (a
